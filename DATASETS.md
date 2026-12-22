@@ -334,3 +334,81 @@ Searched for and not found in this section: a public 4D dataset of mouse lung br
 | [Island dwarfed deer](https://datadryad.org/dataset/doi:10.5061/dryad.gqnk98stm) | Skull and brain measurements | Not stated | None measured | Dryad login | page |
 
 Searched for and not found in this section: coronary anatomy paired with measured fractional flow reserve; human trabecular or cortical bone micro-CT with compression-to-failure tests; kidney imaging with lab-measured function and masks; liver imaging with ICG clearance; pancreas volume with insulin or beta-cell measures; open muscle MRI with measured strength; hyperpolarized-gas ventilation MRI with spirometry; vascular geometry with measured per-vessel flow; spirometry in the public NLST tables.
+
+## 5. NCA benchmarks, model collections and simulators
+
+### 5.1 NCA datasets and benchmarks
+
+| Resource | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [Growing Neural Cellular Automata](https://distill.pub/2020/growing-ca/) ([code](https://github.com/google-research/self-organising-systems)) | 10 emoji targets plus a planaria image; reference notebooks; the de facto growth benchmark | 10 targets | Regeneration after damage is the only functional criterion | Code Apache-2.0 | page |
+| [Self-Organising Textures](https://distill.pub/selforg/2021/textures/) | NCA trained to produce textures | Several textures | None | Code Apache-2.0 | page |
+| [DTD](https://www.robots.ox.ac.uk/~vgg/data/dtd/) | Texture images with attribute labels | 5,640 images, 47 categories | None | Download for research; no formal licence | page |
+| Self-classifying MNIST digits (notebook in the Google repo) | NCA that grows digit-specific patterns | MNIST | Classification outcome | Code Apache-2.0 | repo listing verified; article not opened |
+| [ARC-NCA](https://etimush.github.io/ARC_NCA/) | NCAs used as developmental programs on ARC tasks | 262 public tasks | Solve rate | Open | page |
+| [CAX](https://github.com/maxencefaldor/cax) | Library of 25+ CA and NCA systems in JAX | 25+ systems, about 35 notebooks | Task losses in the examples | MIT | page |
+| [Lenia](https://github.com/Chakazul/Lenia) | Continuous CA simulator and pattern collection | Dozens of patterns | None | MIT | page |
+| [NCA survey, From Cells to Pixels](https://arxiv.org/abs/2506.22899) | Survey; reports that there is no standard morphogenesis benchmark | One paper | Not applicable | Open | page |
+| Awesome NCA lists ([dwoiwode](https://github.com/dwoiwode/awesome-neural-cellular-automata), [MECLabTUDA](https://github.com/MECLabTUDA/awesome-nca)) | Paper and code indexes | Dozens of entries | Not applicable | Open | page |
+
+### 5.2 Pretrained NCA model collections
+
+| Resource | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| Growing NCA models.zip (in the Google repo) | Pretrained weights for the 10 emoji targets | 10 targets, several runs | Regeneration demos | Apache-2.0 | page |
+| [3d-artefacts-nca](https://github.com/real-itu/3d-artefacts-nca) | Pretrained voxel NCAs for Minecraft structures, including a Caterpillar and a FlyingMachine | 8 models | Machines move in the simulator | MIT; needs a Minecraft server; last pushed 2021 | page |
+| [Hexells](https://github.com/znah/hexells) | Hexagonal-grid texture NCA | One system | None | Apache-2.0 | metadata |
+| Hugging Face | No pretrained NCA models found | None | None | Not applicable | page (API queried) |
+
+### 5.3 Artificial platforms that pair morphology with function
+
+| Resource | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [Evolution Gym robot datasets](https://huggingface.co/datasets/EvoGym/robots) ([site](https://evolutiongym.github.io/)) | Voxel soft robots, each with the reward it achieved on one of 32 tasks | 90,563 robots; a second set adds 2,500+ with policies | Reward per robot | Open, CC BY-NC 4.0; simulator MIT | page, rechecked |
+| [PhysiGym](https://github.com/Dante-Berth/PhysiGym) | Reinforcement-learning environment on PhysiCell tumour-immune simulations | 2 models | Reward | BSD-3-Clause; beta | page |
+| [Revolve2](https://github.com/ci-group/revolve2) | Modular-robot evolution framework | Framework | Locomotion fitness | LGPL-3.0 | page |
+| [EvoSo](https://github.com/skriegman/evosoro) | Soft-robot evolution pipeline on Voxelyze | Framework | Locomotion fitness | MIT; older | metadata |
+| [Reconfigurable organisms pipeline](https://github.com/skriegman/reconfigurable_organisms) | Evolves cell configurations for locomotion | Per paper | Locomotion fitness | CC0-1.0; Python 2.7; unmaintained | page |
+| [NeuroMechFly v2](https://github.com/NeLy-EPFL/flygym) | Biomechanical fly model | One fixed morphology | Locomotion | Apache-2.0 | page |
+
+### 5.4 Cell and tissue simulators
+
+| Resource | What it models | Function output | Access / licence | Status |
+|---|---|---|---|---|
+| [PhysiCell](https://github.com/MathCancer/PhysiCell) | Agent-based multicellular growth in 3D; 20+ sample projects | Simulated growth, mechanics, substrates | BSD-3-Clause | page |
+| [PhysiBoSS 2.0](https://github.com/sysbio-curie/PhysiBoSS) | Intracellular Boolean networks inside PhysiCell cells | Simulated phenotype | Licence not stated | page |
+| [CompuCell3D](https://github.com/CompuCell3D/CompuCell3D) | Cellular Potts multiscale tissue simulation | Simulated mechanics | MIT | page |
+| [Chaste](https://github.com/Chaste/Chaste) | Cell-based, cardiac and lung models | Simulated electrophysiology and mechanics | BSD-3 | page |
+| [Morpheus](https://morpheus.gitlab.io/) | Multiscale Potts, ODE and PDE simulation | Simulated pattern formation | BSD | page |
+| [tyssue](https://github.com/vivarium-collective/tyssue) | Epithelial vertex models | Mechanical energies and forces | GPL-3.0; original repo archived November 2026 | page |
+| [CellModeller](https://github.com/cellmodeller/CellModeller) | GPU multicellular growth | Simulated growth | Licence not stated | page |
+| [BioDynaMo](https://github.com/BioDynaMo/biodynamo) | Agent-based simulator platform | Simulated growth and mechanics | Apache-2.0 | page |
+| [BETSE](https://github.com/betsee/betse) | Bioelectric tissue simulation | Voltage and concentration fields | BSD-2 | page |
+| OpenWorm [c302](https://github.com/openworm/c302) and [Sibernetic](https://github.com/openworm/sibernetic) | Whole-organism worm models | Simulated locomotion | c302 MIT; Sibernetic not stated | page |
+
+### 5.5 Vascular adaptation and flow-network models
+
+| Resource | What it models | Function output | Access / licence | Status |
+|---|---|---|---|---|
+| [Secomb lab code](https://github.com/secomb) (also 2.9) | Structural adaptation, haemodynamics, oxygen transport | Simulated flow and oxygen delivery | Open; no licence files | page |
+| [Hu and Cai reimplementation](https://github.com/kirkegaardlab/gradnodes) | Adaptive transport networks with node positioning | Energy dissipation | MIT | page |
+| [Physarum agent-based model](https://github.com/fogleman/physarum) | Particle system forming transport networks | None scored | MIT | page |
+| [VascuSynth](https://github.com/sfu-mial/VascuSynth) | Grows 3D vessel trees from oxygen-demand maps | Perfuses the supplied demand | Apache-2.0 (fork) | page |
+
+### 5.6 Plant growth models with function
+
+| Resource | What it models | Function output | Access / licence | Status |
+|---|---|---|---|---|
+| [CPlantBox](https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox) | Root, stem and leaf growth with water and carbon dynamics | Water and carbon fluxes | GPL-3.0 | page |
+| [OpenSimRoot](https://gitlab.com/rootmodels/OpenSimRoot) | 3D root growth coupled to soil | Water and nutrient uptake | Licence not shown | page |
+| [L-Py](https://github.com/openalea/lpy) | L-system plant growth | Shape only | CeCILL | page |
+| [GroIMP](https://grogra.de/) | Growth-grammar modelling platform | Light interception in some models | Free | page |
+| [LIGNUM](https://github.com/lignumsystem) | Tree growth driven by photosynthesis | Photosynthetic production | Licences not displayed | metadata |
+
+### 5.7 Regeneration models
+
+| Resource | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [Lobo and Levin planarian models](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004295) | Formalised planarian regeneration experiments plus reverse-engineered regulatory network models | 16 experiments | Regeneration outcome per cut | Paper CC BY 4.0; code licence not stated | page |
+
+Searched for and not found in this section: a published platform for comparing morphogenesis models; a standardised NCA regeneration benchmark with fixed damage protocols; the raw Physarum data behind Tero et al. 2010; Jeff Jones' 2010 Physarum implementation; an NCA model zoo on Hugging Face; public EmbryoMaker code; a dataset of all possible planarian cuts; Sage Jenson's Physarum code; a licence file for the Secomb code.
