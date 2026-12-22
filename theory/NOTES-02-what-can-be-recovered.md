@@ -36,3 +36,13 @@ Notes 01, Proposition 4, says the steady-state relation between conductance and 
 **Proof.** Immediate from the link. ∎
 
 **Plain reading.** This turns a shape dataset into an environment for the NCA: the root is the source and each terminal is a sink with a known demand. No boundary conditions are needed. The network need not be a tree: where there are loops, conservation at a node becomes a check instead of a definition.
+
+## Proposition 6: conservation identifies the exponent
+
+**Statement.** Consider a node whose incoming edge has radius $r_p$ and whose children have radii $a_1, \dots, a_k$ with $k \ge 2$. Let $a$ be the largest child radius and define the normalised residual
+$$g(\alpha) = \left(\frac{r_p}{a}\right)^{\alpha} - \sum_i \left(\frac{a_i}{a}\right)^{\alpha}.$$
+If the growth law holds with exponent $\alpha^*$, then $g(\alpha^*) = 0$, and that is its only zero.
+
+**Proof.** $r_p^{\alpha^*} = \sum_i a_i^{\alpha^*} > a^{\alpha^*}$, so $r_p/a > 1$ and the first term is strictly increasing in $\alpha$. Every ratio $a_i / a$ is at most 1, so the sum is non-increasing in $\alpha$. A strictly increasing function has at most one zero, and it has one at $\alpha^*$. ∎
+
+**Plain reading.** With exact radii, a single branching point pins down the exponent. With noisy radii, combine branching points. If no single exponent makes the residuals small across a network, the growth law is rejected for that network. That is a finding about the organ, obtained from radii alone.
