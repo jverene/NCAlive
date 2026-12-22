@@ -71,3 +71,20 @@ $$\frac{d \ln q}{d \ln r} = -\,\frac{r\,\partial H / \partial r}{q\,\partial H /
 **What it does not say.** The flow is held fixed while the radius relaxes. In a network every flow depends on every radius. A rule whose signal depends on context, such as pressure or a conducted signal from neighbouring segments, has a different local exponent at different places, and the cloud does not lie on one curve. That is a mechanism for spread, not a theorem about any network. The adaptation rule in the Secomb lab's code reads shear stress, pressure and a conducted metabolic term, so it is of that kind.
 
 **With Proposition 4 of Notes 01.** The gradient of the work reads flux. Proposition 4 says that a rule reading only unmet demand cannot keep a conduit and track demand at the same time. Together they say what the NCA experiment should vary: the local growth signal.
+
+## The two mesentery networks as clouds
+
+| | 913 segments, rounded to 0.5 µm | 546 segments, rounded to 0.01 µm |
+|---|---|---|
+| Junctions with a trunk 15 µm or wider | 327 | 131 |
+| Exact ties for the widest | 93 | 1 |
+| Least-squares exponent over the other junctions | 1.82 | 1.34 |
+| Exponent with weights inverse to the noise | 2.38, effective 60 of 234 | 2.25, effective 59 of 130 |
+| Median exponent as a share of the bound, trunk keeping 90–100%, 75–90%, 55–75% of its width | 0.23, 0.57, 0.87 | 0.12, 0.40, 0.64 |
+| Junctions where no Murray trunk can be, keeping under 79.4% of its width | 55 of 234 | 21 of 130 |
+| Mean calibrated residual at the least-squares exponent | 780 | 6.7 million |
+| Median violation of conservation if flows are read from radii at Murray's exponent | 12.2% | 16.5% |
+
+The single-exponent law is rejected far beyond rounding. The exponent a pooled estimate returns moves by half a unit to nearly a whole unit with the weighting. About a fifth of the wide junctions lie in a part of the plane that Murray's curve cannot reach.
+
+Proposition 5 of Notes 02 survives as an approximate recovery. Demands read from radii miss conservation by a median of 12 to 17%. For a noisy environment that is usable. For anything finer, flows are needed.
