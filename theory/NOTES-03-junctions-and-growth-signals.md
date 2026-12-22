@@ -80,7 +80,11 @@ $$\frac{d \ln q}{d \ln r} = -\,\frac{r\,\partial H / \partial r}{q\,\partial H /
 | Exact ties for the widest | 93 | 1 |
 | Least-squares exponent over the other junctions | 1.82 | 1.34 |
 | Exponent with weights inverse to the noise | 2.38, effective 60 of 234 | 2.25, effective 59 of 130 |
+| Median of the exponent solved junction by junction | 2.38 | 1.86 |
+| Robust spread of that exponent from junction to junction, 1.4826 times the median absolute deviation | 0.83 | 0.81 |
+| Exponent that brings the three shares nearest to one half, the direction-free score | 2.00 | 1.51 |
 | Median exponent as a share of the bound, trunk keeping 90–100%, 75–90%, 55–75% of its width | 0.23, 0.57, 0.87 | 0.12, 0.40, 0.64 |
+| The same medians as exponents, with the junctions in each band and the ties among them | 2.72 (199, 93 ties), 2.38 (91, 0), 1.61 (37, 0) | 2.10 (74, 1), 1.54 (42, 0), 1.14 (13, 0) |
 | Junctions where no Murray trunk can be, keeping under 79.4% of its width | 55 of 234 | 21 of 130 |
 | Mean calibrated residual at the least-squares exponent | 195 | 1.7 million |
 | Median violation of conservation if flows are read from radii at Murray's exponent | 12.2% | 16.5% |
