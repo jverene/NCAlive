@@ -28,3 +28,11 @@ The link plays the part of the stress-to-sleep relation. The restriction is the 
 - **Growth law (the link).** There are $\alpha > 0$ and $\kappa > 0$ such that $q_e = \kappa\, r_e^{\alpha}$ on every edge. This is the steady state of a flow-driven remodelling rule. Murray's law is the case $\alpha = 3$. The exponent is not assumed to be 3.
 
 Notes 01, Proposition 4, says the steady-state relation between conductance and flow depends on which local signal drives growth. The growth law is that relation, read from real data.
+
+## Proposition 5: radii give flows, up to one scale factor
+
+**Statement.** If the growth law holds with exponent $\alpha$, then $q_e / \kappa = r_e^{\alpha}$ on every edge. The flow in every edge, and the demand delivered at every terminal, are read from the radii alone, up to the common factor $\kappa$. If the total inflow $Q$ is measured, then $\kappa = Q \big/ \sum_{\text{leaves}} r^{\alpha}$ and every flow is absolute.
+
+**Proof.** Immediate from the link. ∎
+
+**Plain reading.** This turns a shape dataset into an environment for the NCA: the root is the source and each terminal is a sink with a known demand. No boundary conditions are needed. The network need not be a tree: where there are loops, conservation at a node becomes a check instead of a definition.
