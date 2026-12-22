@@ -217,3 +217,11 @@ Every number in the notes and in the other documents comes from one of these row
 | Weighted exponents 2.15 and 1.76 with 202 effective junctions | 913-segment file, computed by a reviewer | not in this repository | no |
 | Apparent viscosity 9.47 to 2.16 | Secomb code, run by a reviewer | not in this repository | no |
 | Prior art on Murray's law failing in microvessels | papers found by a reviewer by web search | none | no; not read by the assistant |
+
+## What has not been examined
+
+- `Descriptors.xlsx` in ImageCAS-X, and the contents of any `.vtk` or `.nii.gz` file.
+- The four Secomb 3D network files beyond their segment counts.
+- Any source file of the Secomb code other than the READMEs and the parameter files named above, `adapt.cpp`, and the lines of `dishem_generalized.cpp` that use `bifpar`.
+- The 1990 and later papers of the Secomb group, including the network map that would show which boundary leaves are inlets.
+- The flows, if any, published for the mesentery networks.
