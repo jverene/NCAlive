@@ -91,8 +91,32 @@ def secomb_networks():
     print("recorded %d Secomb network files" % len(rows))
 
 
+SECOMB_CODE = ["NetFlowV2", "FlowEstimateV1", "AngioAdaptRetina", "AngioAdapt20"]
+SECOMB_CODE_TERMS = "Public repository with no licence file. Read for reference, not redistributed"
+
+
+def secomb_code():
+    """Shallow clones of the Secomb lab's flow and adaptation code. The manifest pins each commit."""
+    rows = []
+    for repo in SECOMB_CODE:
+        url = "https://github.com/secomb/" + repo
+        path = os.path.join(DATA, "secomb-code", repo)
+        if not os.path.isdir(os.path.join(path, ".git")):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            subprocess.run(["git", "clone", "--quiet", "--depth", "1", url, path], check=True)
+        commit = subprocess.run(["git", "-C", path, "rev-parse", "HEAD"], check=True,
+                                capture_output=True, text=True).stdout.strip()
+        rows.append({"Item": "Secomb lab code: " + repo, "Path": os.path.relpath(path, ROOT),
+                     "Source": url + " at commit " + commit[:10],
+                     "Retrieved": time.strftime("%Y-%m-%d", time.gmtime()),
+                     "Bytes": "-", "SHA-256": "-", "Licence / terms": SECOMB_CODE_TERMS})
+    record(rows)
+    print("recorded %d Secomb code repositories" % len(rows))
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["secomb-networks"]:
-        secomb_networks()
+    STEPS = {"secomb-networks": secomb_networks, "secomb-code": secomb_code}
+    if len(sys.argv) == 2 and sys.argv[1] in STEPS:
+        STEPS[sys.argv[1]]()
     else:
         raise SystemExit(__doc__)
