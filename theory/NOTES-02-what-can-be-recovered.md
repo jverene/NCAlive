@@ -108,7 +108,7 @@ The true exponent is 3. Each cell is 60 trees, each with at least three junction
 | Proposition 6, 333 junctions | Each residual crosses zero exactly once, at the true exponent; the total residual is near zero at exactly one grid point |
 | Proposition 7, 330 junctions | Slope formula matches numerical differentiation to $6 \times 10^{-10}$ |
 | Proposition 8 (b), one junction, 1,500 trials each | Error sd against prediction: 0.0315 vs 0.0318 at $p = 0.5$; 0.046 vs 0.047 at $p = 0.8$; 0.129 vs 0.125 at $p = 0.95$; 0.469 vs 0.452 at $p = 0.99$. At $p = 0.99$, 193 trials had no root inside the search range, and the 0.469 is for the other 1,307 (note below) |
-| Proposition 8 (a), multiplicative noise | Flow log-error sd within 3% of $\alpha$ times the radius log-error sd, six conditions |
+| Proposition 8 (a), multiplicative noise | Not an independent test. The script forms the flow error as $\alpha$ times the drawn radius error, which is the proposition itself. The six conditions only confirm that the noise has the sd it was drawn with, to within 3.2% |
 | Proposition 8 (a), absolute noise of 0.02 | Flow log-error sd 0.068 for large vessels (206) against 0.25 for small ones (660) |
 | Pooled exponent | Larger error for unbalanced trees at every noise level |
 

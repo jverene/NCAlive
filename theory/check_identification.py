@@ -197,7 +197,9 @@ def check_exponent_error_formula():
 
 
 def check_pooled():
-    """Proposition 8: flow error is alpha times the radius error, and pooling junctions recovers the exponent."""
+    """Pooling junctions recovers the exponent (Proposition 8).
+    Proposition 8 (a) is exact algebra, so the flow figures here are alpha times the drawn radius
+    error by construction. Their sd checks the noise generator, not the proposition."""
     out = []
     for balance, spread, label in ((0.5, 0.1, "balanced"), (0.85, 0.05, "unbalanced")):
         for sigma in (0.01, 0.03, 0.1):
@@ -266,7 +268,7 @@ def main():
     for key, r in by.items():
         label, sigma = key
         ratio = r["flow_log_error_sd"] / (ALPHA * sigma)
-        assertions.append(("Prop 8: flow log-error sd is within 10%% of alpha x radius log-sd (%s, sd %.2f, ratio %.2f)" % (label, sigma, ratio),
+        assertions.append(("Sanity, not a test of Proposition 8 (a): the drawn radius noise has the sd it was generated with (%s, sd %.2f, ratio %.2f)" % (label, sigma, ratio),
                            0.9 <= ratio <= 1.1))
     for sigma in (0.03, 0.1):
         assertions.append(("Prop 7 consequence: pooled exponent error is larger for unbalanced trees (sd %.2f)" % sigma,
