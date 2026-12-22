@@ -55,3 +55,12 @@ Proposed order: (1) a reference sheet from real networks, (2) the flow simulator
 ### Status
 
 The inventory is factual. The shortlist and the order above were recommended on 2026-12-22 and have not been adopted. Nothing has been downloaded or built.
+
+## How it was compiled, and its limits
+
+- Five parallel searches: static organ shape (section 1), branching transport networks (section 2), developing organs over time (section 3), shape together with measured function (section 4), and NCA benchmarks and simulators (section 5). Section 6 lists what was searched for and not found.
+- The web search quota ran out partway through. Later entries were found by opening pages directly and through the Zenodo, GitHub, arXiv and Dryad indexes, so anything that needed keyword search to find may be missing.
+- Status column: **page** means the search opened the dataset's own page, repository or paper. **metadata** means it read the record's own Zenodo metadata but not the page. **secondary** means it saw only third-party lists or search results. **rechecked** means the main session also opened the page.
+- "Function" lists only measured functional data shipped with the dataset. "None" means shape only.
+- Counts, licences and access terms are as those pages stated at the time. Sites that were unreachable are flagged.
+- One count conflict: the two searches that looked at ACDC reported 100 labelled patients and 150 exams. The official page was unreachable for both. Both may be right (labelled training set against full cohort), but that is unconfirmed.
