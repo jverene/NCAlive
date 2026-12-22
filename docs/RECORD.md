@@ -177,3 +177,27 @@ That analogy became the schema of Notes 02: a link between what is measured and 
 **The second review confirmed the result.** It checked the general proof of Proposition 4 under its two hypotheses and the necessity example, and re-derived the slope and variance formulas of Notes 02.
 
 **Check results on 2026-12-22.** All twelve assertions held. On the zero-padded grid, 336 steps carried a difference, none violated the bound, and live cells made the bound tighter than the plain cone in 287 of them. On the torus, 315 and 280. Twenty fragment runs all showed a difference somewhere and none in the distant region. Covariance held exactly and all twenty control runs differed. Every constructed crossing flipped its cell. Of 200 sub-margin trials, 195 met the hypothesis throughout and none of those violated the bound. All 20 rules showed a jump at the threshold, the largest being 1.0.
+
+## Notes 02: what can be recovered from radii, and the second review
+
+**Content.** `theory/NOTES-02-what-can-be-recovered.md` takes the variables a vessel dataset has, radii and topology, and recovers the variables the experiment needs, flows and demands.
+
+- **Proposition 5.** Radii give flows up to one scale factor. A measured total inflow fixes the factor.
+- **Proposition 6.** Conservation identifies the exponent, and the identification is unique.
+- **Proposition 7.** Which junctions carry the information: balanced ones. The slope is $H(p) / (\alpha p)$, where $p$ is the larger child's share, so a junction with a tiny side branch says almost nothing.
+- **Proposition 8.** The error budget. Flow error is the exponent times the radius error. One junction's exponent has an error of 15.9 standard deviations of the radius noise when balanced and 226 when nearly degenerate.
+
+**The check script and its bugs.** `theory/check_identification.py` builds synthetic trees with a known law and tests Propositions 5 to 8. Its first run failed. The causes were three bugs in the script and one formatting error, none in the mathematics: a tree with no junction returned a default grid value as its exponent, fixed by requiring at least three junctions; the information formula was compared against an unnormalised derivative; a comprehension used a stale pair of variables. After the fixes all nineteen assertions held. The exponent from 333 junctions was exact; the single-junction error formula matched simulation to within 4%; under absolute radius noise the flow error was 0.068 for large vessels against 0.25 for small ones.
+
+**The second review**, pasted by the owner, ran both suites, confirmed the proofs of Propositions 4 to 8, and made six points.
+
+| The reviewer's point | What was done |
+|---|---|
+| One real error: the slope in the plain reading of Proposition 7 was given as 0.46 divided by the exponent | Corrected to $2 \ln 2 / \alpha^*$, about 1.39. The old number was the value at an exponent of 3, divided again |
+| Trials dropped from the search range at $p = 0.99$ compared a truncated sample with an untruncated formula | Investigated. In all 193 of 1,500 trials the noise had made the parent no wider than its larger child, which makes the residual negative for every exponent. Those junctions have no exponent at all. The script now counts them and the notes say what the figure leaves out. At $p = 0.95$ and below none were dropped |
+| The flow-error assertion is an identity by construction | Agreed. It and the table row now say that it checks the noise generator. The stated tolerance moved from 3% to 3.2% |
+| The download size of ImageCAS-X did not match: 2.6 GB in the survey against 934 MB in the notes | The record has two parts: 934 MB of data and 1.6 GB of pretrained weights. The download later confirmed which archive is which |
+| Risk of circularity with Murray's law | A new section: only terminal demands read from radii enter the NCA's environment, and internal radii and flows never reach the loss |
+| Consider the Secomb networks before ImageCAS-X | Recorded as the order of the real-data check, with ImageCAS-X second for cohort statistics |
+
+**Two changes the assistant made on its own.** The status lines of both notes now say "a review by another model" where they had said "an external review", so that they cannot be read as peer review. And the circularity section was corrected again after the fourth review: the leaves of the mesentery networks include inlets, and an inlet is a source, not a sink.
