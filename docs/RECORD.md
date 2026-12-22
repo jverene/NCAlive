@@ -126,3 +126,27 @@ What is abundant: static organ masks from thousands of CT and MRI scans, whole-e
 **The recommendation.** The owner asked: "ok so what do you think is most useful? or can we use a mix of all to sort of compile something and work through it". The assistant's answer was that the most useful single resource is the Secomb lab material: rat mesentery networks, their flow code and their adaptation model, in one place. Mesentery is a flat tissue, the closest real match to a 2D simulation. A small mixture is better than one dataset, with one job per dataset; compiling everything into one corpus would not work. The order proposed: a reference sheet of statistics from real networks; a flow simulator checked against the Secomb code; the minimal NCA experiment; a comparison. It was marked as a recommendation and stayed that way until the owner approved downloading.
 
 **The Purpose section.** The owner wrote: "btw also document the purpose of these like what i told you and what we are tryna do". The survey now opens with the question in the owner's words, where it comes from, the first experiment and the reason for each condition, the owner's constraints, why existing datasets were considered, one job per dataset, the rules for keeping data apart, and the status.
+
+## The theory programme (2026-12-22)
+
+**A proposal from another model.** The owner brought an "NCA Developmental Response Field Theory" and asked "how true do you think this is". It defined a rule-induced response field, a map from the law of the seed, the environment history and the intervention history to the probability law of development, and proposed four theorems.
+
+The assistant's verdict:
+
+- **What holds.** The four theorems are correct under their assumptions. The concepts are used correctly. The cited NCA papers exist; three were checked on arXiv. The central question is a real improvement: can one rule be canalised against seed and perturbation noise while staying plastic to changes in demand.
+- **What is weaker than it sounds.** Three of the four theorems are textbook and none is specific to NCAs: measurable maps compose; local rules have finite propagation speed; the variance decomposition of sensitivity analysis. The third theorem's assumption fails on real NCAs, because alive masking is a hard threshold, so the step is not Lipschitz. Its corollary about sharp transitions does not follow in practice. The second does not cover the transport experiment, because a flow solver recomputes the whole field in one step. And response fields of real organs cannot be compared with available data.
+- **What to take.** One question and four measurements, run on the planned experiment: canalisation, plasticity, functional adaptability, and whether independently trained rules respond the same way.
+
+The proposal was not developed further in this repository.
+
+**What the owner wants from theory.** In their words: "well to get to what we wanna prove i think we first need a clearer set definition of a good theory paper or a good theorem for the whole field to use yk? like we could get a few solid preprints out of this just so we can recite in the main papers so it doesnt get cluttered yk. separation of contributions. like i dont agree with from textbooks but like maybe just doing some hard raw math putting all these proofs together to get another proof or somethign under another variable. idk is that how math works"
+
+The assistant's answer: definitions can be the contribution; chaining known results is normal, and counts when the composition produces something an expert could not rebuild in an afternoon; a theorem is judged by tests, not effort. For a companion preprint to earn its place, the main paper should contain about three sentences of the form "by Theorem X of the companion". One theorem that would pass the tests is spatial integral action, with the internal model principle behind it; its novelty was unverified because search was unavailable.
+
+**The owner's reply.** "but thats kind of what im trying to get at. why dont we turn these textbook theorems into something specific for NCAs. like idk how to do math so its mostly up to you and im learning as i go but do you get the gist of what im trying ot say?"
+
+The assistant did the work of specialising instead of describing it: four propositions, each a standard result with something only an NCA has added, each with a proof and a brute-force check. The check ran first with 651 steps carrying a difference and no violation, 300 sub-margin changes that kept the live pattern, 600 of 600 constructed crossings that flipped a cell, and an input difference of two billionths that changed an output by up to one. That is Notes 01.
+
+**What the theorems are for.** The owner, in the message that also carried the first review: "yeah also the important thing is with these datasets that we have we only have certain variables we can input. so we kind of need theorems/proofs that allow us to input that data and turn it into either nca inputs or outputs so we can measure and objectify even when data isnt super clean or direct. like for stress and sleep as an analogy we don't have a direct measure of stress maybe but we do have sleep and we can reverse prove stress from there or something."
+
+That analogy became the schema of Notes 02: a link between what is measured and what is needed, a restriction that can be checked on the observations alone, a recovery of the needed quantity, and a sensitivity to error.
