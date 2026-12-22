@@ -55,3 +55,27 @@ $$g'(\alpha^*) = \frac{H(p)}{\alpha^*\, p}, \qquad H(p) = -p \ln p - (1-p)\ln(1-
 **Proof.** Differentiate: $g'(\alpha) = \ln(r_p/a)\,(r_p/a)^{\alpha} - \ln(b/a)\,(b/a)^{\alpha}$. At $\alpha^*$ the two powers are $1/p$ and $(1-p)/p$, and the two logarithms are $\tfrac{1}{\alpha^*}\ln\tfrac1p$ and $\tfrac{1}{\alpha^*}\ln\tfrac{1-p}{p}$. Substituting and simplifying gives the stated expression. ∎
 
 **Plain reading.** The exponent is read where a vessel splits into two of comparable size. A junction with a tiny side branch says almost nothing. At $p = 1/2$ the slope is $0.46 / \alpha^*$. At $p = 0.95$ it is 6.6 times smaller, and at $p = 0.99$, 24 times smaller.
+
+## Proposition 8: the error budget
+
+**Statement (a), flow.** If a radius is measured with a small relative error $\epsilon$, the flow read from it has relative error $\alpha \epsilon$. If the radius error is absolute, an uncertainty $\delta$ in the same units as $r$, the relative flow error is $\alpha \delta / r$. Large vessels give reliable flows. Small ones do not.
+
+*Proof.* $\ln q = \ln\kappa + \alpha \ln r$. ∎
+
+**Statement (b), exponent.** For a two-child junction with larger child's share $p$, and independent radius errors with log standard deviation $\sigma$, the exponent read from that one junction has an error of standard deviation
+$$\frac{\alpha^{*2}\, \sigma \sqrt{1 + p^2 + (1-p)^2}}{H(p)}$$
+to first order in $\sigma$.
+
+*Proof.* The residual moves by $\delta g = \tfrac{\alpha^*}{p}(\epsilon_p - \epsilon_a) - \tfrac{\alpha^*(1-p)}{p}(\epsilon_b - \epsilon_a)$, whose variance is $\tfrac{\alpha^{*2}}{p^2}\sigma^2\,(1 + p^2 + (1-p)^2)$. The zero moves by $\delta g / g'(\alpha^*)$. ∎
+
+**Plain reading.** At $p = 1/2$ the error is $15.9\, \sigma$, at $p = 0.95$ it is $62.5\, \sigma$, and at $p = 0.99$ it is $226\, \sigma$. With 1% noise on the radii, one balanced junction gives the exponent to about $\pm 0.16$. Pooling is always needed.
+
+For the pooled estimate over a whole tree, these notes give simulation numbers, not a formula.
+
+| Radius noise (log sd) | Exponent error, balanced trees | Exponent error, unbalanced trees |
+|---|---|---|
+| 0.01 | 0.035 | 0.055 |
+| 0.03 | 0.12 | 0.25 |
+| 0.10 | 0.68 | 1.03 |
+
+The true exponent is 3. Each cell is 60 trees, each with at least three junctions. From one tree, the exponent is usable only when radius noise is a few percent.
