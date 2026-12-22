@@ -60,3 +60,34 @@ Smaller points: the loss signs in one section are inverted; two sections have ma
 What the assistant would keep as is: the single-organism invariant, the failure list, reporting failed seeds, no automatic rewind, and the stop before online learning.
 
 One decision was put to the owner, the anchor, brain or body. It has not been taken in words. The work since has followed the owner's first message and taken transport as the function.
+
+## Function-first morphogenesis: the question and the minimal experiment
+
+**The question, in the owner's words.** Sent on 2026-12-20, after the PRD review: "more ideas: also in a different case cuz im thinking about organ growth and nanobots, morphogenesis is the study of a collective of cells and hwo they know what to grow what and when to stop growing. so can we train NCAs to meet a function/purpose that certain cells do and see if they always grow into a certain shape? like then if we can prove that its similar mathematically (use a proof or a theorem) in hamming distance or something to human organs that we test function for reciprocally (or any organ, i guess we test for all) then we can say the relation between this simulated average morphology and the real world human morphology when mapped to pixels or 3d can be modeled by ___. or something like that what do you think"
+
+The same message carried an answer from another model, which gave the direction its name, function-first morphogenesis, and stated its hypothesis: under a fixed environment, resource budget, cell-rule class and functional objective, does development converge to a reproducible family of morphologies, and does that family resemble the biological structures that perform the same function.
+
+This is the research question that the theory in this repository serves. Its parts are:
+
+1. Train an NCA to a function, with no shape target.
+2. See whether the shape it grows into repeats.
+3. State, as a theorem, the relation between the simulated shape and the shape of real organs that perform the same function.
+
+**The assistant's first answer: aim for a law, not a distance.** Murray's law is the realistic shape of the blank in the owner's sentence. Minimising pumping power plus the cost of maintaining blood gives flow proportional to radius cubed, so at each branch the parent's radius cubed is the sum of the children's. That is a theorem about a relation between measurements, not about voxel positions, and it holds across species whose vessels differ in detail. NCA voxels do not map to millimetres, so scale-free relations are the only comparison available. Neither of the two bounds in the pasted answer holds at voxel scale: similar function does not imply similar shape, and similar shape does not imply similar function, because flow goes as radius to the fourth and one missing voxel can sever a network. What is provable is narrower, and says nothing about biology. The biological correspondence can only be an empirical comparison of laws. Rediscovering Murray's law would be a validation, not a discovery. The open question is which functions have one anatomy and which have many.
+
+Three things the pasted answer had missed: whether the shape comes from the function or from the convolutional network's inductive bias, which is settled by changing the rule class; damage as the cheapest probe of uniqueness; and that this is development over many runs, not one lifetime, so it is its own experiment sharing the NCA code. On testing all organs: only functions that can be simulated can be tested. Transport is the right start.
+
+**A detour, and the owner's response.** The owner brought the other model's reply. It dropped its two bounds and proposed a "revised research question": can local developmental rules learned from global functional objectives recover known scale-free transport laws, tried as a family of objectives whose predicted exponent changes. The owner rejected the substitution. Their words are recorded in the assistant's notes of 2026-12-21, and the constraint is written into the survey: "take it back to first principles, theres no need to overcomplicate, don't just change the revised research question theres probably a way to make it work".
+
+That instruction has been treated as standing. It is a constraint in `DATASETS.md`. The assistant also keeps it as a rule for its own work: keep the experiment minimal, keep the owner's question, and when a critique says a claim overreaches, prove it as stated rather than rename it.
+
+**The minimal experiment.** A 2D transport task: a source, two or three sinks with demand, and cells that form conduits. Four conditions, each with its reason, each derivable on paper:
+
+- **The reward saturates at demand.** If reward is proportional to delivered flow, the best size is zero or the maximum, because flux through a tube scales with its width and so does cost. A cap makes growth stop when demand is met, so size tracks demand. This is also the beginning of an answer to "when to stop growing".
+- **A small background leak.** If only cells conduct, the reward is exactly zero until a complete conduit exists, so there is no learning signal to build one. A small background conductance makes the signal dense without moving the optimum.
+- **Two or three sinks.** With one source and one sink the optimum is a straight tube. Branching starts at two sinks, and that is where shape selection becomes a question.
+- **Sink positions move during training.** With a fixed layout a rule can learn one shape for that layout, which is target-shape learning in another form.
+
+Then the same rule is regrown many times, and independently trained rules are compared, to see what repeats. The first measurements need no theorem: flux delivered per sink, cell count against demand, and grown masks overlaid on one layout.
+
+It is a sibling of the PRD's one-lifetime work, not a part of it, because learning a rule takes many runs. It shares the NCA code. It has not been built. The plan is in `docs/NEXT-PHASE.md`.
