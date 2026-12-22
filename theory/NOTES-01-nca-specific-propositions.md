@@ -79,3 +79,49 @@ $$D_{t+1} \subseteq \big(D_t \oplus B\big) \cap \big(A(X_t) \cup A(X'_t)\big), \
 - Canalization should be measured as the margin along a trajectory, not as a Lipschitz constant of the whole map.
 - The half-alpha cells seen at wound sites in the earlier paper are low-margin cells.
 - A testable prediction, not a consequence: rules trained with damage or with modulation during training may hold a larger margin than rules trained without. This can be checked on the stored rollouts by plotting alpha against $\theta = 0.1$.
+
+## Proposition 4: exact tracking, pruning and a maintenance cost cannot all hold
+
+*Standard result used:* a leaky integrator has a steady-state offset (elementary integral control).
+
+**Theorem (general form).** Let $c(y,t) \in [0, c_{\max}]$ be the conductance of a growth channel, evolving by
+$$\dot c(y) = G\big(w(y;c),\, c(y)\big),$$
+under two hypotheses.
+
+- (H1) Signal-only growth. The rule reads one functional signal, the unmet-demand signal $w(y;c) \ge 0$, and $w(y;c) = 0$ for every $y$ whenever demand is met exactly.
+- (H2) Maintenance. $G(0, r) \le -\kappa(r)$ for every $r > 0$, with $\kappa(r) > 0$. A conduit that receives no signal shrinks.
+
+Then no equilibrium has both exact tracking and a conduit. If $c^*$ is an equilibrium and demand is met exactly, then $c^*(y) = 0$ for every $y$.
+
+**Proof.** At exact tracking $w = 0$, so $\dot c(y) = G(0, c^*(y)) \le -\kappa(c^*(y)) < 0$ wherever $c^*(y) > 0$. That contradicts $\dot c = 0$. ∎
+
+Under H1 and H2, pruning (H2 acting on a conduit that has lost its signal) and exact tracking exclude each other.
+
+**Corollary (linear model).** For $\dot c(y) = \gamma\, w(y;c)\, \pi(y) - \mu\, c(y)$ with $\pi > 0$ and $\gamma > 0$:
+
+1. $\mu = 0$: $c$ never decreases, and it stops changing at a site only when the signal there is zero. Nothing is pruned.
+2. $\mu > 0$: at an equilibrium $c^*$, $w(y;c^*) = \mu\, c^*(y) / (\gamma\, \pi(y))$. The signal left over at equilibrium is proportional to the cost rate. If $w = K\sigma$ with $K$ invertible, the unmet demand left over is $\sigma^* = (\mu/\gamma)\, K^{-1} \mathrm{diag}(1/\pi)\, c^*$, also proportional to $\mu$.
+
+*Proof.* Read off the equation in each case. ∎
+
+**The hypothesis is necessary.** If the rule also reads flux, all three can hold. Take one tube with conductance $c$, a sink of demand $d$ that absorbs $\min(\beta c, d)$, and the rule $\dot c = \gamma \min(\beta c, d) - \mu c$ with $\gamma\beta > \mu$. Then:
+
+- $c^* = \gamma d / \mu$ is the only nonzero equilibrium, and it lies above $d/\beta$;
+- it is stable: the right-hand side is positive below $c^*$ and negative above;
+- it delivers exactly $d$, for every $d > 0$;
+- a tube with no flux decays to zero;
+- the cost rate $\mu c$ is present.
+
+*Proof.* For $c < d/\beta$ the right-hand side is $(\gamma\beta - \mu)c > 0$. For $c \ge d/\beta$ it is $\gamma d - \mu c$. ∎
+
+So the trilemma holds for signal-only rules, and the way out is a signal that stays informative when demand is met. In the example that signal is the demand-capped flux, which equals the demand at exact tracking.
+
+**Scope.** This is a statement about designed growth rules in their expected-update form. It is not a theorem about every NCA trained on a reward with a material cost, because training can find rules that read other local quantities. It tells the experiment what to look for: a trained NCA that both tracks demand and prunes must be reading a signal that is still informative when demand is met.
+
+**Plain reading.** A conduit that grows only where demand is unmet cannot keep itself alive once demand is met, unless it is free to keep. Free conduits are never pruned.
+
+**What it changes.**
+- The first-experiment design pairs a reward that saturates at demand with a material cost. Proposition 4 says a rule driven only by unmet demand cannot have exact tracking and pruning at once. Under leak, the residual error is proportional to cost over gain.
+- In the NCA the removal rule is the alive mask of Proposition 3: a cell leaves the organism when alpha falls below the threshold. So "decays to zero" becomes "is removed" once the growth channel is tied to alpha.
+- The steady-state relation between conductance and flow depends on which local signal drives growth. Flux-driven growth gives one relation, unmet-demand-driven growth another. So a branching law is a signature of the growth signal, not of the function alone. The NCA experiment can test this by training with different local growth signals for the same function.
+- A switched decay (decay only while demand is met) is not analyzed here.
