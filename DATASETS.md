@@ -158,7 +158,7 @@ Searched for and not found in this section: MM-WHS whole-heart set (sites unreac
 | Dataset | What's in it | Scale | Function | Access / licence | Status |
 |---|---|---|---|---|---|
 | [ImageCAS](https://github.com/XiaoweiXu/ImageCAS-A-Large-Scale-Dataset-and-Benchmark-for-Coronary-Artery-Segmentation-based-on-CT) | Coronary CT angiography with artery labels | About 1,000 scans | None | Email the author for link and password; also on Kaggle | page |
-| [ImageCAS-X](https://zenodo.org/records/23562647) | Coronary CT angiography with centerlines, lumen and segment masks, meshes and scan-level descriptors | 800 scans; 2.6 GB | None | Open, CC BY 4.0 | page, rechecked |
+| [ImageCAS-X](https://zenodo.org/records/23562647) | Coronary CT angiography with centerlines, lumen and segment masks, meshes and scan-level descriptors | 800 scans; 934 MB for the dataset archive, 1.6 GB more for the pretrained weights | None | Open, CC BY 4.0 | page, rechecked |
 | [ARCADE](https://zenodo.org/records/10390295) | X-ray coronary angiography images with branch and stenosis labels; 2D | 2,400 images | None | Open, CC0 | metadata |
 | ASOCA (see 1.2) | Coronary CT angiography with lumen masks | 40 training and 20 test scans | Disease group only | UK Data Service | page |
 | [IntrA](https://github.com/intra3d2019/IntrA) | Cerebral vessel meshes from MRA with aneurysm labels | 103 models, 1,909 segments | None | Open; no licence stated | page |
