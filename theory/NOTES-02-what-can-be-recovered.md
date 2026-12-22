@@ -79,3 +79,13 @@ For the pooled estimate over a whole tree, these notes give simulation numbers, 
 | 0.10 | 0.68 | 1.03 |
 
 The true exponent is 3. Each cell is 60 trees, each with at least three junctions. From one tree, the exponent is usable only when radius noise is a few percent.
+
+## What this gives for each dataset
+
+| Dataset | Observed | Recovered through Propositions 5 to 8 | Main limit |
+|---|---|---|---|
+| Secomb mesentery networks | Topology, lengths, diameters; total inflow for two networks | Absolute flows in every segment and terminal | Rat mesentery; the lab's own flow solver does not need the growth law |
+| ImageCAS-X | Centerlines and lumen masks of 800 coronary trees | Radii, then the exponent and relative flows per tree; the spread of junction shares across patients | CT resolution limits radius accuracy, most for small vessels; smallest vessels missing |
+| VesselGraph | 12 mouse brain graphs with radii | The same, across individuals | Extracted from light-sheet microscopy; non-commercial licence |
+| OCTA-500 | Retinal projections with vessel masks | Widths and topology; the exponent only where the projection has no false junction | Overlapping layers; no radii supplied |
+| HIRROS | Root graphs over time | Growth rates and order of branching; not flows | Widths would be needed |
