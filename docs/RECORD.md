@@ -91,3 +91,38 @@ That instruction has been treated as standing. It is a constraint in `DATASETS.m
 Then the same rule is regrown many times, and independently trained rules are compared, to see what repeats. The first measurements need no theorem: flux delivered per sink, cell count against demand, and grown masks overlaid on one layout.
 
 It is a sibling of the PRD's one-lifetime work, not a part of it, because learning a rule takes many runs. It shares the NCA code. It has not been built. The plan is in `docs/NEXT-PHASE.md`.
+
+## The dataset survey (2026-12-21 to 22)
+
+**The request.** The owner wrote: "why cant we use existing datasets on this maybe. if there are any i know its probably hard. dont make finalized decisions just report on what is available. and be very thorough diligent and extensive". The assistant accepted the push: it had leaned on "simulate it" without checking what real data existed.
+
+**What was done.** `DATASETS.md` is an inventory in six sections, compiled by five parallel searches, one per category:
+
+1. Static 3D organ shape.
+2. Branching transport networks.
+3. Developing organs over time.
+4. Shape together with measured function.
+5. NCA benchmarks, model collections and simulators.
+6. What was searched for and not found.
+
+Each entry carries a status: whether the search opened the dataset's own page, read only the record's metadata, saw only third-party lists, or whether the main session rechecked it.
+
+**How the searches ran.** Two went quiet: the one on benchmarks had run 46 minutes with no progress in the last 15, and the one on static organ shape stopped for a time. Three reported first, then four, then all five.
+
+**What the main session rechecked.** It opened fourteen returned records itself. Thirteen matched the search's description. The Cell Tracking Challenge entry needed a correction.
+
+**What could not be reached.** The web search quota ran out partway and is not available again until 2026-12-27. Later entries came from opening pages directly and from the Zenodo, GitHub, arXiv and Dryad indexes, so anything that needed a keyword search to find may be missing. Several hosts were unreachable: LiTS, MM-WHS, Z-Brain, DMDD, CAMUS, COPDGene and the M&Ms site. A kidney-organoid light-sheet deposit in the Image Data Resource timed out twice, so its contents are unconfirmed. One count conflict is unresolved: two searches reported the ACDC dataset as 100 labelled patients and 150 exams.
+
+**The gaps it found.**
+
+- No public network ships geometry with measured flow per vessel. The closest are the Secomb and Pries structural networks with total flow only, velocity maps from one mouse brain, and in-vitro flow phantoms.
+- No public 4D image series of a branching organ developing. The papers image them; the data is on request.
+- No clinical dataset pairing shape with measured function for coronary flow reserve, kidney function, bone or muscle.
+- No standard benchmark for morphogenesis or NCA regeneration.
+- No lymphatic or mycelial network datasets.
+
+What is abundant: static organ masks from thousands of CT and MRI scans, whole-embryo time-lapse with lineage for small organisms, vessel and airway segmentations, and one large artificial shape-with-function set.
+
+**The recommendation.** The owner asked: "ok so what do you think is most useful? or can we use a mix of all to sort of compile something and work through it". The assistant's answer was that the most useful single resource is the Secomb lab material: rat mesentery networks, their flow code and their adaptation model, in one place. Mesentery is a flat tissue, the closest real match to a 2D simulation. A small mixture is better than one dataset, with one job per dataset; compiling everything into one corpus would not work. The order proposed: a reference sheet of statistics from real networks; a flow simulator checked against the Secomb code; the minimal NCA experiment; a comparison. It was marked as a recommendation and stayed that way until the owner approved downloading.
+
+**The Purpose section.** The owner wrote: "btw also document the purpose of these like what i told you and what we are tryna do". The survey now opens with the question in the owner's words, where it comes from, the first experiment and the reason for each condition, the owner's constraints, why existing datasets were considered, one job per dataset, the rules for keeping data apart, and the status.
