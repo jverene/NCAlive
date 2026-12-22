@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""What the Secomb mesentery network files hold, read from the files rather than the web pages.
+"""What the Secomb network files hold, read from the files rather than the web pages.
 
 Run after `scripts/download.py secomb-networks`. The files are read as text only.
 The assertions guard the facts that any later analysis relies on. The exit code is non-zero if one fails.
 
+One number is printed and not asserted: for the brain network, the slope of log flow on log diameter.
+Its diameters are whole microns and its flows are quantised, so it is a first look.
+
 Run:  python3 -I scripts/inspect_secomb.py
 """
 import collections
+import math
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -60,6 +64,35 @@ def structure(segments):
     return degree, len(seen) == len(degree), len(segments) - len(degree) + 1
 
 
+BRAIN = "brain99-e3b4e90e0403c235.txt"
+BRAIN_FLOW = "brainflow1-6e72340752302ea3.txt"
+
+
+def brain_network():
+    """One network in two files, joined on the segment number. The geometry file gives, per segment,
+    its diameter in microns and its length. The flow file gives the diameter again, a flow in
+    10^-8 cm3/s and a velocity in mm/s. The page does not say whether the flows were measured
+    or computed."""
+    geometry, flow = {}, {}
+    with open(os.path.join(NETWORKS, BRAIN), encoding="utf-8", errors="replace") as f:
+        for line in f:
+            t = line.split()
+            if len(t) >= 11 and all(x.replace(".", "", 1).isdigit() for x in t[:5]):
+                geometry[int(t[0])] = (float(t[3]), float(t[4]))
+    with open(os.path.join(NETWORKS, BRAIN_FLOW), encoding="utf-8", errors="replace") as f:
+        for line in f:
+            t = line.split()
+            if len(t) == 4 and all(x.replace(".", "", 1).isdigit() for x in t):
+                flow[int(t[0])] = (float(t[1]), float(t[2]), float(t[3]))
+    return geometry, flow
+
+
+def tube_flow(diameter, velocity):
+    """The flow through a tube, in the flow file's units, from its diameter in microns and its
+    velocity in mm/s."""
+    return velocity * 3.141592653589793 * (diameter / 2.0) ** 2 * 1e-6 * 1e5
+
+
 def report(name, segments, boundary):
     degree, connected, rank = structure(segments)
     diameters = sorted(s[3] for s in segments)
@@ -78,6 +111,17 @@ def main():
     len90 = lengths(NINE_LENGTHS)
     a = report("913-segment network", nine, boundary)
     b = report("546-segment network", five, five_boundary)
+    geometry, flow = brain_network()
+    shared = sorted(k for k in geometry if k in flow)
+    ratios = sorted(flow[k][1] / tube_flow(flow[k][0], flow[k][2]) for k in shared)
+    xs = [math.log(flow[k][0]) for k in shared]
+    ys = [math.log(flow[k][1]) for k in shared]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+    print("brain network: %d segments in the geometry file, %d of them with a flow row" % (len(geometry), len(shared)))
+    print("  diameters %s microns" % sorted(set(flow[k][0] for k in shared)))
+    print("  listed flow against the flow of a tube of that diameter: ratio %.4f to %.4f" % (ratios[0], ratios[-1]))
+    print("  first look, not asserted: slope of ln flow on ln diameter %.2f over %d segments" % (slope, len(shared)))
     assertions = [
         ("the 913-segment file has 913 segments and 652 nodes, as its page states",
          a["segments"] == 913 and a["nodes"] == 652),
@@ -89,6 +133,12 @@ def main():
         ("the 546-segment file has 546 segments", b["segments"] == 546),
         ("both mesentery networks contain loops", a["rank"] > 0 and b["rank"] > 0),
         ("the cycle rank of the 913 network is 262, the value first read on 2026-12-22", a["rank"] == 262),
+        ("the brain geometry file has 50 segments and every one has a flow row",
+         len(geometry) == 50 and len(shared) == 50),
+        ("both brain files give the same diameter for every segment",
+         all(abs(geometry[k][0] - flow[k][0]) < 1e-9 for k in shared)),
+        ("each listed brain flow is the flow of a tube of that diameter at the listed velocity, within 2%",
+         all(abs(r - 1.0) < 0.02 for r in ratios)),
     ]
     for name, ok in assertions:
         print(("PASS  " if ok else "FAIL  ") + name)
