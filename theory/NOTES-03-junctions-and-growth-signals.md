@@ -32,3 +32,15 @@ Conversely, given three radii with $r_1 > r_2$, the equation $x^{a} + y^{a} = 1$
 **Plain reading.** Nothing in the statement or the proof mentions a tree or a flow direction. Loops change nothing for the junction law. What loops change is Proposition 5 of Notes 02: the terminal demands no longer fix the interior flows by conservation alone. A tie for the widest segment rejects the law at that junction for every exponent. A test that solves each junction for its exponent has to drop ties. A test that evaluates residuals at one exponent keeps them.
 
 **What is and is not new.** Ordering the three vessels by width is standard in morphometry. The contribution is the proof that the law forces that ordering, which makes the test valid on any network, and the result about ties.
+
+## Proposition 10: the plane, and a bound not to mistake for a finding
+
+**Statement.** Under the link every junction lies on the curve $x^{\alpha} + y^{\alpha} = 1$ of its exponent. On any such curve, since $x \le y$,
+$$\alpha \le \frac{\ln 2}{-\ln y},$$
+with equality exactly when $x = y$. Murray's law is the curve for $\alpha = 3$. On it the trunk keeps at least $2^{-1/3} \approx 0.794$ of its width, so no Murray junction lies below that.
+
+**Proof.** $2y^{\alpha} \ge x^{\alpha} + y^{\alpha} = 1$, so $y^{\alpha} \ge 1/2$. Take logarithms and divide by $-\ln y$, which is positive. Equality holds exactly when $x^{\alpha} = y^{\alpha}$. On Murray's curve the smallest $y$ is at $x = y$, where $2y^3 = 1$. ∎
+
+**Plain reading.** When the two narrower vessels are similar, the trunk ratio alone fixes the exponent. A summary of exponents in bands of $y$ then reports this bound, not a property of vessels. In the lowest band of the mesentery data that is what happens. In the other bands the exponent sits well below the bound; the table below gives both. The remedy is not a better summary of exponents. It is to stop estimating an exponent for a network, and to compare clouds of junctions in the plane, by trunk size.
+
+**Why pooling gives no single answer.** A pooled exponent is a weighted average over junctions, and the weights depend on which residual is pooled. On the 913-segment network the plain least-squares exponent is 1.82, and the exponent with weights inverse to the noise is 2.38, with an effective count of 60 junctions out of 234. On the 546-segment network they are 1.34 and 2.25. The cloud does not lie on one curve, so the average moves with the weights. A reviewer reported 2.15 and 1.76 with weights that were almost uniform, 202 effective junctions out of 234. Almost uniform weights are what an error proportional to the radius gives. The 913 file is rounded in absolute steps of 0.5 µm, so its narrow trunks are measured far worse than its wide ones. Neither pair of numbers should be quoted as the exponent of a network.
