@@ -4,9 +4,10 @@
 
 The project owner asked to turn standard ("textbook") results into statements that are specific to neural cellular automata, so that the main experiment papers can cite them instead of carrying the theory inline. These notes are the first pass.
 
-- Written by the assistant on 2026-12-22 and revised the same day after an external review. The proofs are short and were checked by reasoning.
+- Written by the assistant on 2026-12-22 and revised the same day after a review by another model. The proofs are short and were checked by reasoning.
 - Propositions 1 to 3 were checked by brute force on a small grid: `theory/check_propositions.py`. It prints every assertion it makes, including the non-vacuity and control conditions. Proposition 4 is algebra and is not simulated.
-- Nobody else has reviewed the proofs. These notes are the seed of a preprint, not a preprint.
+- A second review by another model on the same day re-ran the script with all twelve assertions holding and found the proof of Proposition 4 sound. It brought no correction for these notes.
+- These notes are the seed of a preprint, not a preprint, and have not been through peer review.
 
 Each section gives the statement, the proof, a plain reading, and what it changes in the experiments.
 
