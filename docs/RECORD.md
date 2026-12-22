@@ -439,6 +439,7 @@ Every mistake the assistant made that it knows of, in order, with where it was c
 18. **The Notes 03 check script, on its way to passing.** The eight faults listed in the second contest. All caught by running the script and inspecting the failures. None touched a proposition.
 19. **A radius error applied to diameters in the committed check script**, and the phrase "about 300 times the rounding noise" in conversation. The calibrated residual was four times too large. Caught by the audit, after the owner's caution.
 20. **In the first draft of this record**, figures were written from memory before being checked against the transcript and recomputed. They reproduced, but only a scratch script produced the per-junction spread and the band counts, so those were added to the committed check script first. One figure was wrong: the median violation of conservation is 12 to 17%, not 12 to 18%.
+21. **A factor of two inconsistent in the proof of Proposition 12.** The statement defines the work with a half, and two intermediate expressions in the proof were computed without it. The exponent is a ratio and was never affected, and the script's checks are numerical. Found by the assistant on 2026-12-22, while deriving the network version, and corrected.
 
 One process note: a background download was started without silencing its progress meter, and its log ran to hundreds of lines. Later background commands are silent.
 
