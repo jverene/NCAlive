@@ -150,3 +150,30 @@ The assistant did the work of specialising instead of describing it: four propos
 **What the theorems are for.** The owner, in the message that also carried the first review: "yeah also the important thing is with these datasets that we have we only have certain variables we can input. so we kind of need theorems/proofs that allow us to input that data and turn it into either nca inputs or outputs so we can measure and objectify even when data isnt super clean or direct. like for stress and sleep as an analogy we don't have a direct measure of stress maybe but we do have sleep and we can reverse prove stress from there or something."
 
 That analogy became the schema of Notes 02: a link between what is measured and what is needed, a restriction that can be checked on the observations alone, a recovery of the needed quantity, and a sensitivity to error.
+
+## Notes 01: four propositions for NCAs, and the first review
+
+**Content.** `theory/NOTES-01-nca-specific-propositions.md` states and proves four results about a neural cellular automaton with alive masking.
+
+- **Proposition 1.** Influence travels only through live cells. The difference between two runs stays inside the light cone intersected with the cells live in at least one run.
+- **Proposition 2.** Moving the seed is moving the environment. A symmetry of the grid carries a run to the shifted run, so seed placement and environment placement are one variable.
+- **Proposition 3.** Alive masking makes development piecewise smooth. Inside a margin from the alive threshold the step is Lipschitz; when the margin is crossed a cell is born or dies and the step can jump. A lemma bounds the growth of a perturbation that stays inside the margin.
+- **Proposition 4.** Exact tracking, pruning and a maintenance cost cannot all hold. For a rule that reads only unmet demand, no equilibrium has both exact tracking and a conduit.
+
+**The check script.** `theory/check_propositions.py` builds a 9 by 9 grid with three channels and an alive threshold of 0.1, and tests Propositions 1 to 3 by brute force on a zero-padded grid and on a torus. Proposition 4 is algebra and is not simulated.
+
+**The first review**, pasted by the owner, ran both scripts and made five points.
+
+| The reviewer's point | What was done |
+|---|---|
+| Proposition 3's second statement did not follow as worded. The difference at a crossing need not stay large, as the live-side output can itself approach zero | Reworded: the step is discontinuous at a crossing whenever the output on the live side is nonzero. The jump test now reports how many rules show a jump, not only the largest one |
+| Some failures would still have printed "all checks passed": crossings that do not flip, a zero jump, no completed trial, controls that match | Rewritten as twelve named assertions, including non-vacuity and control conditions |
+| The lemma guaranteed the matching live pattern only up to time $T - 1$, not at $T$ | Now stated for times 0 to $T - 1$, and for time $T$ only when the final difference is also inside the margin |
+| "Fragments cannot coordinate" was too broad. Fragments can grow toward each other, or be coupled by an external field | Narrowed to a sufficient condition: no influence passes through space that stays dead in both runs |
+| Proposition 4 was about one integrator, and broader than its algebra. It should be renamed, and the "oscillation instead of settling" claim should be proved or removed | Not renamed, on the owner's instruction. Proved in a general form under two hypotheses, with a linear corollary, an example showing that the hypothesis is necessary, and a statement of scope. The oscillation claim was removed and listed as an open target |
+
+**The owner's instruction on the last point.** "but its bad adivce to chance the name, dont change who you want to be change who you are. sos just edit it until its right if necessary, if not then ignore".
+
+**The second review confirmed the result.** It checked the general proof of Proposition 4 under its two hypotheses and the necessity example, and re-derived the slope and variance formulas of Notes 02.
+
+**Check results on 2026-12-22.** All twelve assertions held. On the zero-padded grid, 336 steps carried a difference, none violated the bound, and live cells made the bound tighter than the plain cone in 287 of them. On the torus, 315 and 280. Twenty fragment runs all showed a difference somewhere and none in the distant region. Covariance held exactly and all twenty control runs differed. Every constructed crossing flipped its cell. Of 200 sub-margin trials, 195 met the hypothesis throughout and none of those violated the bound. All 20 rules showed a jump at the threshold, the largest being 1.0.
