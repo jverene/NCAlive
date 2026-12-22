@@ -94,6 +94,8 @@ The true exponent is 3. Each cell is 60 trees, each with at least three junction
 
 The experiment asks whether function alone produces a branching structure. So only what Proposition 5 gives at the terminals may enter the NCA's environment: each visible terminal of the real network is a sink, with the demand read from its radius. The radii and flows of the internal segments stay on the scoring side and never reach the loss. If they did, the NCA would be rewarded for copying Murray's law and the test would be circular. The exponent estimated from a real network is a comparison target, not an input.
 
+Propositions 5 to 8 also set the order of the real-data check. The Secomb mesentery networks come first. They are small text files with the topology and diameters of every segment and a measured total inflow, and the group's published flow code can compute segment flows from the same geometry without any growth law. That lets Proposition 5 be tested against something it did not assume: flows read from radii against flows from the code. ImageCAS-X comes second, for the spread of the exponent and of the junction shares across its 800 trees.
+
 ## What it does not give
 
 - **It is a model.** The growth law assumes a steady state and a radius that depends on flow alone. The restriction is checkable, and failing it is informative.
