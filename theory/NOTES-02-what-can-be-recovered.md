@@ -84,7 +84,7 @@ The true exponent is 3. Each cell is 60 trees, each with at least three junction
 
 | Dataset | Observed | Recovered through Propositions 5 to 8 | Main limit |
 |---|---|---|---|
-| Secomb mesentery networks | Topology, lengths, diameters; total inflow for two networks | Absolute flows in every segment and terminal | Rat mesentery; the lab's own flow solver does not need the growth law |
+| Secomb mesentery networks | Topology and diameters for two networks, lengths for the 913-segment one; total inflow for both | A demand at each terminal; flows where a flow solution gives the directions | Rat mesentery. Both networks contain loops (cycle ranks 262 and 159), so a junction cannot be oriented from radii alone, and conservation does not derive the flows from the terminal demands |
 | ImageCAS-X | Centerlines and lumen masks of 800 coronary trees | Radii, then the exponent and relative flows per tree; the spread of junction shares across patients | CT resolution limits radius accuracy, most for small vessels; smallest vessels missing |
 | VesselGraph | 12 mouse brain graphs with radii | The same, across individuals | Extracted from light-sheet microscopy; non-commercial licence |
 | OCTA-500 | Retinal projections with vessel masks | Widths and topology; the exponent only where the projection has no false junction | Overlapping layers; no radii supplied |
@@ -94,7 +94,7 @@ The true exponent is 3. Each cell is 60 trees, each with at least three junction
 
 The experiment asks whether function alone produces a branching structure. So only what Proposition 5 gives at the terminals may enter the NCA's environment: each visible terminal of the real network is a sink, with the demand read from its radius. The radii and flows of the internal segments stay on the scoring side and never reach the loss. If they did, the NCA would be rewarded for copying Murray's law and the test would be circular. The exponent estimated from a real network is a comparison target, not an input.
 
-Propositions 5 to 8 also set the order of the real-data check. The Secomb mesentery networks come first. They are small text files with the topology and diameters of every segment and a measured total inflow, and the group's published flow code can compute segment flows from the same geometry without any growth law. That lets Proposition 5 be tested against something it did not assume: flows read from radii against flows from the code. ImageCAS-X comes second, for the spread of the exponent and of the junction shares across its 800 trees.
+Propositions 5 to 8 also set the order of the real-data check. The Secomb mesentery networks come first. They are small text files with the topology and diameters of every segment and a measured total inflow, and the group's published flow code can compute segment flows from the same geometry without any growth law. That lets Proposition 5 be tested against something it did not assume: flows read from radii against flows from the code. Only the 913-segment network has segment lengths, which a flow solution needs, and both networks contain loops, so the comparison is between flow magnitudes, not the derivation of flows from terminal demands. ImageCAS-X comes second, for the spread of the exponent and of the junction shares across its 800 trees.
 
 ## What it does not give
 
