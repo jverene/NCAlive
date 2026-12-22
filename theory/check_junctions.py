@@ -262,7 +262,7 @@ def median(values):
 
 def check_secomb(name, step):
     """The two mesentery networks as clouds in the triangle."""
-    sd_abs = (step / 4.0) / math.sqrt(3.0)            # rounding to the nearest step: sd of the radius, microns
+    sd_abs = (step / 2.0) / math.sqrt(3.0)            # rounding of the diameter to the nearest step: its sd, in microns
     js = [r for r in secomb_junctions(name) if r[0] >= 15.0]
     wide = [r for r in js if r[0] > r[1]]
     grid = [0.3 + 0.002 * i for i in range(2701)]
