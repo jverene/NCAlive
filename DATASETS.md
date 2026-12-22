@@ -412,3 +412,18 @@ Searched for and not found in this section: coronary anatomy paired with measure
 | [Lobo and Levin planarian models](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004295) | Formalised planarian regeneration experiments plus reverse-engineered regulatory network models | 16 experiments | Regeneration outcome per cut | Paper CC BY 4.0; code licence not stated | page |
 
 Searched for and not found in this section: a published platform for comparing morphogenesis models; a standardised NCA regeneration benchmark with fixed damage protocols; the raw Physarum data behind Tero et al. 2010; Jeff Jones' 2010 Physarum implementation; an NCA model zoo on Hugging Face; public EmbryoMaker code; a dataset of all possible planarian cuts; Sage Jenson's Physarum code; a licence file for the Secomb code.
+
+## 6. Gaps across all sections
+
+Things that were searched for and did not turn up as public data:
+
+- A vascular or transport network shipped as geometry together with measured per-vessel flow. The closest items are the Secomb and Pries structural files with total flow only, the velocity maps from one mouse brain (2.1), and in-vitro 4D flow phantoms (2.4).
+- Clinical shape paired with function for the coronary arteries (fractional flow reserve), the kidney (measured clearance with masks), trabecular bone (compression to failure), and muscle (measured strength with images).
+- An open in-vivo cohort 4D flow MRI dataset.
+- Raw measurement tables from the classic branching-law and coronary cast studies.
+- Lymphatic and mycelial network datasets.
+- Time-lapse of branching organs: lung, kidney, mammary gland, salivary gland, prostate and developing vasculature are imaged in papers, but no public 4D image dataset was found. What is public over time is whole embryos with cell-level lineage (C. elegans, ascidian, zebrafish, fly, beetle), one mouse E7.5 example, and plant root time-lapse.
+- A standard morphogenesis or NCA regeneration benchmark.
+- A population-scale shape model for abdominal organs (heart, rib cage and skull models do exist).
+- Several atlas hosts were unreachable at the time of the survey: MM-WHS, LiTS, Z-Brain, the Michigan human embryo MRI, DMDD, and the M&Ms challenge site. They may exist; their current access route is unconfirmed.
+
