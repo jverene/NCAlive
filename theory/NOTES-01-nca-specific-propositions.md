@@ -39,3 +39,20 @@ $$D_{t+1} \subseteq \big(D_t \oplus B\big) \cap \big(A(X_t) \cup A(X'_t)\big), \
 - Common firing masks are required. With independent masks the two states differ everywhere and the statement says nothing.
 - If the environment field fed to the cells is computed by a global solver (as in the transport experiment), a local change alters the field everywhere at once. If the solver instead runs a fixed number $k$ of local relaxation steps per NCA step, the bound holds with radius $\rho + k$.
 - In the checks, the live-cell restriction is exercised by the propagation test (it reduced the plain cone in 287 of 336 difference-bearing steps on the zero-padded grid). The fragment-isolation test only covers the distance case: every cell of its distant region already lies outside the plain cone.
+
+## Proposition 2: moving the seed is moving the environment
+
+*Standard result used:* an equivariant map has an equivariant pushforward.
+
+**Statement.** Let $G$ be a group of grid symmetries that preserves neighbourhoods (for example translations on a torus), and suppose the rule is $G$-equivariant. Then for masks $(u_t)$ and any $g \in G$, shifting the state, the environment and the masks by $g$ shifts the outcome by $g$. Since independent firing masks have a $G$-invariant law, the morphology law is covariant: $\nu(g\cdot X_0,\ g\cdot e) = g\cdot \nu(X_0,\ e)$.
+
+**Corollary.** $\nu(g\cdot X_0,\ e) = g\cdot \nu(X_0,\ g^{-1}\cdot e)$. Moving the seed by $g$ and moving the environment by $-g$ produce the same outcome, up to the shift $g$.
+
+**Proof.** Induction over steps: each step commutes with $g$ by equivariance; the mask law is unchanged by $g$. ∎
+
+**Plain reading.** Seed placement and environment placement are not two separate things. An organism can only track where things are relative to itself. It cannot be canalized against seed placement while tracking absolute sink placement.
+
+**What it changes.**
+- Any canalization or plasticity measure that compares raw grids reports the symmetry as variation. Measures must compare up to $G$: align seeds first, or use observables that ignore placement.
+- In the variance decomposition of a response (seed term, environment term, interaction), the two terms are confounded along the symmetry directions unless the symmetry is quotiented out first.
+- On a zero-padded grid the boundary breaks translations. NCAlive's PRD (section 6.2) defaults to zero padding and no wrapping, so there seed placement is genuine variation. On a torus it is not. The boundary convention decides which one it is.
