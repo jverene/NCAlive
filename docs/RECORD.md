@@ -237,3 +237,18 @@ That analogy became the schema of Notes 02: a link between what is measured and 
 **What the archive's own change log said.** Version 2 fixed surfaces at bifurcations, extended centrelines to the ostium, and removed centreline loops in six named cases. So any loop found in these trees is suspect until checked.
 
 **Details.** Every file, its size, its format and its terms is in `docs/DATA.md`.
+
+## What the files showed
+
+Reading the downloaded files corrected the survey and changed the plan.
+
+1. **The 546- and 913-segment files hold no lengths.** The page says the files give topology, lengths and diameters. They give end nodes and diameters, and a list of boundary nodes. Lengths exist only for the 913-segment network, in the separate 1990 file.
+2. **The 1990 file is the same network as the 913-segment file**, with the same end nodes and diameters for all 913 segments, and lengths.
+3. **Both mesentery networks contain loops.** 262 independent loops in the 913 network and 159 in the 546. They are not trees, so flow directions cannot be read from radii by conservation alone.
+4. **The brain page ships a flow per segment** for its 50-segment network, in a second file. The page does not say whether the flows are measured or computed. The geometry is from corrosion casts, so they are almost certainly computed. Each listed flow matches the flow of a tube of that diameter at the listed velocity to within 0.2%.
+5. **The leaves include inlets.** Each network has boundary leaves, 65 and 36, and the files do not say which are inlets. The widest segment touching a boundary node is 65.0 µm in the 913 network and 58.8 µm in the 546.
+6. **The two mesentery files have different rounding.** 0.5 µm in the 913 file, 0.01 µm in the 546. The same noise model cannot be used for both.
+7. **Diameters are diameters.** Every threshold and every error in the notes refers to a diameter.
+8. **Inside the Secomb code**: its flow solver is an iterative relaxation; its diameter rule reads shear stress, pressure and a conducted metabolic signal, so the signal depends on context; and one of its repositories estimates flows where boundary conditions are incomplete.
+
+The survey was corrected for the first, second and fourth points, and the limits they imply were written into Notes 02 and Notes 03.
