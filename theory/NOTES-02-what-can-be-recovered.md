@@ -54,7 +54,7 @@ $$g'(\alpha^*) = \frac{H(p)}{\alpha^*\, p}, \qquad H(p) = -p \ln p - (1-p)\ln(1-
 
 **Proof.** Differentiate: $g'(\alpha) = \ln(r_p/a)\,(r_p/a)^{\alpha} - \ln(b/a)\,(b/a)^{\alpha}$. At $\alpha^*$ the two powers are $1/p$ and $(1-p)/p$, and the two logarithms are $\tfrac{1}{\alpha^*}\ln\tfrac1p$ and $\tfrac{1}{\alpha^*}\ln\tfrac{1-p}{p}$. Substituting and simplifying gives the stated expression. ∎
 
-**Plain reading.** The exponent is read where a vessel splits into two of comparable size. A junction with a tiny side branch says almost nothing. At $p = 1/2$ the slope is $0.46 / \alpha^*$. At $p = 0.95$ it is 6.6 times smaller, and at $p = 0.99$, 24 times smaller.
+**Plain reading.** The exponent is read where a vessel splits into two of comparable size. A junction with a tiny side branch says almost nothing. At $p = 1/2$ the slope is $2 \ln 2 / \alpha^* \approx 1.39 / \alpha^*$. At $p = 0.95$ it is 6.6 times smaller, and at $p = 0.99$, 24 times smaller.
 
 ## Proposition 8: the error budget
 
