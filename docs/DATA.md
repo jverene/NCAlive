@@ -132,3 +132,23 @@ Four files with the same layout as `brain99`: segment number, node name, node fr
 | `rattum98-ffab1d1a873244ec.txt` | 104 | 8,049 | text, such as `A1` (twelve tokens per row) |
 
 No script reads these four files yet. Their counts above were read by hand on 2026-12-22 and are not asserted anywhere.
+
+## ImageCAS-X
+
+- Zenodo record 23562647. Coronary CT angiography with centreline, lumen, segment and surface annotations, and scan-level descriptors. Licence CC BY 4.0.
+- The record holds two files. `ImageCAS-X_dataset_v2.zip`, 934,098,702 bytes, md5 `d8fb4a91cd2d494af8db9153bf774e12`, is downloaded. `pretrained_weights.zip`, 1,644,854,246 bytes, is not: the experiment does not need it.
+- Version 2 was released on 21 October 2026. Zenodo's own metadata carries the note "Total uncompressed size limit exceeded" on both files, which is a processing note by Zenodo, not a finding of ours.
+- The archive holds 3,206 files, 2.69 GB uncompressed, under one folder `ImageCAS-X_dataset_v2/`:
+
+| Folder or file | Count | Content |
+|---|---|---|
+| `centerlines/` | 1,600 `.vtk` | One `<n>.coronary_left_centerline.vtk` and one `<n>.coronary_right_centerline.vtk` per scan |
+| `surfaces/` | 800 `.vtk` | `<n>.coronary_surface.vtk` |
+| `segmentations/` | 800 `.nii.gz` | `<n>.coronary.nii.gz` |
+| `filelist/` | 4 text files | `train.txt` with 560 entries, `val.txt` with 80, `test.txt` with 160, `exclude.txt` with 200 |
+| `Descriptors.xlsx` | 1 | Scan-level descriptors |
+| `ImageCAS-X_log_of_changes.txt` | 1 | Change log |
+
+- The change log for version 2 says: surfaces were regenerated because the old algorithm eroded thin branches and broke vessels near bifurcations; centreline starts were extended to the boundary of the segmentation mask, so that they reach the coronary ostium; and six named cases were corrected (scans 8, 84, 272, 350, 510 and 776), including the removal of centreline loops.
+- It is unpacked at `data/ImageCAS-X/unpacked/ImageCAS-X_dataset_v2/`.
+- No script reads it yet. `Descriptors.xlsx` has not been opened. The contents of the `.vtk` files have not been inspected.
