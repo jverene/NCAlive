@@ -53,3 +53,21 @@ $$\operatorname{Var}(u) = \frac{\alpha^{2} \sigma^{2}}{r_1^{2}}\left(1 + y^{2\al
 **Proof.** $u = (r_1^{\alpha} - r_2^{\alpha} - r_3^{\alpha}) / r_1^{\alpha}$. The numerator vanishes on the curve, so only its variation matters: $\alpha r_1^{\alpha - 1} \delta r_1 - \alpha r_2^{\alpha - 1} \delta r_2 - \alpha r_3^{\alpha - 1} \delta r_3$. Divide by $r_1^{\alpha}$, square, and add the three independent terms. ∎
 
 **Plain reading.** For a candidate exponent, the mean of $u^{2} / \operatorname{Var}(u)$ over junctions is near 1 when the law holds and only measurement scatters it. On both mesentery networks it is in the hundreds or far more. Rounding cannot explain the spread.
+
+## Proposition 12: what a growth rule implies for the exponent
+
+**Statement.** Let the radius of one segment follow $\dot r = r\, H(q, r)$ with its flow $q$ held fixed, and let $(q, r)$ be an equilibrium with $\partial H / \partial q \ne 0$. Then along the equilibria
+$$\frac{d \ln q}{d \ln r} = -\,\frac{r\,\partial H / \partial r}{q\,\partial H / \partial q} \;\equiv\; \alpha_{\mathrm{loc}}.$$
+
+1. **Shear set point.** $H = \ln\big(q / (\tau^* r^3)\big)$ gives $\alpha_{\mathrm{loc}} = 3$.
+2. **Gradient of work.** $H = -k\, \partial E / \partial r$ with $E = q^{2} r^{-\gamma} / 2 + \lambda r^{\beta}$ and $\beta > 0$ gives $\alpha_{\mathrm{loc}} = (\gamma + \beta) / 2$.
+3. **Set point that drifts with size.** $H = \ln\big(q / (\tau^*(r)\, r^3)\big)$ with $\tau^*(r) \propto r^{\beta}$ gives $\alpha_{\mathrm{loc}} = 3 + \beta$.
+4. **Corollary.** With Poiseuille conductance, $\gamma = 4$, every admissible cost gives $\alpha_{\mathrm{loc}} > 2$. If $\beta \le 0$ there is no equilibrium at a finite radius.
+
+**Proof.** Differentiate $H(q(r), r) = 0$: $\partial_q H\, dq + \partial_r H\, dr = 0$, and multiply by $r / q$. For 1, $\partial_q H = 1/q$ and $\partial_r H = -3/r$. For 2, an equilibrium satisfies $\lambda \beta r^{\beta - 1} = \gamma q^{2} r^{-\gamma - 1}$. Putting this into the second derivatives of $E$ gives $r\, \partial_r H = -k\, \gamma (\gamma + \beta)\, q^{2} r^{-\gamma - 1}$ and $q\, \partial_q H = 2 k \gamma\, q^{2} r^{-\gamma - 1}$. For 3, as for 1 with $3 + \beta$ in place of 3. For 4, $E$ is non-increasing in $r$ when $\beta \le 0$, so it has no interior minimum and $H \ge 0$ everywhere. ∎
+
+**Plain reading.** The exponent a segment shows is decided by two things: how the signal the cell reads scales with radius, and how much its set point drifts with size. A rule that follows the gradient of the work lands on the optimum of that work. A rule that compares wall shear stress with a fixed target is Murray's law in one line.
+
+**What it does not say.** The flow is held fixed while the radius relaxes. In a network every flow depends on every radius. A rule whose signal depends on context, such as pressure or a conducted signal from neighbouring segments, has a different local exponent at different places, and the cloud does not lie on one curve. That is a mechanism for spread, not a theorem about any network. The adaptation rule in the Secomb lab's code reads shear stress, pressure and a conducted metabolic term, so it is of that kind.
+
+**With Proposition 4 of Notes 01.** The gradient of the work reads flux. Proposition 4 says that a rule reading only unmet demand cannot keep a conduit and track demand at the same time. Together they say what the NCA experiment should vary: the local growth signal.
