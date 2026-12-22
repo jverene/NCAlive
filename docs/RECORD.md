@@ -273,3 +273,38 @@ The wider junctions gave an exponent near 2, below Murray's 3, and the centre mo
 **How this look should be read now.** Its exponents drop every tied junction and weight all junctions alike. Notes 03 supersedes it as a reading of the data. It is kept because its counts are asserted and because it records what was seen first.
 
 **The four statements the assistant proposed.** In the same answer: radii alone are enough, loops or not; the spread is real and can be proved; the exponent is the sum of how the sensed signal scales with radius and how much the set point drifts with size, which radii cannot separate; and the comparison is between distributions by vessel size, not between constants. All four are in Notes 03 as Propositions 9 to 12.
+
+## The energy idea and the third review
+
+**The owner's idea.** "i feel like there has to be some super elegant engineering solutions to work around this. like you need to be super clear on the inputs and what the outputs are and then how you're gonna translate them. theres probably some way engineering wise to just score it like energy wise maybe even i fyou dont have direction or you do idk. like for the flow solver"
+
+**The assistant's proposal.** One energy, the power dissipated by the flow, with three uses. It was a design, not yet coded or checked.
+
+| Want | Real network | NCA network | Translation |
+|---|---|---|---|
+| Shape score | three radii at each junction | widths of the grown conduits | the same score on both sides, no direction needed |
+| Flows | minimise dissipation, with one stated assumption about the drains | simulated flows | the same energy |
+| Predicted exponent | not applicable | two numbers from the environment's rules | $\alpha = (\gamma + \beta) / 2$ |
+
+1. **A score that needs no directions.** At each junction take shares of diameter to a power. The law says one share is one half. The misfit is the squared distance of the largest share from one half, and the exponent is the value that minimises its mean over a network.
+2. **Flows.** The real flow split minimises dissipation subject to conservation, and is reached by a local rule: each node sets its pressure to the conductance-weighted average of its neighbours.
+3. **The law.** Minimising dissipation plus a material cost over radius gives an exponent of $(\gamma + \beta) / 2$. A 3D tube with volume cost gives 3, which is Murray.
+
+The proposal stated what the energy does not remove: flows still need one assumption about the drains, or everything leaves by the cheapest one. It carried one caution: an exponent near 2 for wide vessels would need a cost scaling with a lower power than volume. A lead, not a result.
+
+**The third review**, pasted by the owner, confirmed the state of the repository, that the spread is real, and that the 1990 file carries lengths for the whole 913 network. It then separated the proposal into three parts.
+
+- **The direction-free score: good instinct, wrong equivalence.** Per junction the zero is the same as before; pooled over a network it is not. The reviewer's table, on trunks of 15 µm and over:
+
+| Network | Median exponent per junction | Exponent minimising the mean squared residual | Exponent minimising the mean squared share misfit |
+|---|---|---|---|
+| 913, 0.5 µm grid | 2.38 | 1.82 | 2.00 |
+| 546 | 1.86 | 1.34 | 1.51 |
+
+  It proposed one network-level loss, evaluated at a fixed candidate exponent, which would keep the tied junctions and avoid solving junction by junction. It also said that "widest is the trunk" is standard practice in morphometry and should be a lemma, and that radii recover the local shape law on loops, not the terminal demands.
+- **Pressure relaxation: sound, but not free of boundary conditions.** Verified on a small loopy network as a strictly convex problem. Running it on the 913 network needs lengths, which exist, and the inlet and outlet labels, which do not. Equal pressure at every other leaf is an extra assumption about unseen downstream resistance.
+- **The exponent $(\gamma + \beta) / 2$: right algebra, overclaimed role, and a catch on an exponent near 2.** It predicts the optimum of the environment's cost, not what a trained NCA reaches. The better question is how far a trained NCA lies from that optimum, and whether the gap depends on its local growth signal. And with Poiseuille conductance, an exponent of 2 needs a cost exponent of 0; a surface cost gives 2.5 and volume 3.
+
+It recommended keeping three things: a theorem linking the local signal to the radius law, a direction-free network loss with noise-calibrated rejection, and $(\gamma + \beta) / 2$ as the analytic optimum.
+
+**The owner's instruction.** "this is what the agent said but dont just take it for granted, you gotta fight for it."
