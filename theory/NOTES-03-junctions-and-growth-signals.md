@@ -101,3 +101,20 @@ Proposition 5 of Notes 02 survives as an approximate recovery. Demands read from
 2. **Prediction before training.** $(\gamma + \beta) / 2$ is the optimum of the energy the environment rewards. A trained NCA resting at an equilibrium with an exponent below 2 is not minimising Poiseuille dissipation plus a positive-power cost.
 3. **The question to ask of a trained NCA.** How far its cloud lies from the rewarded optimum, and whether that gap depends on the local growth signal it was given.
 4. **A check available only on the simulated side.** The flows of an NCA-grown network are known, so the first claim of Proposition 9, that the widest segment is the trunk, can be tested there directly.
+
+## Check results
+
+`python3 theory/check_junctions.py` ran on 2026-12-22 and all twenty-four assertions held.
+
+| Check | Result |
+|---|---|
+| Proposition 9, 20 random networks with loops | 35 junctions with a flow large enough to resolve: no ties, none with another segment as trunk, none off the curve to $10^{-8}$. Conservation to $10^{-10}$ of the largest flow |
+| Minimum of dissipation | 2,642 circulations around fundamental cycles, every one raised dissipation |
+| Proposition 10 | 500 random junctions never exceed the bound. With $x = y$ the exponent equals the bound to $2 \times 10^{-15}$. A tie has no exponent |
+| Proposition 12, shear set point | 3.0 from the equilibria and 3.0 from the formula |
+| Proposition 12, gradient of work | $(\gamma, \beta)$ of (4, 2), (4, 0.5), (3, 1) and (4, 1) give 3.0, 2.25, 2.0 and 2.5, both ways |
+| Proposition 12, drifting set point | 3.6 from the equilibria and 3.6 from the formula |
+| Proposition 12, no cost term | After 20,000 steps the radius has not settled and the signal is still positive |
+| Mesentery networks | The table above |
+
+Faults in the first runs of the script, all in the tests and none in the statements: a tie tested with the wrong pair of ratios; an energy difference lost in the rounding of a large total; tolerances set below what double precision delivers; and junctions with flows too small to resolve or with a blind end, which carries no flow and has no radius under the law.
