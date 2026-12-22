@@ -198,3 +198,22 @@ Four public repositories under `github.com/secomb`, cloned shallowly into `data/
 | Viscosity | cP | Secomb code parameters |
 | Pressure | mmHg | Secomb code parameters |
 | Shear stress | dyn/cm² | Secomb code parameters |
+
+## The provenance of every number
+
+Every number in the notes and in the other documents comes from one of these rows. A number that is not here is not to be quoted.
+
+| Number | Source file | Produced by | Asserted by |
+|---|---|---|---|
+| 913 segments, 652 nodes, 262 loops, 65 boundary nodes | 913-segment file | `scripts/inspect_secomb.py` | the same |
+| 546 segments, 388 nodes, 159 loops, 36 boundary nodes | 546-segment file | `scripts/inspect_secomb.py` | the same |
+| Lengths for all 913 segments, same end nodes and diameters | mesen90 and 913-segment file | `scripts/inspect_secomb.py` | the same |
+| Rounding steps of 0.5 µm and 0.01 µm | both mesentery files | `theory/check_junctions.py` | the same |
+| Brain: 50 segments, diameters agree, tube consistency | brain99 and brainflow1 | `scripts/inspect_secomb.py` | the same |
+| Brain slope of log flow on log diameter, 2.49 | brainflow1 | `scripts/inspect_secomb.py` | not asserted |
+| Per-junction exponents by trunk size, medians 2.23 and the rest | both mesentery files | `scripts/secomb_junction_first_look.py` | counts only |
+| Junction counts, ties, least-squares and weighted exponents, share of the bound, junctions outside Murray's reach, calibrated residuals, median violations | both mesentery files | `theory/check_junctions.py` | in part |
+| Everything on random networks, on the plane and on growth rules | none; synthetic | `theory/check_junctions.py` | yes |
+| Weighted exponents 2.15 and 1.76 with 202 effective junctions | 913-segment file, computed by a reviewer | not in this repository | no |
+| Apparent viscosity 9.47 to 2.16 | Secomb code, run by a reviewer | not in this repository | no |
+| Prior art on Murray's law failing in microvessels | papers found by a reviewer by web search | none | no; not read by the assistant |
