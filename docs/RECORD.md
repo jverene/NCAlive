@@ -341,3 +341,51 @@ A pooled number is a weighted average across these classes, so different weighti
 **The resolution proposed.** Stop estimating a network exponent. Each junction is one point in a plane: the side branch's share of the trunk width against how much width the trunk keeps. Murray's law is one curve in that plane, its generalisations a family. A real network is a cloud, and so is a simulated one.
 
 **A caution the assistant raised on itself.** The Secomb code's parameter file has a three-parameter entry labelled "bifurcation law". The assistant read it as a diameter law and suspected that the lab had already replaced Murray's law with a fitted one. That reading was wrong.
+
+## The second contest: Notes 03
+
+**The fourth review**, pasted by the owner, checked each disputed claim against the Secomb files and code.
+
+Where it agreed: a cost exponent of 0 or less gives no interior minimum, so the whole family lies strictly above $\gamma / 2$; estimator spread alone is not evidence; link-implied demands work as a noisy environment, with the caveat that inlets must be assigned; the viscosity direction was the assistant's, and the reviewer's earlier guess was wrong; and on disk was the energy-style solution the owner had asked for, `FlowEstimateV1`.
+
+Where it said the assistant was wrong:
+
+- `bifpar` in the Secomb parameter file is the red-cell splitting law, not a diameter law.
+- The departure from a single-exponent Murray's law in microvessels is published: Pries, Secomb, Gaehtgens and others, 1995 and 1998, and Secomb's review of 2011. It should not be sold as new.
+- The inverse-noise numbers, 2.71 and "off the scale", did not reproduce. The reviewer's replacement, with weights evaluated at a fixed reference exponent of 2.5, gave 2.15 and 1.76, with 202 effective junctions of 234 and 115 of 130.
+- The junction-shape table reproduces, but its trend is mostly a geometric identity: on any curve $x^{\alpha} + y^{\alpha} = 1$ the exponent is at most $\ln 2 / (-\ln y)$, and in the lowest band the observed median sits on that bound.
+
+It proposed a clean construction of the plane, with trunk size kept visible by bands and with a two-sample distance between clouds, and a bridge theorem by implicit differentiation, grounded in the lab's own adaptation rule.
+
+**The owner's instruction.** "ok this is what they said. stand on business as usual. try to prove what we were originally trying to prove and only buckle if you are genuinely uncapable".
+
+**What the assistant verified, on disk and by recomputation.**
+
+- `bifpar` is used in the lab's code to split red cells between daughters. Conceded. The assistant had misread the label.
+- The README of `FlowEstimateV1` states non-commercial use with acknowledgement. Conceded. The manifest was corrected.
+- The lab's adaptation rule grows the diameter in proportion to a shear term, a pressure term and a conducted term. Confirmed as described.
+- The weighted numbers. The reviewer's figures imply almost uniform weights, which is what an error proportional to radius gives. The 913 file is rounded in absolute steps, so its narrow trunks are measured far worse than its wide ones. With that noise model the figures are 2.38 and 2.25, with 60 and 59 effective junctions. Held.
+- The geometric identity. In the lowest band the exponent sits at 87% of the bound on the 913 network and 64% on the 546. In the other bands it sits at 12 to 57% of the bound. Split: conceded in part.
+- The viscosity law. The reviewer ran the lab's own code: the effective conductance power is 5.19 at 6 µm and 3.98 at 50 µm, which would give exponents of 3.60 and 2.99. It pushes small vessels above 3 and leaves wide vessels near it.
+
+**What was then written.** `theory/NOTES-03-junctions-and-growth-signals.md`, with proofs.
+
+- **Proposition 9.** The junction law needs no directions and no tree. The widest segment is the trunk, there is no tie, and the curve equation holds. A tie rejects the law at that junction for every exponent.
+- **Proposition 10.** The plane, and the bound: the exponent is at most $\ln 2 / (-\ln y)$, with equality exactly when the two narrower vessels are equal. Murray's curve cannot go below a trunk keeping 79.4% of its width.
+- **Proposition 11.** How noise blurs the curve, with an explicit variance, and a calibrated rejection.
+- **Proposition 12.** What a growth rule implies for the exponent, by implicit differentiation. A shear set point gives 3. The gradient of the work gives $(\gamma + \beta) / 2$. A set point drifting with size gives 3 plus the drift. With Poiseuille conductance every admissible cost gives an exponent above 2, and with a cost exponent of 0 or less there is no equilibrium.
+
+**The check script, and its faults.** `theory/check_junctions.py` tests the four propositions on twenty random networks with loops, on random points of the plane, on growth rules, and on the two mesentery networks. Nineteen of its first twenty-four assertions passed. The failures, and the ones found after them, were all in the tests:
+
+- the pressure relaxation was too loose for the tolerance set, because the residual was small in flow units while the conductances were about a million; the conductances are now normalised and the relaxation over-relaxed;
+- the random networks were too small, so there were too few junctions;
+- the tie test used the wrong pair of ratios, two equal ratios below one, which do have an exponent; a tie is a ratio of one;
+- an energy rise of about $10^{-11}$ was lost in the rounding of a base energy near 40,000, so the change is now computed term by term;
+- some random networks held a closed loop attached at a single node, which carries no flow;
+- five junctions sat where the flows were a millionth of the largest, which double precision cannot resolve to one part in a billion, so the test is restricted to resolvable junctions;
+- two junctions had a third segment with zero flow, a blind end, which the proposition excludes because it has no radius under the law;
+- a sum of one and $5 \times 10^{-53}$ rounded to exactly one.
+
+All twenty-six assertions held.
+
+**On novelty.** Notes 03 says that the failure of Murray's law with a single exponent is published work by Pries, Secomb and co-workers, which the reviewers found and the assistant has not read. It is not claimed as new. What is offered is the reading without directions, the calibration, the plane as a benchmark shared by real and simulated networks, and the link from the growth signal to the law.
