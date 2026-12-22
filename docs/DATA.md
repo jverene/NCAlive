@@ -185,3 +185,16 @@ Four public repositories under `github.com/secomb`, cloned shallowly into `data/
 - `AdaptParams.dat` holds the pressure–shear relationship, marked as updated in 2020.
 - Its `Network.dat` is a 24-segment hexagonal example for brain angiogenesis. It is not a mesentery network.
 - A reviewer ran the lab's viscosity law and reported that apparent viscosity falls from 9.47 at a diameter of 6 µm to 2.16 at 50 µm. We have not reproduced that.
+
+## Units and conventions
+
+| Quantity | Unit | Where |
+|---|---|---|
+| Vessel diameter and radius | microns, and the files give diameters | all Secomb network files |
+| Vessel length | microns | Secomb files that have lengths |
+| Blood flow, whole network | nl/min | Secomb pages, for the two mesentery networks |
+| Blood flow, one segment | $10^{-8}$ cm³/s | `brainflow1` only |
+| Velocity | mm/s | `brainflow1` only |
+| Viscosity | cP | Secomb code parameters |
+| Pressure | mmHg | Secomb code parameters |
+| Shear stress | dyn/cm² | Secomb code parameters |
