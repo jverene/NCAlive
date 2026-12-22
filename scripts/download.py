@@ -2,9 +2,11 @@
 """Fetch the data the first real-data check needs, into data/.
 
 Downloads stay out of git. data/MANIFEST.md lists what was fetched, from where and with what hash.
-Needs curl on the path. Uses only the standard library.
+Needs curl and git on the path. Uses only the standard library.
 
-Run:  python3 scripts/download.py secomb-networks
+Run:  python3 scripts/download.py secomb-networks   ten network files from the Secomb lab site
+      python3 scripts/download.py secomb-code       shallow clones of four Secomb lab repositories
+      python3 scripts/download.py imagecas-x         the ImageCAS-X archive, md5 checked
 """
 import hashlib
 import os
@@ -94,6 +96,12 @@ def secomb_networks():
 SECOMB_CODE = ["NetFlowV2", "FlowEstimateV1", "AngioAdaptRetina", "AngioAdapt20"]
 SECOMB_CODE_TERMS = "Public repository with no licence file. Read for reference, not redistributed"
 
+# Zenodo record 23562647. Size and md5 are the record's own. The pretrained weights are not fetched.
+IMAGECAS_X = {"item": "ImageCAS-X dataset archive", "md5": "d8fb4a91cd2d494af8db9153bf774e12",
+              "size": 934098702, "terms": "CC BY 4.0",
+              "url": "https://zenodo.org/api/records/23562647/files/ImageCAS-X_dataset_v2.zip/content",
+              "path": "ImageCAS-X/ImageCAS-X_dataset_v2.zip"}
+
 
 def secomb_code():
     """Shallow clones of the Secomb lab's flow and adaptation code. The manifest pins each commit."""
@@ -114,8 +122,23 @@ def secomb_code():
     print("recorded %d Secomb code repositories" % len(rows))
 
 
+def imagecas_x():
+    """The dataset archive only, checked against the size and md5 that Zenodo lists for it."""
+    path = os.path.join(DATA, IMAGECAS_X["path"])
+    if not (os.path.exists(path) and os.path.getsize(path) == IMAGECAS_X["size"]):
+        fetch(IMAGECAS_X["url"], path)          # curl resumes a partial file
+    size, md5, sha = digest(path)
+    if size != IMAGECAS_X["size"] or md5 != IMAGECAS_X["md5"]:
+        raise SystemExit("The ImageCAS-X archive does not match the Zenodo record "
+                         "(size %d, md5 %s). Delete it and run again." % (size, md5))
+    record([{"Item": IMAGECAS_X["item"], "Path": IMAGECAS_X["path"], "Source": IMAGECAS_X["url"],
+             "Retrieved": time.strftime("%Y-%m-%d", time.gmtime()),
+             "Bytes": str(size), "SHA-256": sha, "Licence / terms": IMAGECAS_X["terms"]}])
+    print("recorded the ImageCAS-X archive, md5 verified")
+
+
 if __name__ == "__main__":
-    STEPS = {"secomb-networks": secomb_networks, "secomb-code": secomb_code}
+    STEPS = {"secomb-networks": secomb_networks, "secomb-code": secomb_code, "imagecas-x": imagecas_x}
     if len(sys.argv) == 2 and sys.argv[1] in STEPS:
         STEPS[sys.argv[1]]()
     else:
