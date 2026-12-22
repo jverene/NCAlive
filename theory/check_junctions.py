@@ -263,7 +263,8 @@ def median(values):
 def check_secomb(name, step):
     """The two mesentery networks as clouds in the triangle."""
     sd_abs = (step / 2.0) / math.sqrt(3.0)            # rounding of the diameter to the nearest step: its sd, in microns
-    js = [r for r in secomb_junctions(name) if r[0] >= 15.0]
+    every = secomb_junctions(name)
+    js = [r for r in every if r[0] >= 15.0]
     wide = [r for r in js if r[0] > r[1]]
     grid = [0.3 + 0.002 * i for i in range(2701)]
     ls = min(grid, key=lambda a: sum(((r[0] / r[1]) ** a - 1.0 - (r[2] / r[1]) ** a) ** 2 for r in wide) / len(wide))
@@ -285,6 +286,7 @@ def check_secomb(name, step):
             bands["%.2f-%.2f" % (low, high)] = round(median([exponent_of(r[2] / r[0], r[1] / r[0]) / (math.log(2.0) / -math.log(r[1] / r[0])) for r in sel]), 2)
     return dict(check=name.split("-")[0] + " network, trunks 15 microns and over", junctions=len(js),
                 exact_ties=len(js) - len(wide), least_squares_exponent=ls, inverse_variance_exponent=weighted,
+                diameters_off_the_rounding_grid=sum(1 for r in every for d in r if abs(d / step - round(d / step)) > 1e-9),
                 effective_junctions_under_those_weights=round(sum(weights) ** 2 / sum(w * w for w in weights)),
                 median_exponent_over_the_identity_bound_by_trunk_retention=bands,
                 mean_calibrated_residual=round(sum(calibrated) / len(calibrated), 1),
@@ -339,6 +341,8 @@ def main():
              net["junctions_where_a_murray_trunk_cannot_be"] > 0.1 * (net["junctions"] - net["exact_ties"])),
             ("Secomb %s: flows read from radii at Murray's exponent miss conservation by 5 to 30 percent (median)" % net["check"].split()[0],
              0.05 < net["median_violation_reading_flows_from_radii_at_murray"] < 0.30),
+            ("Secomb %s: every diameter is on the rounding grid its noise model assumes" % net["check"].split()[0],
+             net["diameters_off_the_rounding_grid"] == 0),
         ]
     for name, ok in assertions:
         print(("PASS  " if ok else "FAIL  ") + name)

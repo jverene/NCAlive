@@ -36,13 +36,14 @@ def segments_and_boundary(name):
 
 
 def lengths(name):
-    """The 1990 format: segment, name, node from, node to, diameter, length."""
+    """The 1990 format: segment, name, node from, node to, diameter, length. The name is not always a number.
+    Returns, per segment, its end nodes, diameter and length."""
     out = {}
     with open(os.path.join(NETWORKS, name), encoding="utf-8", errors="replace") as f:
         for line in f:
             t = line.split()
-            if len(t) >= 6 and t[0].isdigit():
-                out[int(t[0])] = float(t[5])
+            if len(t) == 6 and all(x.replace(".", "", 1).isdigit() for x in (t[0], t[2], t[3], t[4], t[5])):
+                out[int(t[0])] = (int(t[2]), int(t[3]), float(t[4]), float(t[5]))
     return out
 
 
@@ -130,6 +131,8 @@ def main():
         ("the listed boundary nodes of each network are exactly its nodes of degree one",
          a["boundary_is_leaves"] and b["boundary_is_leaves"]),
         ("the 1990 file gives a length for every one of the 913 segments", all(s[0] in len90 for s in nine)),
+        ("the 1990 file is the same network: same end nodes and diameter for all 913 segments",
+         all(len90[s[0]][:3] == s[1:4] for s in nine)),
         ("the 546-segment file has 546 segments", b["segments"] == 546),
         ("both mesentery networks contain loops", a["rank"] > 0 and b["rank"] > 0),
         ("the cycle rank of the 913 network is 262, the value first read on 2026-12-22", a["rank"] == 262),
