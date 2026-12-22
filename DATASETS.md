@@ -52,6 +52,17 @@ Each dataset has one job:
 
 Proposed order: (1) a reference sheet from real networks, (2) the flow simulator checked against the Secomb code, (3) the minimal NCA experiment, (4) comparison against the reference sheet.
 
+### Keeping data apart
+
+The project owner asked that data never be mixed up. These are the rules.
+
+- Real data lives in `data/` and is read only. No script writes there, apart from the download script's manifest.
+- Each real network is its own source. A number is reported with its network. The two mesentery networks differ in size and in rounding (0.5 µm against 0.01 µm), and their noise models differ with them.
+- Synthetic networks made inside a check script, and networks grown in a simulation, are always labelled as such. Simulated outputs go in `results/`, with an origin tag naming the rule, the settings and the seed.
+- A comparison names both sides and reads each from its own file. Nothing is typed in from an earlier run or from a scratch computation.
+- When an NCA is trained, the real networks it is compared with are not used for training.
+- Conventions are part of the data. The mesentery files are in diameters, and an error or threshold is stated for a diameter.
+
 ### Status
 
 The inventory is factual. On 2026-12-22 the project owner asked for the data to be downloaded and for the repository to be public. The ten Secomb network files and four Secomb lab code repositories are in `data/`, and so is the ImageCAS-X archive, checked against the Zenodo record and unpacked (2.69 GB). All are listed with hashes in `data/MANIFEST.md`. The shortlist and the order above are still a recommendation. The mesentery networks have been read as clouds of junctions in `theory/NOTES-03-junctions-and-growth-signals.md`. No network exponent is estimated. `scripts/secomb_junction_first_look.py` remains a first look.

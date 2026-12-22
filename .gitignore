@@ -10,3 +10,5 @@ __pycache__/
 # except for the list of what was downloaded
 data/*
 !data/MANIFEST.md
+# simulated networks and figures; never mixed with data/
+results/
