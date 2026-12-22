@@ -23,3 +23,112 @@ Contents: principles; the Secomb lab network files; the Secomb brain flow file; 
 | `imagecas-x-unpack` | Extracts the verified archive into `data/ImageCAS-X/unpacked/`; nothing in it is run |
 
 All were run on 2026-12-22. One practical note: Zenodo did not answer over IPv6 in this environment and timed out repeatedly; forcing IPv4 fixed it.
+
+## The Secomb lab network files
+
+### Where they come from
+
+Six pages on the Secomb lab site, each linking one or more text files:
+
+| Page | Files | What the page says |
+|---|---|---|
+| `sites.arizona.edu/secomb/microvascular-networks-3d-structural-information/` | 546-segment, 913-segment, 23-segment | Two rat mesentery networks supplying areas of 27 and 54 mm², with 546 and 913 segments and overall blood flow rates of 402 and 1113 nl/min, plus a hypothetical small asymmetric network of 23 segments. Used in Pries, Reglin and Secomb, Hypertension 46:725–731 (2005) |
+| `.../network-data-mesentery-1990/` | mesen90 | "Network A", 913 segments and 652 nodes, from a montage of micrographs. Pries, Secomb, Gaehtgens and Gross, Circulation Research 67:826–834 (1990). Diameters and lengths in microns. Spatial coordinates were not measured |
+| `.../3d-network-data-brain-1999/` | brain99, brainflow1 | Rat brain from scanning electron microscopy of corrosion casts (Motti, Imhof and Yasargil 1986). Reconstruction method: Secomb, Hsu, Beamer and Coull, Microcirculation 7:237–247 (2000). The region is 150 × 160 × 140 microns |
+| `.../skeletal-muscle-1994/` | skel94 | 3D structure |
+| `.../3d-network-data-rat-tumor-low-density-1993/` | rattm93a | 3D structure |
+| `.../3d-network-data-rat-tumor-high-density-1993/` | rattm93b | 3D structure |
+| `.../three-dimensional-network-data-rat-tumor-1998/` | rattum98 | 3D structure |
+
+The site states its terms: the data may be used for further investigation, and publications should acknowledge the source and cite the relevant publications. There is no licence file.
+
+### Common properties
+
+- All ten files are plain text with Windows line endings (CRLF).
+- Columns are separated by runs of spaces or tabs.
+- Each has a two- to four-line header above the rows.
+- All lengths and diameters are in **microns**, and every diameter in the mesentery files is a **diameter**, not a radius.
+
+### The two mesentery networks
+
+**`913-segment-network-5326404ccfb63684.txt`** (15,893 bytes, 983 lines)
+
+- Four header lines: a title, blank, and column titles `SEGMENT NAME`, `NODE FROM`, `NODE TO`, `SEGMENT DIAMETER`.
+- 913 segment rows of four numbers: segment number, node it starts at, node it ends at, diameter.
+- The segment numbers run from 1 to 953 with gaps. Numbers absent include 259, 578, 579, 745, 914, 915 and 918 to 923. The last four rows are numbered 916, 917, 952 and 953.
+- Then a line `BOUNDARY NODES` and 65 node numbers, one per line, beginning 999, 998, 997.
+- Node 999 is listed first. Segment 1 runs from node 999 to node 1 with diameter 35.
+- The file does not say which boundary nodes are inlets. The page gives one overall flow rate.
+- Diameters: 68 distinct values, all multiples of 0.5 µm, from 6.0 to 68.0.
+- No lengths.
+
+**`mesen90-9da0600123a90183.txt`** (45,734 bytes, 915 lines)
+
+- Header lines `Segment No.`, `Node name`, `Node from`, `Node to`, `diam.`, `length`.
+- The same 913 segments as the 913-segment file, in the same numbering, with the same end nodes and exactly the same diameters, plus a length. This identity is asserted by `scripts/inspect_secomb.py`.
+- The node-name column holds `*` for every row.
+- The last four rows have length 348.9 and diameters 16, 18, 20 and 15.
+- No boundary-node list in this file. It is in the 913-segment file.
+
+So the 913 network is complete in every respect except the inlet labels: topology, diameters and lengths are all available.
+
+**`546-segment-network-92a4a277645feabe.txt`** (11,566 bytes, 587 lines)
+
+- The same four-column format as the 913-segment file.
+- 546 segment rows, numbered from 1 to 2665 with gaps. Numbers absent include 132, 133 and 141 to 150.
+- Then `BOUNDARY NODES` and 36 node numbers, in the 800s.
+- Diameters: 373 distinct values, all multiples of 0.01 µm, from 3.1 to 59.2.
+- No lengths. The page says lengths are available for the mesentery networks, but no file with lengths for this network was found on the site.
+
+**`23-segment-network-3e18dfece347ba60.txt`** (454 bytes, 32 lines)
+
+- 23 segments, all of diameter 10, numbered 1 to 23. Two boundary nodes, 1 and 16.
+- Its title line reads "RAT MESENTERY 546 segments". That is a copy error on the site; the page calls it a hypothetical network of 23 segments.
+
+### What the two mesentery networks contain, as read from the files
+
+| | 913-segment network | 546-segment network |
+|---|---|---|
+| Segments | 913 | 546 |
+| Nodes | 652 | 388 |
+| Nodes where three segments meet | 587 | 352 |
+| Boundary nodes (degree one) | 65 | 36 |
+| Independent loops | 262 | 159 |
+| Connected | yes | yes |
+| Every node is a boundary or a junction | yes | yes (asserted for the 913 network) |
+| Boundary list equals the degree-one nodes | yes | yes |
+| Lengths | yes, in the 1990 file | no |
+| Overall blood flow, from the page | 1113 nl/min | 402 nl/min |
+
+Both networks are connected and both contain loops. They are not trees. These facts are asserted by `scripts/inspect_secomb.py`.
+
+### The Secomb brain network and its flow file
+
+**`brain99-e3b4e90e0403c235.txt`** (3,736 bytes)
+
+- Eleven numbers per row: segment number, node name, node from, node to, diameter, length, then the $x, y, z$ of the start node and the $x, y, z$ of the end node, in microns.
+- 50 segments. Node names are numbers.
+- Diameters are whole microns, from 4 to 9.
+
+**`brainflow1-6e72340752302ea3.txt`** (1,768 bytes)
+
+- Four numbers per row: segment number, diameter in microns, flow in $10^{-8}$ cm³/s, velocity in mm/s.
+- 50 rows, one for each segment of `brain99`.
+- The page calls it "blood flow data for this network". It does not say whether the flows were measured or computed. The geometry comes from corrosion casts, which cannot carry flow, so the flows are almost certainly computed.
+- The diameters agree with `brain99` for every segment, and each listed flow is the flow of a tube of that diameter at the listed velocity, within 2%. Both are asserted by `scripts/inspect_secomb.py`.
+- The flows are quantised: all are multiples of 0.692, in the file's units.
+
+The slope of log flow on log diameter over these 50 segments is 2.49. It is printed by `scripts/inspect_secomb.py` and deliberately not asserted: whole-micron diameters and quantised flows make it a first look only.
+
+### The Secomb 3D network files
+
+Four files with the same layout as `brain99`: segment number, node name, node from, node to, diameter, length, and the coordinates of both end nodes.
+
+| File | Segments | Bytes | Node names |
+|---|---|---|---|
+| `rattm93a-fe489962e7258168.txt` | 15 | 1,233 | none (eleven numbers per row) |
+| `rattm93b-ee029dc63c66914d.txt` | 28 | 2,151 | none (eleven numbers per row) |
+| `skel94-6b9e148bafa3ede8.txt` | 35 | 2,805 | text, such as `A2a` (twelve tokens per row) |
+| `rattum98-ffab1d1a873244ec.txt` | 104 | 8,049 | text, such as `A1` (twelve tokens per row) |
+
+No script reads these four files yet. Their counts above were read by hand on 2026-12-22 and are not asserted anywhere.
