@@ -278,3 +278,59 @@ This search stalled once and then reported from what it had verified before the 
 Mouse pancreas branching (Developmental Cell 2024); pancreatic organoids (Nature Cell Biology 2026, on request); kidney branching modelling (Nature Communications 2019, on request); kidney branching (Science Advances 2026); mammary branching (Nature 2017, terms unverified); human fetal lung light sheet (AJRCCM 2017); kidney organ cultures (bioRxiv 2022, secondary).
 
 Searched for and not found in this section: a public 4D dataset of mouse lung branching morphogenesis; of ureteric-bud or kidney branching; of mammary, salivary or prostate branching; of developing vasculature with tracking ground truth (one unverified lead, Zenodo 10.5281/zenodo.24711447); a medaka whole-embryo lineage dataset; zebrafish or organoid sequences in the Cell Tracking Challenge (verified absent); open light-sheet imaging for brain or pancreatic organoids; axolotl limb regeneration imaging; planarian or Hydra live time-lapse archives.
+
+## 4. Shape together with measured function
+
+### 4.1 Heart
+
+| Dataset | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [ACDC](https://www.creatis.insa-lyon.fr/Challenge/acdc/) | Cardiac MRI with ventricle masks; 5 patient groups | 100 patients per this search | Ejection fraction, volumes, diagnosis per patient | Open; page intermittent | page |
+| [EchoNet-Dynamic](https://echonet.github.io/dynamic/) | Apical 4-chamber echo videos with ventricle tracings at two frames | 10,030 videos, 112 x 112 pixels | Ejection fraction and volumes per study | Registration and research agreement; no derivatives, no redistribution | page, rechecked |
+| M&Ms and M&Ms-2 (design documents: Zenodo 10.5281/zenodo.3886268, 10.5281/zenodo.4573984) | Multi-vendor cardiac MRI with masks | About 350 studies | Diagnosis class | Registered participants under a data-use agreement | page (Zenodo records) |
+| CAMUS | 2D echocardiography with masks | About 500 patients | Ejection fraction, volumes | Site unreachable this session | paper verified; page not reached |
+| [UK Biobank](https://www.ukbiobank.ac.uk/about-our-data/types-of-data/imaging-data/) | Cardiac, abdominal and brain MRI; no organ masks supplied | About 100,000 participants imaged; the ejection-fraction field covers 39,645 | Ejection fraction, grip strength, other fields | Application and fees | page |
+
+### 4.2 Lung
+
+| Dataset | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [NLST](https://wiki.cancerimagingarchive.net/display/NLST) | Low-dose chest CT | 26,254 subjects with CT | Public clinical tables; spirometry not listed | Open on TCIA; fuller clinical data by application | page |
+| COPDGene | Inspiratory and expiratory chest CT | About 10,000 smokers | Spirometry, diffusing capacity | Controlled (dbGaP and the study data center) | paper verified; site unreachable |
+| [Lung CT with perfusion SPECT](https://zenodo.org/records/15650888) | CT with lobe and trachea masks, plus co-registered perfusion SPECT | 100 studies | Regional perfusion (SPECT taken on average 61 days from the CT) | Restricted: access request; CC BY 4.0 once granted | page, rechecked |
+| [Regional ventilation by impedance tomography](https://zenodo.org/records/14939011) | Derived measures only | Cohort not stated | Regional ventilation | Open, CC BY-NC-ND 4.0 | page |
+
+### 4.3 Bone
+
+| Dataset | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [spineFE-benchmark](https://github.com/Bonelab/spineFE-benchmark) | Vertebra CT with masks, plus finite-element models | 1,194 vertebral models | Stiffness and strength are computed, not measured | Open, CC BY-SA 2.0; code GPL-3.0 | page |
+| [Bone-screw micro-CT](https://zenodo.org/records/8405457) | Micro-CT models of bone with screws | Not stated; 13.2 GB | Measured screw push-in force | Open, CC BY 4.0 | page |
+| [Manatee trabecular bone](https://datadryad.org/dataset/doi:10.5061/dryad.j0zpc869n) | Mechanical tests and bone dimensions; no scans | 20 animals | Compressive strength, stiffness, toughness | Dryad login | page |
+
+### 4.4 Liver
+
+| Dataset | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [TRISTAN](https://zenodo.org/records/15610541) | Parameter tables only; no images or masks | 8 volunteers | Uptake and excretion rates from dynamic MRI; liver function labs | Open, CC BY 4.0 | page, rechecked |
+
+### 4.5 Muscle
+
+| Dataset | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [NHANES DXA and grip strength](https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx?Component=Examination&CycleBeginYear=2013) | Tabular body composition; no images | Thousands per cycle | Handgrip strength | Open | page |
+
+### 4.6 Plant transport
+
+| Dataset | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [Grass leaf veins](https://datadryad.org/dataset/doi:10.5061/dryad.jsxksn0h1) | Vessel diameters along leaves, six prairie grass species | About 5 plants per species | Gas exchange per leaf | Dryad login | page, rechecked |
+
+### 4.7 Organ size against demand or body size
+
+| Dataset | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [Mammalian brain and body mass](https://datadryad.org/dataset/doi:10.5061/dryad.5kh0b362) | Species-level table; no imaging | 630 species | None measured; body mass as a demand proxy | Dryad login | page |
+| [Island dwarfed deer](https://datadryad.org/dataset/doi:10.5061/dryad.gqnk98stm) | Skull and brain measurements | Not stated | None measured | Dryad login | page |
+
+Searched for and not found in this section: coronary anatomy paired with measured fractional flow reserve; human trabecular or cortical bone micro-CT with compression-to-failure tests; kidney imaging with lab-measured function and masks; liver imaging with ICG clearance; pancreas volume with insulin or beta-cell measures; open muscle MRI with measured strength; hyperpolarized-gas ventilation MRI with spirometry; vascular geometry with measured per-vessel flow; spirometry in the public NLST tables.
