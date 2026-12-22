@@ -97,3 +97,17 @@ The true exponent is 3. Each cell is 60 trees, each with at least three junction
 - **Visible terminals are not true terminals.** CT and light-sheet data stop before the smallest vessels. The demand recovered at a visible terminal is everything downstream of it.
 - **Projections create false junctions.** Where two layers overlap, a crossing looks like a branching point. Its residual should fail conservation. That could separate crossings from branchings. It is not tested.
 - **Sizes over time (organoids).** The growth rate as a function of size is recoverable along the sizes visited. Which mechanism produced it is not, unless individuals were grown in different environments.
+
+## Check results
+
+`python3 theory/check_identification.py` ran on 2026-12-22 and all nineteen assertions held.
+
+| Check | Result |
+|---|---|
+| Proposition 5, 20 trees | Flows reproduced to $10^{-16}$; leaf demands too, once total inflow is given |
+| Proposition 6, 333 junctions | Each residual crosses zero exactly once, at the true exponent; the total residual is near zero at exactly one grid point |
+| Proposition 7, 330 junctions | Slope formula matches numerical differentiation to $6 \times 10^{-10}$ |
+| Proposition 8 (b), one junction, 1,500 trials each | Error sd against prediction: 0.0315 vs 0.0318 at $p = 0.5$; 0.046 vs 0.047 at $p = 0.8$; 0.129 vs 0.125 at $p = 0.95$; 0.469 vs 0.452 at $p = 0.99$. At $p = 0.99$, 193 trials had no root inside the search range |
+| Proposition 8 (a), multiplicative noise | Flow log-error sd within 3% of $\alpha$ times the radius log-error sd, six conditions |
+| Proposition 8 (a), absolute noise of 0.02 | Flow log-error sd 0.068 for large vessels (206) against 0.25 for small ones (660) |
+| Pooled exponent | Larger error for unbalanced trees at every noise level |
