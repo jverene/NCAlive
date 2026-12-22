@@ -6,5 +6,7 @@ __pycache__/
 .zcode/
 .pair/
 .v2c/
-# downloaded datasets are large and carry their own licences; keep them out of git
-data/
+# downloaded datasets are large and carry their own licences; keep them out of git,
+# except for the list of what was downloaded
+data/*
+!data/MANIFEST.md
