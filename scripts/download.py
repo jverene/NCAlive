@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Fetch the data the first real-data check needs, into data/.
+
+Downloads stay out of git. data/MANIFEST.md lists what was fetched, from where and with what hash.
+Needs curl on the path. Uses only the standard library.
+
+Run:  python3 scripts/download.py secomb-networks
+"""
+import hashlib
+import os
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+MANIFEST = os.path.join(DATA, "MANIFEST.md")
+HEADERS = ("Item", "Path", "Source", "Retrieved", "Bytes", "SHA-256", "Licence / terms")
+
+SECOMB_PAGES = "https://sites.arizona.edu/secomb/"
+SECOMB_FILES = SECOMB_PAGES + "files/2024/01/"
+SECOMB_TERMS = "Open; cite the papers. No licence file"
+
+# (page on the Secomb lab site, file linked from that page)
+SECOMB_NETWORKS = [
+    ("microvascular-networks-3d-structural-information", "546-segment-network-92a4a277645feabe.txt"),
+    ("microvascular-networks-3d-structural-information", "913-segment-network-5326404ccfb63684.txt"),
+    ("microvascular-networks-3d-structural-information", "23-segment-network-3e18dfece347ba60.txt"),
+    ("network-data-mesentery-1990", "mesen90-9da0600123a90183.txt"),
+    ("skeletal-muscle-1994", "skel94-6b9e148bafa3ede8.txt"),
+    ("three-dimensional-network-data-rat-tumor-1998", "rattum98-ffab1d1a873244ec.txt"),
+    ("3d-network-data-brain-1999", "brain99-e3b4e90e0403c235.txt"),
+    ("3d-network-data-brain-1999", "brainflow1-6e72340752302ea3.txt"),
+    ("3d-network-data-rat-tumor-high-density-1993", "rattm93b-ee029dc63c66914d.txt"),
+    ("3d-network-data-rat-tumor-low-density-1993", "rattm93a-fe489962e7258168.txt"),
+]
+
+
+def fetch(url, path):
+    """curl with retries, which resumes an interrupted download."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    subprocess.run(["curl", "-4", "-sS", "-L", "--fail", "--retry", "8", "--retry-all-errors",
+                    "--retry-delay", "5", "-C", "-", "-o", path, url], check=True)
+
+
+def digest(path):
+    """One pass over a file. Returns its size, md5 and sha256."""
+    md5, sha, size = hashlib.md5(), hashlib.sha256(), 0
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            size += len(block)
+            md5.update(block)
+            sha.update(block)
+    return size, md5.hexdigest(), sha.hexdigest()
+
+
+def record(rows):
+    """Add rows to data/MANIFEST.md, replacing any earlier row for the same path."""
+    lines = open(MANIFEST, encoding="utf-8").read().split("\n") if os.path.exists(MANIFEST) else []
+    table = next((i for i, line in enumerate(lines) if line.startswith("| Item")), None)
+    head = lines[:table + 2] if table is not None else [
+        "# Downloads",
+        "",
+        "Written by `scripts/download.py`. Nothing in this directory is committed except this file.",
+        "Retrieved dates are UTC.",
+        "",
+        "| " + " | ".join(HEADERS) + " |",
+        "|" + "---|" * len(HEADERS),
+    ]
+    paths = {row["Path"] for row in rows}
+    kept = [line for line in lines[len(head):]
+            if line.startswith("| ") and line.split(" | ")[1] not in paths]
+    kept += ["| " + " | ".join(row[h] for h in HEADERS) + " |" for row in rows]
+    kept.sort()
+    os.makedirs(DATA, exist_ok=True)
+    open(MANIFEST, "w", encoding="utf-8").write("\n".join(head + kept) + "\n")
+
+
+def secomb_networks():
+    rows = []
+    for page, name in SECOMB_NETWORKS:
+        path = os.path.join(DATA, "secomb-networks", name)
+        if not (os.path.exists(path) and os.path.getsize(path) > 0):
+            fetch(SECOMB_FILES + name, path)
+        size, _, sha = digest(path)
+        rows.append({"Item": "Secomb network data", "Path": os.path.relpath(path, ROOT),
+                     "Source": SECOMB_PAGES + page + "/",
+                     "Retrieved": time.strftime("%Y-%m-%d", time.gmtime()),
+                     "Bytes": str(size), "SHA-256": sha, "Licence / terms": SECOMB_TERMS})
+    record(rows)
+    print("recorded %d Secomb network files" % len(rows))
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["secomb-networks"]:
+        secomb_networks()
+    else:
+        raise SystemExit(__doc__)
