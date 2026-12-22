@@ -56,3 +56,26 @@ $$D_{t+1} \subseteq \big(D_t \oplus B\big) \cap \big(A(X_t) \cup A(X'_t)\big), \
 - Any canalization or plasticity measure that compares raw grids reports the symmetry as variation. Measures must compare up to $G$: align seeds first, or use observables that ignore placement.
 - In the variance decomposition of a response (seed term, environment term, interaction), the two terms are confounded along the symmetry directions unless the symmetry is quotiented out first.
 - On a zero-padded grid the boundary breaks translations. NCAlive's PRD (section 6.2) defaults to zero padding and no wrapping, so there seed placement is genuine variation. On a torus it is not. The boundary convention decides which one it is.
+
+## Proposition 3: alive masking makes development piecewise smooth
+
+*Standard result used:* Lipschitz maps compose, and a finite composition of Lipschitz maps is Lipschitz (the "finite-horizon continuity" theorem of the earlier proposal).
+
+**Statement (a). Within one live pattern.** If $y$ is live in both $x$ and $x'$, then $\|\Phi_u(x)(y) - \Phi_u(x')(y)\|_\infty \le (1 + u(y)\lambda)\,\|x - x'\|_{B(y),\infty}$, where $\lambda$ is the Lipschitz constant of $f_\theta \circ P$ in the sup norm.
+
+**Statement (b). Across the threshold.** Fix $x$ with $y$ dead, so $\Phi_u(x)(y) = 0$. Let $x'_k \to x$ be a sequence of states with $y$ live. Then $\|\Phi_u(x)(y) - \Phi_u(x'_k)(y)\|_\infty = \|\Phi_u(x'_k)(y)\|_\infty \to \|\Phi_u^+(x)(y)\|_\infty$, the norm of the live-side limiting output. The step map is discontinuous at the threshold crossing whenever that limit is nonzero. Not every crossing produces a jump: if the live-side output also tends to zero, the map is continuous there.
+
+**Margin.** For a state $x$ define $\mu(x)$ as the smallest distance from $\theta$ of any cell's local maximum $a(x)(y)$, on either side.
+
+**Lemma (sub-margin stability).** Let $\varepsilon_s = \|X_s - X'_s\|_\infty$ for two trajectories with the same masks. If $\varepsilon_s < \mu(X_s)$ for every $s = 0, \dots, T-1$, then both trajectories have the same live pattern at times $0, \dots, T-1$, and $\varepsilon_T \le (1 + \lambda)^T \varepsilon_0$. The live pattern at time $T$ is covered only if $\varepsilon_T < \mu(X_T)$ also holds.
+
+**Proof.** Clipping is 1-Lipschitz and the residual update adds the states, which gives (a). For (b), the dead side outputs zero and the live side outputs the cell's next state. For the lemma: $\varepsilon_s < \mu(X_s)$ means no local maximum can cross $\theta$, so the live pattern at time $s$ is unchanged, and then (a) applies at every cell to pass from $s$ to $s+1$. ∎
+
+**Plain reading.** There are two regimes of response to a perturbation. Inside the margin, the response is continuous and bounded. When the margin is crossed, a cell is born or dies and the outcome can jump by the full state range. The margin is the canalization quantity for an NCA.
+
+**What it changes.**
+- The finite-horizon Wasserstein continuity theorem of the earlier proposal is false as stated for NCAs with alive masking. The lemma above is the correct version, and it is conditional on the margin.
+- Abrupt changes in morphology can be births and deaths of cells. In the language of piecewise-smooth dynamical systems these are discontinuity-induced (border-collision) events.
+- Canalization should be measured as the margin along a trajectory, not as a Lipschitz constant of the whole map.
+- The half-alpha cells seen at wound sites in the earlier paper are low-margin cells.
+- A testable prediction, not a consequence: rules trained with damage or with modulation during training may hold a larger margin than rules trained without. This can be checked on the stored rollouts by plotting alpha against $\theta = 0.1$.
