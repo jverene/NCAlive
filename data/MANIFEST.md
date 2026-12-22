@@ -5,6 +5,7 @@ Retrieved dates are UTC.
 
 | Item | Path | Source | Retrieved | Bytes | SHA-256 | Licence / terms |
 |---|---|---|---|---|---|---|
+| ImageCAS-X dataset archive | ImageCAS-X/ImageCAS-X_dataset_v2.zip | https://zenodo.org/api/records/23562647/files/ImageCAS-X_dataset_v2.zip/content | 2026-12-22 | 934098702 | 7522d1bc94764953c828962f85b660365f1e16c36a6bfe238c1ba107f122f76d | CC BY 4.0 |
 | Secomb lab code: AngioAdapt20 | data/secomb-code/AngioAdapt20 | https://github.com/secomb/AngioAdapt20 at commit e359ab9119 | 2026-12-22 | - | - | Public repository with no licence file. Read for reference, not redistributed |
 | Secomb lab code: AngioAdaptRetina | data/secomb-code/AngioAdaptRetina | https://github.com/secomb/AngioAdaptRetina at commit 73206548bd | 2026-12-22 | - | - | Public repository with no licence file. Read for reference, not redistributed |
 | Secomb lab code: FlowEstimateV1 | data/secomb-code/FlowEstimateV1 | https://github.com/secomb/FlowEstimateV1 at commit 97a45fe9de | 2026-12-22 | - | - | Public repository with no licence file. Read for reference, not redistributed |
