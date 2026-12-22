@@ -308,3 +308,36 @@ The proposal stated what the energy does not remove: flows still need one assump
 It recommended keeping three things: a theorem linking the local signal to the radius law, a direction-free network loss with noise-calibrated rejection, and $(\gamma + \beta) / 2$ as the analytic optimum.
 
 **The owner's instruction.** "this is what the agent said but dont just take it for granted, you gotta fight for it."
+
+## The first contest: the plane
+
+**What the assistant did.** It reproduced the reviewer's table before answering. On the way it ran two wrong scratch computations, both caught by inspecting their output: a coarse grid over an unnormalised residual, which gave a median of 0.05, and a noise-weighted column with an absolute error where a relative one belongs.
+
+**Where the assistant conceded.**
+
+- "The same test" was wrong. The two scores agree only per junction.
+- The spread is real.
+- The idea that an exponent near 2 could come from a slightly cheaper cost is dead. Any cost with a finite minimum gives an exponent above 2. A radius-independent cost has no minimum at all, so it is not a cheap cost; it is no optimum.
+- $(\gamma + \beta) / 2$ is the optimum the environment rewards, not what training reaches.
+
+**Where the assistant held.**
+
+- "Removes boundary conditions" was never claimed. The proposal had said the opposite.
+- Pooling residuals does not weight junctions by information automatically. The choice of normalisation decides which junctions dominate. The assistant's own weighted numbers, 2.71 for the 913 network and none for the 546, were scratch and were later withdrawn.
+- Estimator disagreement alone is not evidence against a single exponent. Estimators disagree under pure noise too. The calibrated evidence is the rounding null, which both sides agreed on.
+- Terminal demands do not need a flow solution. Proposition 5 needs the link, not a tree. The reviewer checked this with its own definition of the violation and reported a median of 0.146 on the 913 network and 0.186 on the 546. The committed definition gives 12.2% and 16.5%.
+- The Fåhræus–Lindqvist effect pushes small vessels above 3 and does not bring wide vessels below it.
+
+**What both had missed.** The exponent depends on the shape of the junction. For trunks of 15 µm and over, split by how much of its width the trunk keeps:
+
+| Trunk keeps | 913 network | 546 network |
+|---|---|---|
+| 90 to 100% | 2.72, over 199 junctions of which 93 are ties and have no exponent | 2.10, over 74 junctions, one a tie |
+| 75 to 90% | 2.38, 91 junctions | 1.54, 42 junctions |
+| 55 to 75% | 1.61, 37 junctions | 1.14, 13 junctions |
+
+A pooled number is a weighted average across these classes, so different weightings average them differently. The reviewer reproduced this table exactly.
+
+**The resolution proposed.** Stop estimating a network exponent. Each junction is one point in a plane: the side branch's share of the trunk width against how much width the trunk keeps. Murray's law is one curve in that plane, its generalisations a family. A real network is a cloud, and so is a simulated one.
+
+**A caution the assistant raised on itself.** The Secomb code's parameter file has a three-parameter entry labelled "bifurcation law". The assistant read it as a diameter law and suspected that the lab had already replaced Murray's law with a fitted one. That reading was wrong.
