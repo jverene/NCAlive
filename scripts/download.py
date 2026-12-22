@@ -96,7 +96,10 @@ def secomb_networks():
 
 
 SECOMB_CODE = ["NetFlowV2", "FlowEstimateV1", "AngioAdaptRetina", "AngioAdapt20"]
-SECOMB_CODE_TERMS = "Public repository with no licence file. Read for reference, not redistributed"
+SECOMB_CODE_TERMS = "No licence file and no stated terms. Read for reference, not redistributed"
+SECOMB_CODE_TERMS_README = {      # repositories whose README states terms, with what it says
+    "FlowEstimateV1": "No licence file. README item 10: free for non-commercial use with acknowledgement",
+}
 
 # Zenodo record 23562647. Size and md5 are the record's own. The pretrained weights are not fetched.
 IMAGECAS_X = {"item": "ImageCAS-X dataset archive", "md5": "d8fb4a91cd2d494af8db9153bf774e12",
@@ -119,7 +122,7 @@ def secomb_code():
         rows.append({"Item": "Secomb lab code: " + repo, "Path": os.path.relpath(path, ROOT),
                      "Source": url + " at commit " + commit[:10],
                      "Retrieved": time.strftime("%Y-%m-%d", time.gmtime()),
-                     "Bytes": "-", "SHA-256": "-", "Licence / terms": SECOMB_CODE_TERMS})
+                     "Bytes": "-", "SHA-256": "-", "Licence / terms": SECOMB_CODE_TERMS_README.get(repo, SECOMB_CODE_TERMS)})
     record(rows)
     print("recorded %d Secomb code repositories" % len(rows))
 
