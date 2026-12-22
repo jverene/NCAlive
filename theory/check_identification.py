@@ -172,20 +172,26 @@ def check_information_formula():
 
 
 def check_exponent_error_formula():
-    """Proposition 8: the spread of the exponent read from one junction under radius noise."""
+    """Proposition 8: the spread of the exponent read from one junction under radius noise.
+    Trials whose noisy residual has no zero in the search range are counted and left out of the sd."""
     sigma = 0.002
     out = []
     for p in (0.5, 0.8, 0.95, 0.99):
         rng = random.Random(int(p * 1000))
         errors = []
+        no_root = narrower_parent = 0
         for _ in range(1500):
             rp, ra, rb = [(q / KAPPA) ** (1.0 / ALPHA) * math.exp(rng.gauss(0.0, sigma))
                           for q in (1.0, p, 1.0 - p)]
             if gn(0.2, rp, ra, rb) >= 0 or gn(8.0, rp, ra, rb) <= 0:
+                no_root += 1                  # the residual keeps one sign over the whole range
+                narrower_parent += rp <= ra   # then g < 0 for every alpha, so there is no exponent
                 continue
             errors.append(bisect_root(lambda al: gn(al, rp, ra, rb), 0.2, 8.0) - ALPHA)
         predicted = ALPHA ** 2 * sigma * math.sqrt(1 + p * p + (1 - p) ** 2) / binary_entropy(p)
-        out.append(dict(p=p, trials=len(errors), sd_of_exponent_error=round(sd(errors), 5),
+        out.append(dict(p=p, trials=len(errors), trials_without_a_root=no_root,
+                        of_which_parent_no_wider_than_larger_child=narrower_parent,
+                        sd_of_exponent_error=round(sd(errors), 5),
                         first_order_prediction=round(predicted, 5)))
     return dict(check="exponent error from one junction, radius log sd 0.002", rows=out)
 
