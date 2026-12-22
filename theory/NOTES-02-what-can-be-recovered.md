@@ -90,6 +90,10 @@ The true exponent is 3. Each cell is 60 trees, each with at least three junction
 | OCTA-500 | Retinal projections with vessel masks | Widths and topology; the exponent only where the projection has no false junction | Overlapping layers; no radii supplied |
 | HIRROS | Root graphs over time | Growth rates and order of branching; not flows | Widths would be needed |
 
+## How to use it without circularity
+
+The experiment asks whether function alone produces a branching structure. So only what Proposition 5 gives at the terminals may enter the NCA's environment: each visible terminal of the real network is a sink, with the demand read from its radius. The radii and flows of the internal segments stay on the scoring side and never reach the loss. If they did, the NCA would be rewarded for copying Murray's law and the test would be circular. The exponent estimated from a real network is a comparison target, not an input.
+
 ## What it does not give
 
 - **It is a model.** The growth law assumes a steady state and a radius that depends on flow alone. The restriction is checkable, and failing it is informative.
