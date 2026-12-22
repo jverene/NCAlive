@@ -152,3 +152,36 @@ No script reads these four files yet. Their counts above were read by hand on 20
 - The change log for version 2 says: surfaces were regenerated because the old algorithm eroded thin branches and broke vessels near bifurcations; centreline starts were extended to the boundary of the segmentation mask, so that they reach the coronary ostium; and six named cases were corrected (scans 8, 84, 272, 350, 510 and 776), including the removal of centreline loops.
 - It is unpacked at `data/ImageCAS-X/unpacked/ImageCAS-X_dataset_v2/`.
 - No script reads it yet. `Descriptors.xlsx` has not been opened. The contents of the `.vtk` files have not been inspected.
+
+## The Secomb lab code
+
+Four public repositories under `github.com/secomb`, cloned shallowly into `data/secomb-code/`, at the commits the manifest records.
+
+| Repository | Commit | What it is |
+|---|---|---|
+| `NetFlowV2` | `9c83a5ebe6` | Simulation of microvascular network haemodynamics |
+| `FlowEstimateV1` | `97a45fe9de` | Estimation of blood flows in a network with incomplete boundary conditions |
+| `AngioAdaptRetina` | `73206548bd` | Development of retinal vasculature |
+| `AngioAdapt20` | `e359ab9119` | Angiogenesis, remodelling and pruning in three dimensions |
+
+- None of the four has a licence file. The README of `FlowEstimateV1` states terms: free for non-commercial use with acknowledgement; commercial users should make contact. The other three state none.
+- None of this code has been compiled or run. It has been read. The intention is to write our own implementation of any published method and cite the paper.
+
+### `FlowEstimateV1`
+
+- Method of Fry, Lee, Smith and Secomb, Microcirculation 19:530–538 (2012).
+- Purpose, in the README's words: estimate flows in a network of known geometry with incomplete boundary conditions, by finding flows that satisfy conservation at all internal nodes and any known boundary conditions while minimising the sum of squared deviations of pressures and flows from target values.
+- It sets up an objective in the unknown nodal pressures, introduces conservation with Lagrange multipliers, and solves the resulting linear system.
+- `FlowEstParams.dat` ships these targets and settings: target pressure 31.0 mmHg; a varying target shear option, on; a fixed target shear of 63.5 dyn/cm²; and a weight of 10 for enforcing known flow directions.
+- A routine `flowtest()` removes segments with identically zero flow, such as loops attached at a single node.
+- The consequence that matters for us: with a shear target, the estimated flows are pulled towards a shear law. They can give directions and separate inlets from outlets. They cannot be used to test a junction law, because the answer is partly built in.
+
+### `AngioAdapt20`
+
+- Method of Alberding and Secomb, PLoS Computational Biology 17:e1009164 (2021); Secomb, Alberding, Hsu, Dewhirst and Pries, PLoS Computational Biology 9:e1002983 (2013).
+- The diameter rule, read from `adapt.cpp`: a shear term $\log_{10}(\tau + \tau_{\text{ref}})$, a pressure term, a conducted metabolic term $k_m$ times the conducted signal divided by the diameter, from upstream and downstream, minus a shrinking term; the diameter grows in proportion to that total, and a vessel is pruned below a diameter threshold.
+- The signal therefore depends on context: on pressure and on signals conducted from neighbours.
+- `RheolParams.dat`: the first line is labelled `bifpar (bifurcation law)` with values 0.964, 6.98 and −13.29. These are the parameters of the hematocrit phase-separation law, the splitting of red cells between daughters at a bifurcation, used in `dishem_generalized.cpp`. They are not a diameter law. Plasma viscosity is given as 1.0466 cP, with a varying-viscosity law and phase separation both on.
+- `AdaptParams.dat` holds the pressure–shear relationship, marked as updated in 2020.
+- Its `Network.dat` is a 24-segment hexagonal example for brain angiogenesis. It is not a mesentery network.
+- A reviewer ran the lab's viscosity law and reported that apparent viscosity falls from 9.47 at a diameter of 6 µm to 2.16 at 50 µm. We have not reproduced that.
