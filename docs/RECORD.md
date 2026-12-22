@@ -476,3 +476,10 @@ One process note: a background download was started without silencing its progre
 - **Figures quoted from reviews** are the reviewer's, as pasted, and are labelled as the reviewer's where they appear. The ones the record relies on were recomputed with the committed functions and are printed by `theory/check_junctions.py`.
 - **Figures not relied on**, because no committed script reproduces them: the rounding predictions of 0.13 and about 0; the reviewer's simulation at about 0.11 and about 0.002; the reviewer's fixed-weight exponents 2.15 and 1.76; the assistant's 2.71; the reviewer's conservation violations of 0.146 and 0.186 under its own definition; the first-pass count of 651 propagation steps, which the rewritten script reports as 336 and 315 on its two grids; and the viscosity table, which is the reviewer's run of the lab's code.
 - **What the record does not contain.** How the owner wrote the PRD, which was done in another tool. The reasoning behind the four reviews, which is the reviewer's; only their conclusions are given.
+
+## Decisions waiting for the owner
+
+1. Whether to merge `notes/theory-and-datasets` into `main`.
+2. Which licence to add. None is in place, and the repository is public.
+3. Whether to proceed with the growth simulation as planned in `docs/NEXT-PHASE.md`.
+4. Which anchor the PRD should take, brain or body. The work so far has followed the owner's first message, not the PRD's task suite.
