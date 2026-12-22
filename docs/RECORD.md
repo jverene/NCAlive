@@ -252,3 +252,24 @@ Reading the downloaded files corrected the survey and changed the plan.
 8. **Inside the Secomb code**: its flow solver is an iterative relaxation; its diameter rule reads shear stress, pressure and a conducted metabolic signal, so the signal depends on context; and one of its repositories estimates flows where boundary conditions are incomplete.
 
 The survey was corrected for the first, second and fourth points, and the limits they imply were written into Notes 02 and Notes 03.
+
+## The first look at the mesentery junctions
+
+**What was done.** The assistant noticed that Murray's relation has the same form at a bifurcation and at a confluence, with the widest vessel as the trunk in both. So the junction test could run on a loopy network if the widest vessel were taken as the trunk. `scripts/secomb_junction_first_look.py` does that. At each junction with one widest vessel it solves for the exponent that makes the trunk's diameter to that power equal to the sum for the other two. It prints medians by trunk size and asserts only the junction counts. It says in its own output that it is a first look.
+
+**What it showed.**
+
+| Trunk size | 913 network | 546 network |
+|---|---|---|
+| 25 µm and over | 2.23, 66 junctions | 1.88, 72 junctions |
+| 15 to 25 µm | 2.41, 168 junctions | 1.86, 58 junctions |
+| 10 to 15 µm | 3.38, 178 junctions | 2.42, 107 junctions |
+| under 10 µm | 2.99, 17 junctions | 3.53, 113 junctions |
+
+The wider junctions gave an exponent near 2, below Murray's 3, and the centre moved with vessel size, toward 3 for the smallest. Of the 587 junctions of the 913 network, 158 have two tied widest vessels and no exponent; in the 546 network, 2 of 352.
+
+**Then the spread was tested against rounding.** The owner asked how the data helped make the core theorems. The assistant's answer rested on one number: whether the spread from junction to junction is only rounding of the diameters. For trunks of 15 µm and over it reported a robust spread of 0.83 in the 913 network and 0.81 in the 546, against 0.13 and about 0 predicted from rounding. Those four figures were scratch. The reviewer reproduced the observed spread independently at 0.82 and 0.80, and simulated rounding of law-abiding junctions at about 0.11 on the 0.5 µm grid and about 0.002 on the 0.01 µm grid. The committed values, printed by `theory/check_junctions.py`, are 0.83 and 0.81. The rounding predictions are not reproduced by any committed script, and are not relied on. The committed test of the same thing is the calibrated residual of Proposition 11.
+
+**How this look should be read now.** Its exponents drop every tied junction and weight all junctions alike. Notes 03 supersedes it as a reading of the data. It is kept because its counts are asserted and because it records what was seen first.
+
+**The four statements the assistant proposed.** In the same answer: radii alone are enough, loops or not; the spread is real and can be proved; the exponent is the sum of how the sensed signal scales with radius and how much the set point drifts with size, which radii cannot separate; and the comparison is between distributions by vessel size, not between constants. All four are in Notes 03 as Propositions 9 to 12.
