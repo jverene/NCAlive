@@ -279,13 +279,23 @@ def check_secomb(name, step):
         p, s = (r[1] / r[0]) ** 2.5, [sd_abs / x for x in r]
         weights.append(1.0 / ((2.5 / p) ** 2 * (s[0] ** 2 + s[1] ** 2) + (2.5 * (1 - p) / p) ** 2 * (s[2] ** 2 + s[1] ** 2)))
     weighted = min(grid, key=lambda a: sum(w * ((r[0] / r[1]) ** a - 1.0 - (r[2] / r[1]) ** a) ** 2 for w, r in zip(weights, wide)) / sum(weights))
-    bands = {}
+    exps = [exponent_of(r[2] / r[0], r[1] / r[0]) for r in wide]
+    centre = median(exps)
+    share = min(grid, key=lambda a: sum((max(d ** a for d in r) / sum(d ** a for d in r) - 0.5) ** 2 for r in wide) / len(wide))
+    bands, counts = {}, {}
     for low, high in ((0.9, 1.0), (0.75, 0.9), (0.55, 0.75)):
         sel = [r for r in wide if low <= r[1] / r[0] < high]
         if sel:
-            bands["%.2f-%.2f" % (low, high)] = round(median([exponent_of(r[2] / r[0], r[1] / r[0]) / (math.log(2.0) / -math.log(r[1] / r[0])) for r in sel]), 2)
+            e = [exponent_of(r[2] / r[0], r[1] / r[0]) for r in sel]
+            bands["%.2f-%.2f" % (low, high)] = round(median([a / (math.log(2.0) / -math.log(r[1] / r[0])) for a, r in zip(e, sel)]), 2)
+            tied = len(js) - len(wide) if high == 1.0 else 0     # a tie keeps the whole width, so it falls in the top band
+            counts["%.2f-%.2f" % (low, high)] = (len(sel) + tied, tied, round(median(e), 2))
     return dict(check=name.split("-")[0] + " network, trunks 15 microns and over", junctions=len(js),
                 exact_ties=len(js) - len(wide), least_squares_exponent=ls, inverse_variance_exponent=weighted,
+                median_exponent_per_junction=round(centre, 2),
+                robust_spread_of_that_exponent=round(1.4826 * median([abs(a - centre) for a in exps]), 2),
+                exponent_leading_to_shares_nearest_a_half=share,
+                by_trunk_retention_junctions_ties_median_exponent=counts,
                 diameters_off_the_rounding_grid=sum(1 for r in every for d in r if abs(d / step - round(d / step)) > 1e-9),
                 effective_junctions_under_those_weights=round(sum(weights) ** 2 / sum(w * w for w in weights)),
                 median_exponent_over_the_identity_bound_by_trunk_retention=bands,
