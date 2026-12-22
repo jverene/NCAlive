@@ -5,7 +5,7 @@
 Notes 02 reads flows and an exponent from radii on a tree. The real networks have loops, and on them no single exponent holds. These notes say what can still be read, with proofs.
 
 - Written by the assistant on 2026-12-22, after two rounds of review by another model. Points of those reviews that held are incorporated and are named where they matter.
-- Checked by `theory/check_junctions.py`, which prints every assertion it makes. Twenty-four held on 2026-12-22. The first runs failed on faults in the script, not in the statements. They are listed under Check results.
+- Checked by `theory/check_junctions.py`, which prints every assertion it makes. Twenty-six held on 2026-12-22. The first runs failed on faults in the script, not in the statements. They are listed under Check results.
 - That Murray's law with a single exponent fails in microvascular networks is published work, by Pries, Secomb and co-workers in the 1990s and 2000s. The reviewers found the papers; the assistant has not read them. The failure is not claimed as new. What is offered here is the reading that needs no flow directions, the calibration against rounding, the plane as a benchmark shared by real and simulated networks, and the link from the growth signal to the junction law.
 - These notes are the seed of a preprint, not a preprint, and have not been through peer review.
 
@@ -15,7 +15,7 @@ Notes 02 reads flows and an exponent from radii on a tree. The real networks hav
 - **Link.** There are $\alpha > 0$ and $\kappa > 0$ with $q_e = \kappa\, r_e^{\alpha}$ on every segment.
 - At a node where three segments meet, order their radii $r_1 \ge r_2 \ge r_3$ and put
 $$x = r_3 / r_1, \qquad y = r_2 / r_1,$$
-so $0 < x \le y \le 1$. Each such junction is one point of a triangle. Diameters can be used in place of radii; the ratios are the same.
+so $0 < x \le y \le 1$. Each such junction is one point of a triangle. Diameters can be used in place of radii; the ratios are the same. For real data these notes and the scripts use the diameters as published, in microns, and every threshold and every error refers to a diameter.
 
 ## Proposition 9: the junction law needs no directions and no tree
 
@@ -52,7 +52,7 @@ $$\operatorname{Var}(u) = \frac{\alpha^{2} \sigma^{2}}{r_1^{2}}\left(1 + y^{2\al
 
 **Proof.** $u = (r_1^{\alpha} - r_2^{\alpha} - r_3^{\alpha}) / r_1^{\alpha}$. The numerator vanishes on the curve, so only its variation matters: $\alpha r_1^{\alpha - 1} \delta r_1 - \alpha r_2^{\alpha - 1} \delta r_2 - \alpha r_3^{\alpha - 1} \delta r_3$. Divide by $r_1^{\alpha}$, square, and add the three independent terms. ∎
 
-**Plain reading.** For a candidate exponent, the mean of $u^{2} / \operatorname{Var}(u)$ over junctions is near 1 when the law holds and only measurement scatters it. On both mesentery networks it is in the hundreds or far more. Rounding cannot explain the spread.
+**Plain reading.** For a candidate exponent, the mean of $u^{2} / \operatorname{Var}(u)$ over junctions is near 1 when the law holds and only measurement scatters it. On the mesentery networks it is about two hundred on one and far more on the other (the table below). Rounding cannot explain the spread.
 
 ## Proposition 12: what a growth rule implies for the exponent
 
@@ -82,7 +82,7 @@ $$\frac{d \ln q}{d \ln r} = -\,\frac{r\,\partial H / \partial r}{q\,\partial H /
 | Exponent with weights inverse to the noise | 2.38, effective 60 of 234 | 2.25, effective 59 of 130 |
 | Median exponent as a share of the bound, trunk keeping 90–100%, 75–90%, 55–75% of its width | 0.23, 0.57, 0.87 | 0.12, 0.40, 0.64 |
 | Junctions where no Murray trunk can be, keeping under 79.4% of its width | 55 of 234 | 21 of 130 |
-| Mean calibrated residual at the least-squares exponent | 780 | 6.7 million |
+| Mean calibrated residual at the least-squares exponent | 195 | 1.7 million |
 | Median violation of conservation if flows are read from radii at Murray's exponent | 12.2% | 16.5% |
 
 The single-exponent law is rejected far beyond rounding. The exponent a pooled estimate returns moves by half a unit to nearly a whole unit with the weighting. About a fifth of the wide junctions lie in a part of the plane that Murray's curve cannot reach.
@@ -93,6 +93,7 @@ Proposition 5 of Notes 02 survives as an approximate recovery. Demands read from
 
 - With lengths and conductances $c_e$, the flows are those that minimise dissipation $\sum_e q_e^{2} / (2 c_e)$ subject to conservation. They are reached by relaxing the pressure at each free node toward the conductance-weighted mean of its neighbours. The check script uses over-relaxation and converges in a few hundred sweeps on networks of about forty nodes.
 - Poiseuille's law with a constant viscosity is an approximation at these diameters. The Secomb lab's code uses an in-vivo law in which apparent viscosity falls in small vessels. A reviewer ran that law. The effective conductance power is above 4 in small vessels and 4 in large ones, which by Proposition 12 pushes the exponent of small vessels above 3. That is a lead for the small vessels. It does not bring wide vessels below 3.
+- The 1990 file is the same network as the 913-segment file: same end nodes and diameters for all 913 segments, with lengths added (`scripts/inspect_secomb.py`). A flow solution on that network has its lengths.
 - The files do not say which boundary leaves are inlets. With a feed pressure and drain pressures the solution is fixed. Without the labels, the lab's own method for incomplete boundary conditions still gives directions (Fry, Lee, Smith and Secomb 2012, `FlowEstimateV1`). It minimises the squared deviations of nodal pressures and of segment shear stresses from target values, subject to conservation. The parameters shipped with it use a target pressure of 31 mmHg and a target shear of 63.5 dyn/cm². Two target values take the place of the missing labels. This has not been run here.
 
 ## What this gives the experiment
@@ -104,7 +105,7 @@ Proposition 5 of Notes 02 survives as an approximate recovery. Demands read from
 
 ## Check results
 
-`python3 theory/check_junctions.py` ran on 2026-12-22 and all twenty-four assertions held.
+`python3 theory/check_junctions.py` ran on 2026-12-22 and all twenty-six assertions held.
 
 | Check | Result |
 |---|---|
@@ -115,9 +116,10 @@ Proposition 5 of Notes 02 survives as an approximate recovery. Demands read from
 | Proposition 12, gradient of work | $(\gamma, \beta)$ of (4, 2), (4, 0.5), (3, 1) and (4, 1) give 3.0, 2.25, 2.0 and 2.5, both ways |
 | Proposition 12, drifting set point | 3.6 from the equilibria and 3.6 from the formula |
 | Proposition 12, no cost term | After 20,000 steps the radius has not settled and the signal is still positive |
+| Rounding grids | Every diameter in the 913 file is a multiple of 0.5 µm and every diameter in the 546 file is a multiple of 0.01 µm. These are the steps the noise model uses |
 | Mesentery networks | The table above |
 
-Faults in the first runs of the script, all in the tests and none in the statements: a tie tested with the wrong pair of ratios; an energy difference lost in the rounding of a large total; tolerances set below what double precision delivers; and junctions with flows too small to resolve or with a blind end, which carries no flow and has no radius under the law.
+Faults in the first runs of the script, all in the tests and none in the statements: a tie tested with the wrong pair of ratios; an energy difference lost in the rounding of a large total; tolerances set below what double precision delivers; junctions with flows too small to resolve or with a blind end, which carries no flow and has no radius under the law; and an error on the radius applied to diameters, which made the calibrated residual four times too large in an earlier version of this table.
 
 ## Open targets
 
