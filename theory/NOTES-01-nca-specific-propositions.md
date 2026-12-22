@@ -125,3 +125,17 @@ So the trilemma holds for signal-only rules, and the way out is a signal that st
 - In the NCA the removal rule is the alive mask of Proposition 3: a cell leaves the organism when alpha falls below the threshold. So "decays to zero" becomes "is removed" once the growth channel is tied to alpha.
 - The steady-state relation between conductance and flow depends on which local signal drives growth. Flux-driven growth gives one relation, unmet-demand-driven growth another. So a branching law is a signature of the growth signal, not of the function alone. The NCA experiment can test this by training with different local growth signals for the same function.
 - A switched decay (decay only while demand is met) is not analyzed here.
+
+## Check results
+
+`python3 theory/check_propositions.py` ran on 2026-12-22 after the revision and all twelve assertions held.
+
+| Check | Result |
+|---|---|
+| Proposition 1, zero-padded grid | 336 steps with a difference, 0 violations; in 287 of them live cells reduced the cone |
+| Proposition 1, torus | 315 steps with a difference, 0 violations; in 280 of them live cells reduced the cone |
+| Fragment isolation (distance case) | 20 runs, all with a difference somewhere, 0 violations |
+| Proposition 2, torus | 20 runs, exact match with masks shifted; all 20 control runs differed with masks not shifted |
+| Margin | 300 trials: 0 sub-margin changes altered the live pattern; 600 of 600 constructed crossings flipped their cell |
+| Sub-margin bound | 200 trials, 195 met the hypothesis throughout, 0 violations |
+| Jump at the threshold | input difference $2 \times 10^{-9}$; 20 of 20 rules showed a nonzero jump, the largest being 1.0 |
