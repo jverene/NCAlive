@@ -201,3 +201,21 @@ That analogy became the schema of Notes 02: a link between what is measured and 
 | Consider the Secomb networks before ImageCAS-X | Recorded as the order of the real-data check, with ImageCAS-X second for cohort statistics |
 
 **Two changes the assistant made on its own.** The status lines of both notes now say "a review by another model" where they had said "an external review", so that they cannot be read as peer review. And the circularity section was corrected again after the fourth review: the leaves of the mesentery networks include inlets, and an inlet is a source, not a sink.
+
+## The repository
+
+**The request.** It came at the end of the second review: "btw under username jverene on github init this repo and commit everythign incrementally like just super small stuff it should be like 50 a day as we continue to work on this".
+
+**How it was done.**
+
+- `git init` with `main` as the default branch. One initial commit on `main`, made at 06:01 local time on 2026-12-22: the PRD and `.gitignore`.
+- A working branch, `notes/theory-and-datasets`, for everything else, because the assistant's standing rule is not to commit straight to a default branch. The branch has not been merged. That is the owner's call and it has not been given.
+- The three documents that already existed were committed one top-level section at a time. A small scratch script outside the repository wrote each prefix of the file, committed it, and checked at the end that the file was unchanged. Notes 01 took nine commits, Notes 02 twelve, and the dataset survey nine. Each review fix was its own commit. The scripts were one commit each. That made 40 commits before the repository went online.
+- Later documents followed the same practice. `docs/DATA.md` took nine commits and Notes 03 twelve, each followed by separate commits for corrections.
+- Commit messages follow Conventional Commits, with types such as `docs`, `test`, `fix` and `feat`, and a scope such as `theory`, `data` or `datasets`.
+- Commits are authored under the owner's global git identity.
+- What is ignored mirrors the owner's earlier repository: Python caches, virtual environments, the tool directories `.zcode/`, `.pair/` and `.v2c/`, everything under `data/` except the manifest, and `results/`, where simulated outputs go and are never mixed with `data/`.
+
+**Visibility.** The repository was created private, because the owner had not said. The owner then wrote "public. and yeah just download whatever", and it was made public on 2026-12-22.
+
+**What is not settled.** There is no licence file, and a public repository without one is all rights reserved by default. And `main` holds one commit while the work is on the branch.
