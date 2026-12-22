@@ -9,6 +9,7 @@ The project owner's analogy: stress is not measured directly, sleep is, and stre
 - Written by the assistant on 2026-12-22. The proofs are short and were checked by reasoning.
 - The statements were checked on synthetic trees by `theory/check_identification.py`, which prints every assertion it makes. A first run failed on three bugs in the script; after fixing them all assertions held.
 - A review by another model on the same day found the proofs sound and the nineteen assertions holding, and caught one arithmetic slip in the plain reading of Proposition 7, now corrected. Its two smaller points are recorded under Check results. These notes are the seed of a preprint, not a preprint, and have not been through peer review.
+- The propositions here assume a tree. Real networks have loops. What still holds on them, read without flow directions, and what a growth rule implies for the exponent, are in `NOTES-03-junctions-and-growth-signals.md`.
 
 ## The schema
 
