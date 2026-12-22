@@ -221,3 +221,60 @@ Searched for and not found in this section: MM-WHS whole-heart set (sites unreac
 | Airway tree generators ([lijuliana](https://github.com/lijuliana/Lung-Airway-Tree-Generator), [brpiperno](https://github.com/brpiperno/Lung_Model_Generator)) | Generate airway trees to about 22 or 23 generations | None | No licence stated | secondary |
 
 Searched for and not found in this section: lymphatic network datasets; mycelial network datasets with topology or widths; a live page for the MICRO'21 mouse-brain microvasculature set; a canonical ROSE download page; raw measurements from the classic Murray's-law and coronary cast studies (Sherman, Zamir, Kassab); an open in-vivo cohort 4D flow MRI dataset; Kitaoka's airway-tree generator download; retinal geometry paired with measured per-vessel flow; microvascular networks with measured per-vessel flow shared as data beyond the Secomb and Pries files; Physarum raw data from other groups.
+
+## 3. Developing organs over time
+
+This search stalled once and then reported from what it had verified before the stall, so its coverage may be thinner than the other sections.
+
+### 3.1 Whole-embryo 3D time-lapse with cell segmentation and lineage
+
+| Dataset | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| [Cell Tracking Challenge, developmental sets](https://celltrackingchallenge.net/3d-datasets/) | 3D time-lapse of C. elegans, Drosophila and Tribolium embryos. Tracking ground truth is held out for scoring, and no segmentation masks ship with these four sets | 3 to 787 GB | None | Direct ZIP download, no registration; no licence text | page, rechecked |
+| CShaper, C. elegans morphological atlas (figshare 10.6084/m9.figshare.12839315) | Cell segmentations, tracks and lineage; atlas of cell shape, volume, surface and contacts | 49 wild-type embryos (46 lineaged, 17 membrane-segmented) | None | Figshare; open | page |
+| [EMERGE database, C. elegans](https://zenodo.org/records/23006156) | 3D cell models with 12 morphology features per cell, lineage and fate; gene expression mapped onto lineages | 37 embryos across 7 conditions | None | Open, CC BY 4.0; free for academic non-commercial use | page, rechecked |
+| CMap, C. elegans (Nature Communications 2025) | Segmentation, identity, lineage, 3D cell shapes and contact areas; expression of 412 genes | About 400,000 3D cell regions; 8 wild-type plus perturbed embryos | None | Supplementary data files; deposit specifics unverified | page |
+| [Phallusia mammillata embryos (ascidian)](https://figshare.com/projects/Phallusiamammillata_embryonic_development/64301) | Multi-view light-sheet with full segmentation, tracking, lineage and meshes; raw and fused images | 10 embryos (8 wild type, 2 drug-treated) | None | Figshare; open; no licence stated | page, rechecked (API listing) |
+| MorphoNet 2.0 archive (figshare 10.6084/m9.figshare.30529745) | Curated 3D time-lapse with segmentations for Arabidopsis, C. elegans, Tribolium, bat star and Phallusia, with trained Cellpose models | 28 files | None | Figshare; open; no licence stated | page |
+| [Mastodon examples](https://github.com/mastodon-sc/mastodon-example-data) and Drosophila TGMM subset (Zenodo 10.5281/zenodo.3336346) | Nuclei tracks for a Drosophila embryo; lineage-only projects for the ascidian | Small subsets | None | Open (CC BY 4.0 for the Zenodo subset) | page |
+| [Zebrahub, zebrafish](https://public.czbiohub.org/royerlab/zebrahub/imaging/) | Whole-embryo light-sheet 3D time-lapse, with a tracking benchmark | About 37 single-objective embryos and 2 multi-view | None | Open file server; no licence stated | page, rechecked (top level only) |
+| [Ultrack examples](https://public.czbiohub.org/royerlab/ultrack/) | Zebrafish embryo and neuromast with tracks | A few series | None | Open file server | page |
+| NISNet3D, zebrafish (Zenodo 10.5281/zenodo.7671626) | Whole-mount embryos with every nucleus manually segmented. Static volumes at different stages, not one embryo over time | 4 embryos, over 8,000 nuclei each | None | Open, CC BY 4.0 | page |
+| Mouse E7.5 light-sheet example (Dryad 10.5061/dryad.nk98sf823) | Raw and fused images of one embryo over 3 hours; no annotations deposited | One embryo, about 26 GB | None | Dryad | page |
+
+### 3.2 Organoid time-lapse
+
+| Dataset | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| Human early brain organoid morphodynamics (Nature 2025) | Light-sheet 3D time-lapse of growing organoids | Not captured | Transcriptomic states tied to morphology | Imaging on request only; processed sequencing data open | page |
+| Ex vivo kidney organoid light-sheet (IDR project-354) | Mouse kidney rudiments regenerating branching structures, with live-cell tracking | Not verified | None | IDR; contents not browsed (site timed out twice) | paper verified; page not reached |
+| BEHAV3D demo data (Zenodo 10.5281/zenodo.23983133) | Tumour organoids with T cells, 3D live imaging | Demo dataset | T-cell behaviour | Code and demo data open; full imaging destination unverified | page |
+| Also in 1.6 | Cross-lab brain organoid set (tracked over days) and 3D cancer organoids by OCT (several time points) | | | | |
+
+### 3.3 Staged atlases and embryo videos
+
+| Resource | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| eMouseAtlas archives (see 1.4) | Staged 3D models including kidney and limb; spatial gene-expression mappings | Collections per gestational band | Gene-expression patterns | Open (Edinburgh DataShare) | page |
+| HDBR Atlas (see 1.5) | Browsing atlas of staged human embryos and fetuses; digital downloads offered | Not stated | Gene expression | Free; terms not captured | page |
+| [Human IVF embryo time-lapse videos](https://zenodo.org/records/7912264) | 2D time-lapse of pre-implantation embryos with morphology grades | About 45 GB; embryo count not stated | None | Open, CC BY-NC-SA 4.0; no linked publication | page |
+
+### 3.4 Plant development
+
+| Resource | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| PlantSeg core datasets (OSF 10.17605/OSF.IO/uzq3w) | Arabidopsis ovule, lateral root, leaf and meristem volumes with manual 3D cell segmentations. Static | Not enumerated | None | Open (OSF); file listing unverified | page |
+| HIRROS (see 2.6) | Arabidopsis root time-lapse with graph files | One archive | Growth over time | Open, CC BY 4.0 | page, rechecked |
+
+### 3.5 Regeneration
+
+| Resource | What's in it | Scale | Function | Access / licence | Status |
+|---|---|---|---|---|---|
+| PRISTA4D (planarian) | Spatial transcriptomics across regeneration time points. Not live imaging | Not captured | Gene-expression gradients | Open database | page |
+| Hydra regeneration papers, 2025 to 2026 | Live imaging in the papers; no confirmed open image dataset. Simulation code is at Zenodo 10.5281/zenodo.14969575 | Not verified | None | Papers open | papers verified; data not found |
+
+### 3.6 Imaging that exists in papers but with no verified open image data
+
+Mouse pancreas branching (Developmental Cell 2024); pancreatic organoids (Nature Cell Biology 2026, on request); kidney branching modelling (Nature Communications 2019, on request); kidney branching (Science Advances 2026); mammary branching (Nature 2017, terms unverified); human fetal lung light sheet (AJRCCM 2017); kidney organ cultures (bioRxiv 2022, secondary).
+
+Searched for and not found in this section: a public 4D dataset of mouse lung branching morphogenesis; of ureteric-bud or kidney branching; of mammary, salivary or prostate branching; of developing vasculature with tracking ground truth (one unverified lead, Zenodo 10.5281/zenodo.24711447); a medaka whole-embryo lineage dataset; zebrafish or organoid sequences in the Cell Tracking Challenge (verified absent); open light-sheet imaging for brain or pancreatic organoids; axolotl limb regeneration imaging; planarian or Hydra live time-lapse archives.
