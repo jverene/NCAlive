@@ -54,7 +54,7 @@ Proposed order: (1) a reference sheet from real networks, (2) the flow simulator
 
 ### Status
 
-The inventory is factual. On 2026-12-22 the project owner asked for the data to be downloaded and for the repository to be public. The ten Secomb network files and four Secomb lab code repositories are in `data/`, and so is the ImageCAS-X archive, checked against the Zenodo record and unpacked (2.69 GB). All are listed with hashes in `data/MANIFEST.md`. The shortlist and the order above are still a recommendation. Nothing has been analysed beyond a first look at the mesentery junctions (`scripts/secomb_junction_first_look.py`), which is not a result.
+The inventory is factual. On 2026-12-22 the project owner asked for the data to be downloaded and for the repository to be public. The ten Secomb network files and four Secomb lab code repositories are in `data/`, and so is the ImageCAS-X archive, checked against the Zenodo record and unpacked (2.69 GB). All are listed with hashes in `data/MANIFEST.md`. The shortlist and the order above are still a recommendation. The mesentery networks have been read as clouds of junctions in `theory/NOTES-03-junctions-and-growth-signals.md`. No network exponent is estimated. `scripts/secomb_junction_first_look.py` remains a first look.
 
 ## How it was compiled, and its limits
 
