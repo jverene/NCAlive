@@ -44,3 +44,12 @@ with equality exactly when $x = y$. Murray's law is the curve for $\alpha = 3$. 
 **Plain reading.** When the two narrower vessels are similar, the trunk ratio alone fixes the exponent. A summary of exponents in bands of $y$ then reports this bound, not a property of vessels. In the lowest band of the mesentery data that is what happens. In the other bands the exponent sits well below the bound; the table below gives both. The remedy is not a better summary of exponents. It is to stop estimating an exponent for a network, and to compare clouds of junctions in the plane, by trunk size.
 
 **Why pooling gives no single answer.** A pooled exponent is a weighted average over junctions, and the weights depend on which residual is pooled. On the 913-segment network the plain least-squares exponent is 1.82, and the exponent with weights inverse to the noise is 2.38, with an effective count of 60 junctions out of 234. On the 546-segment network they are 1.34 and 2.25. The cloud does not lie on one curve, so the average moves with the weights. A reviewer reported 2.15 and 1.76 with weights that were almost uniform, 202 effective junctions out of 234. Almost uniform weights are what an error proportional to the radius gives. The 913 file is rounded in absolute steps of 0.5 µm, so its narrow trunks are measured far worse than its wide ones. Neither pair of numbers should be quoted as the exponent of a network.
+
+## Proposition 11: how noise blurs the curve, and a calibrated rejection
+
+**Statement.** Let each radius carry an independent error with standard deviation $\sigma$, small against the radii. For a junction on the curve at exponent $\alpha$, put $u = 1 - x^{\alpha} - y^{\alpha}$. Then to first order
+$$\operatorname{Var}(u) = \frac{\alpha^{2} \sigma^{2}}{r_1^{2}}\left(1 + y^{2\alpha - 2} + x^{2\alpha - 2}\right).$$
+
+**Proof.** $u = (r_1^{\alpha} - r_2^{\alpha} - r_3^{\alpha}) / r_1^{\alpha}$. The numerator vanishes on the curve, so only its variation matters: $\alpha r_1^{\alpha - 1} \delta r_1 - \alpha r_2^{\alpha - 1} \delta r_2 - \alpha r_3^{\alpha - 1} \delta r_3$. Divide by $r_1^{\alpha}$, square, and add the three independent terms. ∎
+
+**Plain reading.** For a candidate exponent, the mean of $u^{2} / \operatorname{Var}(u)$ over junctions is near 1 when the law holds and only measurement scatters it. On both mesentery networks it is in the hundreds or far more. Rounding cannot explain the spread.
