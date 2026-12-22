@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+.zcode/
+.pair/
+.v2c/
+# downloaded datasets are large and carry their own licences; keep them out of git
+data/
