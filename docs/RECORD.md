@@ -441,3 +441,29 @@ Every mistake the assistant made that it knows of, in order, with where it was c
 20. **In the first draft of this record**, figures were written from memory before being checked against the transcript and recomputed. They reproduced, but only a scratch script produced the per-junction spread and the band counts, so those were added to the committed check script first. One figure was wrong: the median violation of conservation is 12 to 17%, not 12 to 18%.
 
 One process note: a background download was started without silencing its progress meter, and its log ran to hundreds of lines. Later background commands are silent.
+
+## The ledger of claims
+
+**Standing, with a proof and a passing check.**
+
+- Propositions 1 to 4 of Notes 01, within their stated scope.
+- Propositions 5 to 8 of Notes 02, on trees.
+- Propositions 9 to 12 of Notes 03, on any network and on single segments.
+
+**Standing, with a measured limit.**
+
+- Proposition 5 on real networks with loops: an approximate recovery, with a median violation of conservation of 12.2% on the 913 network and 16.5% on the 546.
+
+**Rejected.**
+
+- That the mesentery networks follow Murray's law with one exponent. Published already by others, and confirmed here.
+- That an exponent near 2 for wide vessels is a number that needs explaining. It is a weighted average over junction classes.
+- That a network has an exponent to estimate at all.
+
+**Withdrawn.** The scratch numbers listed in the ledger of mistakes.
+
+**Open.**
+
+- Whether a network grown by the gradient of its work lies on one curve. The next proof and the next simulation.
+- What the viscosity law does to the exponent of small vessels. A lead, with the reviewer's figures behind it.
+- The directions and inlet labels of the mesentery networks.
