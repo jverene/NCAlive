@@ -467,3 +467,12 @@ One process note: a background download was started without silencing its progre
 - Whether a network grown by the gradient of its work lies on one curve. The next proof and the next simulation.
 - What the viscosity law does to the exponent of small vessels. A lead, with the reviewer's figures behind it.
 - The directions and inlet labels of the mesentery networks.
+
+## The provenance of this record
+
+- **The conversation.** Read back from the session log on 2026-12-22: 242 messages, of which 21 are the owner's and the rest the assistant's. Seven of the owner's messages contain a pasted text from another model.
+- **The git history.** The commit list of every file was read, to establish what was committed, in how many steps, and in which order.
+- **The scripts.** All four were re-run on 2026-12-22 under Python 3.12 and every assertion held: `check_propositions.py` 12, `check_identification.py` 19, `check_junctions.py` 26, `inspect_secomb.py` 12. The first look was re-run and printed the same table.
+- **Figures quoted from reviews** are the reviewer's, as pasted, and are labelled as the reviewer's where they appear. The ones the record relies on were recomputed with the committed functions and are printed by `theory/check_junctions.py`.
+- **Figures not relied on**, because no committed script reproduces them: the rounding predictions of 0.13 and about 0; the reviewer's simulation at about 0.11 and about 0.002; the reviewer's fixed-weight exponents 2.15 and 1.76; the assistant's 2.71; the reviewer's conservation violations of 0.146 and 0.186 under its own definition; the first-pass count of 651 propagation steps, which the rewritten script reports as 336 and 315 on its two grids; and the viscosity table, which is the reviewer's run of the lab's code.
+- **What the record does not contain.** How the owner wrote the PRD, which was done in another tool. The reasoning behind the four reviews, which is the reviewer's; only their conclusions are given.
