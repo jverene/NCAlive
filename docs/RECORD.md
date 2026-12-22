@@ -389,3 +389,28 @@ It proposed a clean construction of the plane, with trunk size kept visible by b
 All twenty-six assertions held.
 
 **On novelty.** Notes 03 says that the failure of Murray's law with a single exponent is published work by Pries, Secomb and co-workers, which the reviewers found and the assistant has not read. It is not claimed as new. What is offered is the reading without directions, the calibration, the plane as a benchmark shared by real and simulated networks, and the link from the growth signal to the law.
+
+## What comes next, and the audit for mixed data
+
+**The next step, proposed.** The owner asked what came next naturally. The assistant proposed the first growth simulation: grow a network from demand on the 2D grid with a designed local rule, before any training. It is the cheapest thing that produces a simulated cloud of junctions. It tests Proposition 12 at network scale, where every flow moves with every radius. It defines the environment the NCA will inherit. It needs no training framework. One design choice matters: the physics of the environment decides the exponent, and a plain 2D grid gives a different one from a tube.
+
+| Environment | Conductance scales as | Cost scales as | Predicted exponent |
+|---|---|---|---|
+| Plain 2D grid, parallel cells | width | width | 1 |
+| Tube-like vessels | radius to the fourth | radius squared | 3 |
+
+After it would come the learned NCA in the same environment, which needs a training framework, and `FlowEstimateV1` when real directions are needed. The assistant noted that `FlowEstimateV1` is the "score it as an energy" answer the owner had asked for, and that its shear target builds Murray-like scaling into the flows it estimates, so it can label inlets and give directions but cannot test the junction law. Its program is non-commercial only, so the published method would be implemented here and cited. None of this was approved or started.
+
+**The request.** "be very very careful to not mix up data. because its not really a model and testing theorems i dont think its gonna matter but make sure".
+
+**What was checked.** Every committed script, to see which real files it reads and whether anything writes into `data/`. Every assumption behind a number in the notes.
+
+**What it found.**
+
+- **One real slip.** In the committed check script the rounding error had been entered as an error on the radius while the data are diameters. That made the calibrated residual four times too large. The notes said 780 and 6.7 million. The correct figures are 195 and 1.7 million. The conclusion, that the law is rejected far beyond rounding, is unchanged. The inverse-variance weights were not affected, because a uniform scale cancels in them.
+- **Two assumptions taken on trust**, both since verified and made into assertions: that the 1990 file is the same network as the 913-segment file, and that each file is rounded on the grid its noise model assumes.
+- **What was clean.** No script writes into `data/` except the manifest. Each real file is read by its own function with its own rounding step. Synthetic and real results come from separate functions and are labelled.
+
+**What was done.** The slip was fixed, the notes corrected, the two assumptions asserted, and six rules written into `DATASETS.md` under "Keeping data apart". The assistant also saved them as a standing instruction for itself.
+
+**What was proposed after the audit.** The plain-grid growth simulation, under those rules, starting with a proof: if flows stay at their dissipation minimum and conductances follow the gradient of dissipation plus cost, then at any interior equilibrium every segment carries the same flow-to-conductance relation, so Proposition 9's law should hold across a whole network with exponent $(\gamma + \beta) / 2$. That is the network version of Proposition 12. The statement, the hypotheses and the plan are in `docs/NEXT-PHASE.md`.
