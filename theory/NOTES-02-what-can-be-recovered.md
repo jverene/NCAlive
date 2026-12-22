@@ -111,3 +111,10 @@ The true exponent is 3. Each cell is 60 trees, each with at least three junction
 | Proposition 8 (a), multiplicative noise | Flow log-error sd within 3% of $\alpha$ times the radius log-error sd, six conditions |
 | Proposition 8 (a), absolute noise of 0.02 | Flow log-error sd 0.068 for large vessels (206) against 0.25 for small ones (660) |
 | Pooled exponent | Larger error for unbalanced trees at every noise level |
+
+## Open targets
+
+1. Boundary conditions from partial flow measurements, such as the mouse-brain velocity maps.
+2. Separating crossings from branchings by the conservation residual.
+3. The same propositions on NCA-grown networks. There the flows are known, so the exponent can be estimated twice, from radii and from flows, and the two should agree.
+4. What sizes over time identify about the stopping rule.
