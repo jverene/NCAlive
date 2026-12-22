@@ -219,3 +219,21 @@ That analogy became the schema of Notes 02: a link between what is measured and 
 **Visibility.** The repository was created private, because the owner had not said. The owner then wrote "public. and yeah just download whatever", and it was made public on 2026-12-22.
 
 **What is not settled.** There is no licence file, and a public repository without one is all rights reserved by default. And `main` holds one commit while the work is on the branch.
+
+## The downloads
+
+**The request.** "public. and yeah just download whatever".
+
+**What was fetched**, all on 2026-12-22 and all listed with hashes in `data/MANIFEST.md`:
+
+- ten network files from the Secomb lab site, 108 KB in all, the largest 46 KB;
+- four Secomb lab code repositories, as shallow clones, 8.6 MB in all, the largest 6.4 MB;
+- the ImageCAS-X archive, 934,098,702 bytes, downloaded in 13 minutes 24 seconds, verified against the size and the md5 in the Zenodo record, then unpacked to 2.69 GB.
+
+**What was not fetched.** The pretrained weights in the ImageCAS-X record, 1.6 GB, which the experiment does not need. OCTA-500, which needs an IEEE login and a password from the authors. Access-controlled clinical sets such as UK Biobank and NLST.
+
+**One practical finding.** Zenodo timed out over IPv6 and answered at once over IPv4. The download script forces IPv4.
+
+**What the archive's own change log said.** Version 2 fixed surfaces at bifurcations, extended centrelines to the ostium, and removed centreline loops in six named cases. So any loop found in these trees is suspect until checked.
+
+**Details.** Every file, its size, its format and its terms is in `docs/DATA.md`.
