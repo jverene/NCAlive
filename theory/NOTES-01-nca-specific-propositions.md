@@ -139,3 +139,13 @@ So the trilemma holds for signal-only rules, and the way out is a signal that st
 | Margin | 300 trials: 0 sub-margin changes altered the live pattern; 600 of 600 constructed crossings flipped their cell |
 | Sub-margin bound | 200 trials, 195 met the hypothesis throughout, 0 violations |
 | Jump at the threshold | input difference $2 \times 10^{-9}$; 20 of 20 rules showed a nonzero jump, the largest being 1.0 |
+
+## Open targets
+
+Harder results that these notes do not contain:
+
+1. A contraction exponent for trained rules, and its relation to the margin. This would turn the lemma into a statement about regeneration: which lesion sizes are repaired.
+2. A classification of border-collision events during regeneration, matching the lesion-radius curves of the earlier paper.
+3. Selectivity: conditions under which a rule is insensitive to seed and noise but responds linearly to demand.
+4. Response susceptibility: the first-order response of an observable to a small environmental change.
+5. The switched-decay rule of Proposition 4: whether it settles, oscillates, or slides along the boundary where demand is met.
