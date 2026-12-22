@@ -46,3 +46,12 @@ If the growth law holds with exponent $\alpha^*$, then $g(\alpha^*) = 0$, and th
 **Proof.** $r_p^{\alpha^*} = \sum_i a_i^{\alpha^*} > a^{\alpha^*}$, so $r_p/a > 1$ and the first term is strictly increasing in $\alpha$. Every ratio $a_i / a$ is at most 1, so the sum is non-increasing in $\alpha$. A strictly increasing function has at most one zero, and it has one at $\alpha^*$. ∎
 
 **Plain reading.** With exact radii, a single branching point pins down the exponent. With noisy radii, combine branching points. If no single exponent makes the residuals small across a network, the growth law is rejected for that network. That is a finding about the organ, obtained from radii alone.
+
+## Proposition 7: which junctions carry the information
+
+**Statement.** Take a node with two children. Let $a$ be the larger child radius and let $p = a^{\alpha^*} / r_p^{\alpha^*}$ be its share of the flow, so $1/2 \le p < 1$. Then
+$$g'(\alpha^*) = \frac{H(p)}{\alpha^*\, p}, \qquad H(p) = -p \ln p - (1-p)\ln(1-p).$$
+
+**Proof.** Differentiate: $g'(\alpha) = \ln(r_p/a)\,(r_p/a)^{\alpha} - \ln(b/a)\,(b/a)^{\alpha}$. At $\alpha^*$ the two powers are $1/p$ and $(1-p)/p$, and the two logarithms are $\tfrac{1}{\alpha^*}\ln\tfrac1p$ and $\tfrac{1}{\alpha^*}\ln\tfrac{1-p}{p}$. Substituting and simplifying gives the stated expression. ∎
+
+**Plain reading.** The exponent is read where a vessel splits into two of comparable size. A junction with a tiny side branch says almost nothing. At $p = 1/2$ the slope is $0.46 / \alpha^*$. At $p = 0.95$ it is 6.6 times smaller, and at $p = 0.99$, 24 times smaller.
