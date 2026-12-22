@@ -89,3 +89,11 @@ The true exponent is 3. Each cell is 60 trees, each with at least three junction
 | VesselGraph | 12 mouse brain graphs with radii | The same, across individuals | Extracted from light-sheet microscopy; non-commercial licence |
 | OCTA-500 | Retinal projections with vessel masks | Widths and topology; the exponent only where the projection has no false junction | Overlapping layers; no radii supplied |
 | HIRROS | Root graphs over time | Growth rates and order of branching; not flows | Widths would be needed |
+
+## What it does not give
+
+- **It is a model.** The growth law assumes a steady state and a radius that depends on flow alone. The restriction is checkable, and failing it is informative.
+- **Exponents do not transfer across physics.** A 3D tube and a 2D sheet give different exponents. Values can be compared between an NCA and real data only when the physics match. The structure, one exponent plus conservation, can be compared regardless.
+- **Visible terminals are not true terminals.** CT and light-sheet data stop before the smallest vessels. The demand recovered at a visible terminal is everything downstream of it.
+- **Projections create false junctions.** Where two layers overlap, a crossing looks like a branching point. Its residual should fail conservation. That could separate crossings from branchings. It is not tested.
+- **Sizes over time (organoids).** The growth rate as a function of size is recoverable along the sizes visited. Which mechanism produced it is not, unless individuals were grown in different environments.
