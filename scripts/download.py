@@ -7,12 +7,14 @@ Needs curl and git on the path. Uses only the standard library.
 Run:  python3 scripts/download.py secomb-networks   ten network files from the Secomb lab site
       python3 scripts/download.py secomb-code       shallow clones of four Secomb lab repositories
       python3 scripts/download.py imagecas-x         the ImageCAS-X archive, md5 checked
+      python3 scripts/download.py imagecas-x-unpack  unpack that archive; nothing in it is run
 """
 import hashlib
 import os
 import subprocess
 import sys
 import time
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -137,8 +139,23 @@ def imagecas_x():
     print("recorded the ImageCAS-X archive, md5 verified")
 
 
+def unpack_imagecas_x():
+    """Unpack the archive into data/ImageCAS-X/unpacked/. Nothing in it is run."""
+    target = os.path.join(DATA, "ImageCAS-X", "unpacked")
+    if os.path.isdir(target) and os.listdir(target):
+        print("already unpacked into", os.path.relpath(target, ROOT))
+        return
+    os.makedirs(target, exist_ok=True)
+    with zipfile.ZipFile(os.path.join(DATA, IMAGECAS_X["path"])) as archive:
+        files = [i for i in archive.infolist() if not i.is_dir()]
+        archive.extractall(target)
+    print("unpacked %d files, %.2f GB, into %s" % (
+        len(files), sum(i.file_size for i in files) / 1e9, os.path.relpath(target, ROOT)))
+
+
 if __name__ == "__main__":
-    STEPS = {"secomb-networks": secomb_networks, "secomb-code": secomb_code, "imagecas-x": imagecas_x}
+    STEPS = {"secomb-networks": secomb_networks, "secomb-code": secomb_code, "imagecas-x": imagecas_x,
+             "imagecas-x-unpack": unpack_imagecas_x}
     if len(sys.argv) == 2 and sys.argv[1] in STEPS:
         STEPS[sys.argv[1]]()
     else:
