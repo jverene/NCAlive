@@ -414,3 +414,30 @@ After it would come the learned NCA in the same environment, which needs a train
 **What was done.** The slip was fixed, the notes corrected, the two assumptions asserted, and six rules written into `DATASETS.md` under "Keeping data apart". The assistant also saved them as a standing instruction for itself.
 
 **What was proposed after the audit.** The plain-grid growth simulation, under those rules, starting with a proof: if flows stay at their dissipation minimum and conductances follow the gradient of dissipation plus cost, then at any interior equilibrium every segment carries the same flow-to-conductance relation, so Proposition 9's law should hold across a whole network with exponent $(\gamma + \beta) / 2$. That is the network version of Proposition 12. The statement, the hypotheses and the plan are in `docs/NEXT-PHASE.md`.
+
+## The ledger of mistakes
+
+Every mistake the assistant made that it knows of, in order, with where it was caught.
+
+1. **Called NCAlive the successor to the neuromodulation paper** and asked about forking its codebase. Caught by the owner on 2026-12-20.
+2. **Proposed a simulated transport experiment without checking what real data existed.** Caught by the owner on 2026-12-21, and led to the dataset survey.
+3. **Notes 01, first draft.** Proposition 3 overstated, the lemma's time index off by one, Proposition 1's consequence too broad, Proposition 4 broader than its proof, an unproved oscillation claim, and a script that could pass while a check failed. Caught by the first review.
+4. **The Notes 02 check script, first run.** Three logic bugs and a formatting error. Caught by running it.
+5. **Notes 02.** The slope in a plain reading wrong; one mistyped word; a tolerance stated as 3% that is 3.2%. Caught by the second review and by re-running.
+6. **A scratch junction script** solved for the exponent with an inverted bisection and returned the search bound for every junction. Caught by reading the output. Not written anywhere.
+7. **The same kind of script, rerun,** searched a coarse grid over an unnormalised residual and returned 0.05 as a median. Caught the same way. Not written anywhere.
+8. **A scratch weighting** passed an absolute error to a formula for a relative one and produced a false "rounding explains everything". Caught by recomputing with the right variance.
+9. **"The same test".** True per junction only. Caught by the third review and reproduced.
+10. **A lead that an exponent near 2 would need a cheaper cost.** Dead: no admissible cost gives 2. Caught by the third review.
+11. **"A prediction for the NCA before training"** for $(\gamma + \beta) / 2$. It is the rewarded optimum. Caught by the third review.
+12. **The junction-shape table read as physiology.** Its lowest band sits on a bound built into the coordinate. Caught by the fourth review, in part; the other bands do not.
+13. **The scratch numbers 2.71 and "off the scale".** From estimators with no justification. Withdrawn after the fourth review, and the reviewer's replacement shown to rest on a noise model that does not fit the file.
+14. **`bifpar` read as a diameter law.** It is the red-cell splitting law. Caught by the fourth review and verified on disk.
+15. **"External review"** in the status lines, which could be read as peer review. Changed by the assistant itself.
+16. **"Each visible terminal is a sink"** in Notes 02. The leaves include inlets. Caught by the fourth review.
+17. **The licence term of `FlowEstimateV1`** missing from the manifest. Caught by the fourth review.
+18. **The Notes 03 check script, on its way to passing.** The eight faults listed in the second contest. All caught by running the script and inspecting the failures. None touched a proposition.
+19. **A radius error applied to diameters in the committed check script**, and the phrase "about 300 times the rounding noise" in conversation. The calibrated residual was four times too large. Caught by the audit, after the owner's caution.
+20. **In the first draft of this record**, figures were written from memory before being checked against the transcript and recomputed. They reproduced, but only a scratch script produced the per-junction spread and the band counts, so those were added to the committed check script first. One figure was wrong: the median violation of conservation is 12 to 17%, not 12 to 18%.
+
+One process note: a background download was started without silencing its progress meter, and its log ran to hundreds of lines. Later background commands are silent.
