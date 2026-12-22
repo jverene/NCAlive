@@ -5,6 +5,10 @@ Retrieved dates are UTC.
 
 | Item | Path | Source | Retrieved | Bytes | SHA-256 | Licence / terms |
 |---|---|---|---|---|---|---|
+| Secomb lab code: AngioAdapt20 | data/secomb-code/AngioAdapt20 | https://github.com/secomb/AngioAdapt20 at commit e359ab9119 | 2026-12-22 | - | - | Public repository with no licence file. Read for reference, not redistributed |
+| Secomb lab code: AngioAdaptRetina | data/secomb-code/AngioAdaptRetina | https://github.com/secomb/AngioAdaptRetina at commit 73206548bd | 2026-12-22 | - | - | Public repository with no licence file. Read for reference, not redistributed |
+| Secomb lab code: FlowEstimateV1 | data/secomb-code/FlowEstimateV1 | https://github.com/secomb/FlowEstimateV1 at commit 97a45fe9de | 2026-12-22 | - | - | Public repository with no licence file. Read for reference, not redistributed |
+| Secomb lab code: NetFlowV2 | data/secomb-code/NetFlowV2 | https://github.com/secomb/NetFlowV2 at commit 9c83a5ebe6 | 2026-12-22 | - | - | Public repository with no licence file. Read for reference, not redistributed |
 | Secomb network data | data/secomb-networks/23-segment-network-3e18dfece347ba60.txt | https://sites.arizona.edu/secomb/microvascular-networks-3d-structural-information/ | 2026-12-22 | 454 | 0d590993d8ae76dcbf332cf9b51afd6f8c8757d890e7642b0700ba1574de89b7 | Open; cite the papers. No licence file |
 | Secomb network data | data/secomb-networks/546-segment-network-92a4a277645feabe.txt | https://sites.arizona.edu/secomb/microvascular-networks-3d-structural-information/ | 2026-12-22 | 11566 | fac0210d743c386d233e8c47691e49cce2c59e83fcae7cd8a9d730146986b8ba | Open; cite the papers. No licence file |
 | Secomb network data | data/secomb-networks/913-segment-network-5326404ccfb63684.txt | https://sites.arizona.edu/secomb/microvascular-networks-3d-structural-information/ | 2026-12-22 | 15893 | 36a231dac709b0d72c374fed4a6925daf27a3ceeb9791ab982ff010eac5a3eac | Open; cite the papers. No licence file |
