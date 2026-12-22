@@ -118,3 +118,10 @@ Proposition 5 of Notes 02 survives as an approximate recovery. Demands read from
 | Mesentery networks | The table above |
 
 Faults in the first runs of the script, all in the tests and none in the statements: a tie tested with the wrong pair of ratios; an energy difference lost in the rounding of a large total; tolerances set below what double precision delivers; and junctions with flows too small to resolve or with a blind end, which carries no flow and has no radius under the law.
+
+## Open targets
+
+1. A distance between two clouds, with clouds generated under the link and then rounded as the null.
+2. Run the target-minimising flow estimate on the 913 network, and compare its directions with the ordering of Proposition 9.
+3. NCA-grown networks: their clouds against the mesentery clouds, and the widest-is-trunk check with known flows.
+4. Whether a rule with context-dependent signal, as in the Secomb code, puts one network on more than one curve, shown on a simulated network.
