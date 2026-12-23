@@ -113,3 +113,19 @@ $$c_e \leftarrow \min\big(\max\big(c_e \exp(\rho\, s_e),\ \varepsilon\big),\ 1\b
 4. **The approach.** $F$ against the step, the number of edges above the floor, and the largest $|s_e|$ at the end.
 5. **Repetition.** Several layouts, and several initial conductances for each layout. The initial condition is the only source of randomness, and its seed is recorded.
 6. **Side by side with the real clouds**, each read from its own file by its own function, labelled, with no distance until one is defined.
+
+## Where results go, and how they are labelled
+
+```
+results/growth/<setting>/<layout>/<run>/
+  origin.json     rule, settings, lattice, layout, seed, code commit, date
+  edges.csv       conductance, flow, width, kappa for every edge
+  junctions.csv   x, y, residual, trunk check for every junction
+  trace.csv       F and edge counts against the step
+  summary.json    the measurements above
+  cloud.svg       the cloud with both curves
+```
+
+- `results/` is not in git. A number quoted in a note is produced by a committed script and read from a summary file.
+- Nothing from `data/` is copied into `results/`. A figure that shows a real cloud and a simulated one is made by a script that reads both at run time, and its title names both files.
+- A run without an `origin.json` is not a result.
