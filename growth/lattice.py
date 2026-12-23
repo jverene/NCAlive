@@ -66,3 +66,20 @@ class Lattice:
         if self.rows is None:
             return "%d nodes and %d segments" % (len(self.nodes), len(self.edges))
         return "%d by %d%s" % (self.rows, self.cols, ", with diagonals" if self.diagonals else "")
+
+
+# The layouts the simulation is run on. The feed is a cell on the left edge and the drains are cells on the
+# right edge, with shares that sum to one.
+LAYOUTS = {
+    "three-drains": dict(rows=12, cols=12, feed=(6, 0), drains=(((0, 11), 0.25), ((6, 11), 0.5), ((11, 11), 0.25))),
+    "two-corners": dict(rows=12, cols=12, feed=(6, 0), drains=(((0, 11), 0.5), ((11, 11), 0.5))),
+    "twelve-drains": dict(rows=12, cols=12, feed=(6, 0), drains=tuple(((r, 11), 1.0 / 12.0) for r in range(12))),
+}
+
+
+def layout(name, diagonals=False):
+    """The lattice of a named layout."""
+    if name not in LAYOUTS:
+        raise ValueError("no layout named " + name)
+    spec = LAYOUTS[name]
+    return Lattice(spec["rows"], spec["cols"], spec["feed"], list(spec["drains"]), diagonals=diagonals)
