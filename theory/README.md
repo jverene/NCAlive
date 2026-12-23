@@ -42,3 +42,7 @@ Pure Python 3.12, standard library only. `check_junctions.py` needs the download
 - They were reviewed four times by a second model, whose points are incorporated and named where they matter. They have not been through peer review.
 - That Murray's law fails with a single exponent in microvascular networks is published work by Pries, Secomb and co-workers. Notes 03 says so and does not claim it.
 - The history, including every mistake and correction, is in `docs/RECORD.md`.
+
+## What is planned
+
+- **Notes 04, growth of a whole network.** A proposition that at any interior equilibrium of a network grown by the gradient of dissipation plus cost, every segment lies on one flow-to-radius curve with exponent $(\gamma + \beta)/2$. The statement, hypotheses and plan are in `docs/NEXT-PHASE.md`. It is not yet written or checked.
