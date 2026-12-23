@@ -268,6 +268,39 @@ def main():
     assertions.append(("in the tube-like setting most of that lattice has died, so the solve is tested with dead segments",
                        g.counts()[1] > 40))
 
+    # the lattice with diagonals, where segments at the floor next to the feed want to grow but lead nowhere
+    slanted = lattice.layout("twelve-drains", diagonals=True)
+    g = rule.Growth(slanted, plain, rule.initial(slanted, 1), step=0.5)
+    rows = []
+    reason = g.run(5000, 1e-8, rows)
+    assertions.append(("plain setting, 12 by 12 lattice with diagonals: the rule settles, as it did not before a floor segment was asked what it would carry",
+                       reason == "every segment inside the box is on the curve" and g.steps < 1000))
+
+    # the mechanism, on a path with a fan of dead segments beside it: the one next to the feed wants to grow and
+    # leads nowhere. By hand, the leaves take the mean of the node beside the feed and the drain, and that node
+    # takes the mean of the feed and the three leaves, so it sits at 1.2 times the pressure of the drain, which
+    # is 2 kappa below the feed: a drop of 1.2 kappa over the segment to it, above kappa.
+    fan = lattice.Lattice.from_edges([(0, 1), (1, 2), (0, 3), (3, 4), (4, 2), (3, 5), (5, 2), (3, 6), (6, 2)], sources={0: 1.0, 2: -1.0})
+    dead = [plain.floor] * 7
+    solver = flow.Solver(fan)
+    solver.relax([plain.conductance(u) for u in [0.8, 0.8] + dead], [True, True] + [False] * 7, 1e-14)
+    interpolated = solver.pressure
+    g = rule.Growth(fan, plain, [0.8, 0.8] + dead, step=0.5)
+    assertions += [
+        ("on a path with a fan of dead segments beside it, the pressure interpolated to the dead node beside the feed is 1.2 kappa below the feed, as found by hand",
+         abs(interpolated[0] - interpolated[3] - 1.2 * plain.kappa) < 1e-7),
+        ("so that segment is asked what it would carry: nothing, and it is counted as a dead end",
+         g.dead_ends == 1 and g.flows[2] == 0.0 and g.signals[2] < 0.0),
+        ("and the run is at rest at once, with that segment left at the floor",
+         g.run(100, 1e-8) == "every segment inside the box is on the curve" and g.steps == 0 and g.widths[2] == plain.floor),
+    ]
+    # a live tendril carries exactly nothing, whatever its width: that is read from the graph, not from a pressure
+    g = rule.Growth(fan, plain, [0.8, 0.8, 0.5, 0.4] + [plain.floor] * 5, step=0.5)
+    assertions += [
+        ("a live segment that leads only to nodes without a source carries exactly nothing, and so does the one beyond it",
+         g.flows[2] == 0.0 and g.flows[3] == 0.0 and all(x < 0.0 for x in g.signals[2:4])),
+    ]
+
     # the tag of a run, and its files
     import contextlib
     import io
@@ -301,6 +334,7 @@ def main():
              len(edges) == len(wide.edges) and len(origin.table(path, "junctions.csv")) == summary["junctions"]
              and len(origin.table(path, "trace.csv")) == g.steps + 1),
             ("in that run, in the plain setting, every segment stays inside the box", set(r["state"] for r in edges) == {"inside"}),
+            ("the summary counts the dead ends at the floor", summary["dead_ends"] == 0),
             ("the code the tag names is the code the check runs in", origin.code() == tag["code"]),
             ("the summary says why the run stopped and what the run cost at the start",
              summary["stopped_because"] == "every segment inside the box is on the curve" and summary["cost_at_start"] == rows[0][1]),
