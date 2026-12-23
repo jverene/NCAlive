@@ -55,3 +55,11 @@ The full proof, with the uniqueness of the minimum when $K$ is strictly convex, 
 - **Anything about a trained NCA.** The proposition is about a designed rule. It gives the reference that a trained rule is measured against, which is the question Notes 03 already poses: how far the trained cloud lies from the rewarded optimum, and whether that gap depends on the local signal.
 - **Anything under fixed pressures.** See the next section.
 - **The same for a cell variable.** If the width is a property of a cell and each edge's conductance is made from the two cells it joins, the cell's equilibrium condition is a sum over its edges, and the per-segment curve does not follow. So the first simulation gives each segment its own variable. The cell form is the NCA's environment and is a later step, with its own reference measured by the same method.
+
+## Boundary conditions: flows first
+
+The owner's design has sinks with demand. In the simulation demand is a prescribed outflow at each sink and a prescribed inflow at the source. That is also the boundary condition under which Proposition 13 holds as stated.
+
+**Why not fixed pressures.** With the pressures at the boundary held fixed, the rule is not a gradient flow of dissipation plus cost. One tube between two reservoirs shows it. With a pressure difference $\Delta p$ and conductance $c$ the flow is $c \Delta p$, the dissipation is $c \Delta p^{2} / 2$, and the total cost $c (\Delta p^{2} / 2 + \lambda)$ increases with $c$. Yet the rule grows the tube whenever $\Delta p^{2} / 2 > \lambda$. The envelope argument fails because the boundary flows move with $c$.
+
+Fixed pressures are not abandoned. By the Dirichlet principle the dissipation is the minimum over potentials of a function linear in the conductances, so it is concave in $c$, and the rule then climbs the concave function $D - \sum_e K$. An interior stationary point satisfies the same curve. This is left for Notes 04 to state and prove, and for a second setting to simulate.
