@@ -63,3 +63,22 @@ The owner's design has sinks with demand. In the simulation demand is a prescrib
 **Why not fixed pressures.** With the pressures at the boundary held fixed, the rule is not a gradient flow of dissipation plus cost. One tube between two reservoirs shows it. With a pressure difference $\Delta p$ and conductance $c$ the flow is $c \Delta p$, the dissipation is $c \Delta p^{2} / 2$, and the total cost $c (\Delta p^{2} / 2 + \lambda)$ increases with $c$. Yet the rule grows the tube whenever $\Delta p^{2} / 2 > \lambda$. The envelope argument fails because the boundary flows move with $c$.
 
 Fixed pressures are not abandoned. By the Dirichlet principle the dissipation is the minimum over potentials of a function linear in the conductances, so it is concave in $c$, and the rule then climbs the concave function $D - \sum_e K$. An interior stationary point satisfies the same curve. This is left for Notes 04 to state and prove, and for a second setting to simulate.
+
+## The environment, input by input
+
+| Quantity | Real mesentery network | Simulation | How the two are compared |
+|---|---|---|---|
+| Source | one or more inlets among the boundary leaves; the files do not say which | one feed cell with a prescribed inflow | inflow sets the scale, which is never compared |
+| Sinks | outlets among the leaves | two or three drain cells with prescribed outflows | |
+| Topology | as published | a square lattice with nearest-neighbour edges | not compared |
+| Segment radius | diameters as published, in microns | $r_e = c_e^{1/\gamma}$ for each edge | as ratios $x$ and $y$ at a junction |
+| Conductance | Poiseuille with length, an approximation at these diameters | $c_e = r_e^{\gamma}$ | $\gamma$ is the setting, not a measurement |
+| Flows | need a solution and inlet labels | found by relaxation | known exactly in the simulation |
+| Cost | not observed | $K = \lambda r^{\beta}$ per edge | $\beta$ is the setting |
+
+**Definition.**
+
+- **Lattice.** An $n \times n$ square lattice with edges between nearest neighbours. The feed is a cell on the left boundary; the drains are cells on the right boundary. A lattice with diagonals is an option if staircase paths dominate the shapes. The lattice changes the shapes, not the proposition.
+- **State.** One conductance $c_e$ per edge, between a floor $\varepsilon$ and a cap of 1. The floor is the background leak of the first experiment: it makes the flow problem solvable from the first step and keeps unused segments at a small conductance instead of zero.
+- **Boundary.** Inflow 1 at the feed. Outflows $d_i$ at the drains with $\sum_i d_i = 1$.
+- **Width.** $r_e = c_e^{1/\gamma}$.
