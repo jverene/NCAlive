@@ -35,3 +35,10 @@ python3 theory/check_junctions.py        # 26 assertions, about 2 seconds; reads
 ```
 
 Pure Python 3.12, standard library only. `check_junctions.py` needs the downloaded Secomb network files, which `python3 scripts/download.py secomb-networks` fetches.
+
+## What the notes are and are not
+
+- They are the seed of preprints, one per note, written to be cited from the main experiment papers.
+- They were reviewed four times by a second model, whose points are incorporated and named where they matter. They have not been through peer review.
+- That Murray's law fails with a single exponent in microvascular networks is published work by Pries, Secomb and co-workers. Notes 03 says so and does not claim it.
+- The history, including every mistake and correction, is in `docs/RECORD.md`.
