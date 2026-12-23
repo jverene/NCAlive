@@ -21,7 +21,8 @@ def junction(lattice, setting, widths, flows, node):
     by_flow = [k for k in ks if all(toward[k] * toward[o] < 0.0 for o in ks if o != k)]
     wider, narrower = sorted((widths[k] for k in ks if k != trunk), reverse=True)
     x, y = narrower / widths[trunk], wider / widths[trunk]
-    return dict(node=node, segments=ks, x=x, y=y, residual=x ** setting.alpha + y ** setting.alpha - 1.0,
+    return dict(node=node, trunk=trunk, children=[k for k in ks if k != trunk], x=x, y=y,
+                residual=x ** setting.alpha + y ** setting.alpha - 1.0,
                 tie=widths[trunk] - wider <= 1e-9 * widths[trunk], wrong_trunk=by_flow != [trunk])
 
 
@@ -35,7 +36,9 @@ def measure(growth):
     """Everything a run reports about its state, as plain numbers and lists.
 
     A segment at the floor is asked how much it wants to grow, and one at the cap how much it wants to shrink,
-    each relative to the material it costs there."""
+    each relative to the material it costs there. A node without a source where four segments are inside the
+    box is counted apart: on a lattice a tree can branch there, and it is not a junction in the sense of
+    Notes 03."""
     setting, w, q, s = growth.setting, growth.widths, growth.flows, growth.signals
     kappas = [abs(x) / u ** setting.alpha for u, x in zip(w, q) if setting.inside(u)]
     found = junctions(growth.lattice, setting, w, q)
@@ -46,6 +49,8 @@ def measure(growth):
         alpha=setting.alpha, kappa=setting.kappa,
         kappa_least=min(kappas), kappa_greatest=max(kappas), kappa_spread=(max(kappas) - min(kappas)) / min(kappas),
         junctions=len(found), ties=sum(j["tie"] for j in found), wrong_trunk=sum(j["wrong_trunk"] for j in found),
+        fourfold=sum(growth.lattice.sources.get(v, 0.0) == 0.0 and sum(setting.inside(w[k]) for k, _ in growth.lattice.inc[v]) == 4
+                     for v in growth.lattice.nodes),
         residual_worst=max(residuals) if residuals else 0.0,
         residual_mean=sum(residuals) / len(residuals) if residuals else 0.0,
         cloud=[[j["x"], j["y"]] for j in found],

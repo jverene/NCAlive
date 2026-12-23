@@ -112,6 +112,7 @@ class Growth:
         self.flows, self.signals, self.cost = self.solve(self.widths)
         self.steps = self.halvings = self.rises = 0
         self.largest_rise = 0.0
+        self.stopped = None                       # why the last run stopped, once it has
 
     def solve(self, widths):
         """Flows, signals and the total cost at the given widths, with the pressures as they stand."""
@@ -177,8 +178,11 @@ class Growth:
             if rows is not None:
                 rows.append(self.row())
             if self.off() <= curve_tol:
-                return "settled"
-            if self.steps >= max_steps:
-                return "step limit"
-            if not self.advance():
-                return "no segment moved"
+                self.stopped = "every segment inside the box is on the curve"
+            elif self.steps >= max_steps:
+                self.stopped = "the step limit"
+            elif not self.advance():
+                self.stopped = "no segment moved"
+            else:
+                continue
+            return self.stopped
