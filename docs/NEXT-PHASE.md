@@ -174,3 +174,13 @@ Then the simulation, one piece at a time.
 25. A side-by-side figure with the two mesentery clouds, by a script that reads both.
 26. `docs/RECORD.md`: the phase's entry, with anything that went wrong.
 27. `theory/README.md` and `README.md`: updated.
+
+## Risks, and what would change the plan
+
+- **Too few junctions.** The equilibrium may be a minimal tree, as in the second scratch run. Then the layouts move the drains further apart and change their demands, so that a trunk must branch. The number of interior junctions is reported, and a run with fewer than ten is not used for the cloud.
+- **The cap binds.** Then the run is repeated with a larger cost coefficient, by the rule in the section on settings.
+- **Too slow.** A full relaxation at every step took 26 minutes for a 12 by 12 lattice. Warm starts, a looser inner tolerance and conjugate gradients come first; NumPy only after those.
+- **Oscillation.** A step that is too large shows as a rise of $F$, and the run is rejected. The rate is then halved.
+- **Lattice artefacts.** Staircase paths on a square lattice. Diagonals are the first remedy, and the lattice is stated in the origin tag either way.
+- **Small flows.** Edges near the floor carry small flows that double precision resolves poorly. Every threshold is stated before the run, and the thresholds of Notes 03 are the starting point.
+- **Scope.** No training in this phase. The learned NCA needs the cell form of the environment, a training framework, and this phase's reference first.
