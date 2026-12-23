@@ -49,3 +49,24 @@ The two mesentery files that the last two scripts read are small. Fetch just the
 ```
 python3 scripts/download.py secomb-networks
 ```
+
+## Get the data
+
+`scripts/download.py` needs curl and git on the path. Run one step at a time:
+
+```
+python3 scripts/download.py secomb-networks    # ten network files from the Secomb lab site
+python3 scripts/download.py secomb-code        # shallow clones of four Secomb lab repositories
+python3 scripts/download.py imagecas-x         # the ImageCAS-X archive, 934 MB, md5 checked
+python3 scripts/download.py imagecas-x-unpack  # unpack it; nothing in it is run
+```
+
+Each step records what it fetched, with a SHA-256 hash, in `data/MANIFEST.md`. Nothing under `data/` is committed except that file.
+
+| Data | What it is | Terms |
+|---|---|---|
+| Secomb lab networks | Rat mesentery, 546 and 913 segments, with end nodes and diameters; five small 3D networks with coordinates and lengths; one brain network with a flow per segment | Open; cite the papers |
+| Secomb lab code | Four repositories, cloned for reference only | No licence file. `FlowEstimateV1` states non-commercial use with acknowledgement in its README. None has been compiled or run |
+| ImageCAS-X | 800 coronary CT angiography scans with centrelines, lumen masks and surface meshes | CC BY 4.0 |
+
+What each file contains, line by line, is in `docs/DATA.md`.
