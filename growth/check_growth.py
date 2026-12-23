@@ -267,6 +267,8 @@ def main():
                        g.counts()[1] > 40))
 
     # the tag of a run, and its files
+    import contextlib
+    import io
     import json
     import re
     import shutil
@@ -308,6 +310,42 @@ def main():
              refused(lambda: origin.read(os.path.join(home, "bare"))) and refused(lambda: origin.read(home))),
             ("a tag for a layout that does not exist is refused", refused(lambda: origin.tag("plain", plain, "nowhere", 1))),
         ]
+        # the figure and the command line
+        import xml.etree.ElementTree as xml
+        from growth import cloud, run as command
+        tri = cloud.curve(3.0)
+        figure = cloud.svg(summary["cloud"], summary["alpha"], "a title", ["a line"])
+        xml.fromstring(figure)
+        trace = [(0, 1.0, 1, 0, 0, 1.0), (1, 0.9, 1, 0, 0, 0.5), (2, 0.9 + 1e-13, 1, 0, 0, 0.5)]
+        assertions += [
+            ("the curve drawn is x^alpha + y^alpha = 1, from beside (0, 1) to beside (1, 0)",
+             max(abs(x ** 3.0 + y ** 3.0 - 1.0) for x, y in tri) < 1e-12 and tri[0][0] < tri[-1][0] and 0.0 < tri[0][0] < 0.05 and tri[-1][0] > 0.95),
+            ("a figure is well-formed XML, with one marker for each junction and its exponent in its text",
+             xml.fromstring(figure) is not None and figure.count("<circle ") == summary["junctions"] and "x^%g + y^%g = 1" % (summary["alpha"], summary["alpha"]) in figure),
+            ("the rise of the cost along a trace is found beyond the tolerance, and not below it",
+             command.rose(trace, 1e-12) == 0.0 and command.rose(trace[1:] + [(3, 0.9 + 1e-9, 1, 0, 0, 0.5)], 1e-12) > 0.0),
+        ]
+        command.ROOT = home
+        written = os.path.join(home, "results", "growth", "tube-like", "twelve-drains", "from-the-command-line")
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            first = command.main(["tube-like", "twelve-drains", "1", "--run", "from-the-command-line"])
+            again = command.main(["tube-like", "twelve-drains", "1", "--run", "from-the-command-line"])
+        assertions += [
+            ("the command line grows a run and writes it", first == 0 and origin.read(written)[1]["junctions"] > 0),
+            ("and writes its cloud beside it", os.path.exists(os.path.join(written, "cloud.svg"))),
+            ("it does not write a run over a run that is there", again == 2),
+            ("a folder without a tag is refused as a run to set beside the mesentery clouds", refused(lambda: cloud.beside(home))),
+        ]
+        if all(os.path.exists(os.path.join(cloud.ROOT, "data", "secomb-networks", name)) for name, _ in cloud.MESENTERY):
+            counts = [len(cloud.real(name)) for name, _ in cloud.MESENTERY]
+            beside = cloud.beside(written)
+            xml.fromstring(beside)
+            assertions += [
+                ("the two mesentery clouds are read at run time: 327 and 131 junctions with trunks of 15 microns or wider, as in Notes 03",
+                 counts == [327, 131]),
+                ("a figure beside them is well-formed, and names both files and the run",
+                 all(name in beside for name, _ in cloud.MESENTERY) and "junctions.csv" in beside and "from-the-command-line" in beside),
+            ]
     finally:
         shutil.rmtree(home)
 

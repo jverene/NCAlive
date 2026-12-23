@@ -32,7 +32,7 @@ def code():
 
 
 def tag(name, setting, layout_name, seed, low=0.3, high=0.7, step=0.5, rise_tol=1e-12, pressure_tol=1e-14,
-        curve_tol=1e-8, max_steps=5000):
+        curve_tol=1e-8, max_steps=5000, diagonals=False):
     """What a run has to state about itself: its origin, the setting, the rule and how it was taken forward,
     the lattice and its layout, the start and its seed, the code and the date."""
     if layout_name not in lattice.LAYOUTS:
@@ -47,7 +47,7 @@ def tag(name, setting, layout_name, seed, low=0.3, high=0.7, step=0.5, rise_tol=
                  "pressures solved until no flow changes by more than": pressure_tol,
                  "run stopped when": "every segment inside the box is on the curve to %g relative, "
                                      "or no segment moves, or %d steps are taken" % (curve_tol, max_steps)},
-        "lattice": {"rows": spec["rows"], "cols": spec["cols"], "shape": lattice.layout(layout_name).describe()},
+        "lattice": {"rows": spec["rows"], "cols": spec["cols"], "shape": lattice.layout(layout_name, diagonals).describe()},
         "layout": {"name": layout_name, "feed": list(spec["feed"]),
                    "drains": [[cell[0], cell[1], share] for cell, share in spec["drains"]]},
         "start": {"widths": "drawn uniformly between low and high", "low": low, "high": high, "seed": seed},
