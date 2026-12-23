@@ -78,6 +78,9 @@ def main(argv=None):
         print("  runs stopped because every segment was on the curve: %d of %d; a segment at the floor wanting to grow, at most %.1e; at the cap wanting to shrink, at most %.1e" % (
             sum(r["summary"]["stopped_because"] == "every segment inside the box is on the curve" for r in mine), len(mine),
             max(r["summary"]["floor_wants_to_grow"] for r in mine), max(r["summary"]["cap_wants_to_shrink"] for r in mine)))
+        print("  widths inside the box: least %.3f over all runs; the medians of the runs from %.3f to %.3f; greatest %.3f" % (
+            min(r["summary"]["width_least"] for r in mine), min(r["summary"]["width_median"] for r in mine),
+            max(r["summary"]["width_median"] for r in mine), max(r["summary"]["width_greatest"] for r in mine)))
         if clouds:
             print("  cloud: %d junctions, x from %.3f to %.3f and y from %.3f to %.3f" % (
                 len(clouds), min(p[0] for p in clouds), max(p[0] for p in clouds), min(p[1] for p in clouds), max(p[1] for p in clouds)))

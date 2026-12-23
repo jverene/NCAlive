@@ -220,6 +220,8 @@ def main():
              m["inside"] == 3 and max(abs(m["kappa_least"] - setting.kappa), abs(m["kappa_greatest"] - setting.kappa)) < 1e-12 * setting.kappa),
             ("%s: its junction is found, the widest segment is the one the flows name as trunk, there is no tie, and the residual is below 1e-12" % name,
              m["junctions"] == 1 and m["wrong_trunk"] == 0 and m["ties"] == 0 and m["residual_worst"] < 1e-12),
+            ("%s: the widths inside the box are reported least, middle and greatest" % name,
+             (m["width_least"], m["width_median"], m["width_greatest"]) == tuple(sorted([trunk] + children))),
             ("%s: its point of the plane has the smaller child on x and the larger on y, as in Notes 03" % name,
              m["cloud"] == [[sorted(c / trunk for c in children)[0], sorted(c / trunk for c in children)[1]]] and m["cloud"][0][0] < m["cloud"][0][1]),
         ]
