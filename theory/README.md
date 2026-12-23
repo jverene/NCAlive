@@ -25,3 +25,13 @@ Three notes hold twelve propositions. Each proposition has a statement, a proof,
 | 10 | 03 | The link | Every junction is a point of the plane, and $\alpha \le \ln 2 / (-\ln y)$, with equality exactly when $x = y$ | `check_junctions.py`: 500 random junctions | A bound built into the coordinates. A summary of exponents in bands of $y$ can report the bound as if it were a finding |
 | 11 | 03 | Independent errors of standard deviation $\sigma$ on each radius | $\operatorname{Var}(u)$ for the residual, and a calibrated rejection | `check_junctions.py`: mean calibrated residual 195 and 1.7 million on the two mesentery networks | Needs the noise model of each file. The mesentery files are rounded on different grids |
 | 12 | 03 | One segment, its flow held fixed | The exponent is $-(r\,\partial H/\partial r)/(q\,\partial H/\partial q)$. A shear set point gives 3, the gradient of work $(\gamma + \beta)/2$, a drifting set point $3 + \beta$ | `check_junctions.py`: six growth rules settled numerically and compared with the formula | The flow is held fixed. The network version, where every flow moves with every radius, is planned |
+
+## Running the checks
+
+```
+python3 theory/check_propositions.py     # 12 assertions, about 3 seconds
+python3 theory/check_identification.py  # 19 assertions, about 1 second
+python3 theory/check_junctions.py        # 26 assertions, about 2 seconds; reads the two Secomb mesentery files
+```
+
+Pure Python 3.12, standard library only. `check_junctions.py` needs the downloaded Secomb network files, which `python3 scripts/download.py secomb-networks` fetches.
