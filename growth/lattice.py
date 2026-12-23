@@ -69,11 +69,15 @@ class Lattice:
 
 
 # The layouts the simulation is run on. The feed is a cell on the left edge and the drains are cells on the
-# right edge, with shares that sum to one.
+# right edge, with shares that sum to one. With equal shares the split at a junction is a ratio of small
+# whole numbers, so the points of a cloud are few; graded-drains gives the drains shares that rise from 1/78
+# to 12/78 along the edge.
 LAYOUTS = {
     "three-drains": dict(rows=12, cols=12, feed=(6, 0), drains=(((0, 11), 0.25), ((6, 11), 0.5), ((11, 11), 0.25))),
     "two-corners": dict(rows=12, cols=12, feed=(6, 0), drains=(((0, 11), 0.5), ((11, 11), 0.5))),
     "twelve-drains": dict(rows=12, cols=12, feed=(6, 0), drains=tuple(((r, 11), 1.0 / 12.0) for r in range(12))),
+    "graded-drains": dict(rows=12, cols=12, feed=(6, 0), drains=tuple(((r, 11), (r + 1) / 78.0) for r in range(12))),
+    "twenty-four-drains": dict(rows=24, cols=24, feed=(12, 0), drains=tuple(((r, 23), 1.0 / 24.0) for r in range(24))),
 }
 
 

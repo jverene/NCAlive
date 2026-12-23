@@ -309,6 +309,11 @@ def main():
             ("a folder without a tag is not a run",
              refused(lambda: origin.read(os.path.join(home, "bare"))) and refused(lambda: origin.read(home))),
             ("a tag for a layout that does not exist is refused", refused(lambda: origin.tag("plain", plain, "nowhere", 1))),
+        ("every layout's drains take exactly the inflow, and its feed is not a drain",
+         all(abs(sum(share for _, share in spec["drains"]) - 1.0) < 1e-12 and tuple(spec["feed"]) not in [tuple(cell) for cell, _ in spec["drains"]]
+             for spec in lattice.LAYOUTS.values())),
+        ("the shares of the graded layout rise from 1/78 to 12/78 along the edge",
+         [round(share * 78.0) for _, share in lattice.LAYOUTS["graded-drains"]["drains"]] == list(range(1, 13))),
         ]
         # the figure and the command line
         import xml.etree.ElementTree as xml
