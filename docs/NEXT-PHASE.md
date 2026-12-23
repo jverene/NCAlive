@@ -25,3 +25,25 @@ If it does, two things follow. The physics of the environment sets the exponent 
 - **Real clouds** for the two mesentery networks, read from the files by a committed script.
 - **The rules** for keeping real, synthetic and simulated data apart, in `DATASETS.md`.
 - **Not yet existing**: any growth simulation; any NCA code; a distance between two clouds; a note on networks with prescribed flows.
+
+## Proposition 13: one curve for a whole network
+
+**Setup.**
+
+- A network of segments $e$ joining nodes. Each segment has conductance $c_e > 0$.
+- Prescribed flows at the boundary nodes: $s_v$, with $\sum_v s_v = 0$. A source has $s_v > 0$, a sink $s_v < 0$.
+- The flows $q(c)$ are the unique minimiser of the dissipation $D(q, c) = \sum_e q_e^{2} / (2 c_e)$ over all $q$ that conserve flow: at every node $v$, the flow in minus the flow out equals $s_v$.
+- **The rule.** Each segment follows the gradient of its own dissipation at its frozen flow, plus the gradient of a cost:
+$$\dot c_e = k\left(\frac{q_e^{2}}{2 c_e^{2}} - K'(c_e)\right),$$
+with $K$ differentiable, increasing and convex, and $k > 0$.
+
+**Statement.**
+
+1. **The rule is a gradient flow.** $F(c) = D(q(c), c) + \sum_e K(c_e)$ is convex in $c$, and its partial derivative is $\partial F / \partial c_e = -q_e^{2} / (2 c_e^{2}) + K'(c_e)$. So the rule is gradient descent on $F$, and $F$ does not increase along any trajectory.
+2. **Every interior equilibrium is on one curve.** At a stationary point of $F$ with every $c_e > 0$, $q_e^{2} = 2 c_e^{2} K'(c_e)$ on every segment.
+3. **The exponent.** With $c = r^{\gamma}$ and $K = \lambda r^{\beta}$, for $\gamma > 0$ and $\beta > 0$: $|q_e| = \kappa\, r_e^{\alpha}$ on every segment, with $\alpha = (\gamma + \beta) / 2$ and $\kappa = \sqrt{2 \lambda \beta / \gamma}$. By Proposition 9, at every junction the widest segment is the trunk, there is no tie, and $x^{\alpha} + y^{\alpha} = 1$.
+4. **Unused segments shrink.** A segment that carries no flow has $\dot c_e = -k K'(c_e) < 0$. The minimum of $F$ may lie on the boundary $c_e = 0$ for such segments. Segments above zero satisfy part 2.
+
+**Proof, in outline.** For a fixed $q$, each term $q_e^{2} / (2 c_e)$ is convex in $c_e$, and the sum over segments is jointly convex in $(q, c)$. The minimum over $q$ of a jointly convex function on an affine set is convex, so $F$ is convex. Because $q(c)$ is the unique minimiser in $q$, the derivative of $F$ in $c$ is the partial derivative at frozen $q$, which is $-q_e^{2} / (2 c_e^{2})$. Then $\dot F = \sum_e \frac{\partial F}{\partial c_e} \dot c_e = -k \sum_e \left(q_e^{2} / (2 c_e^{2}) - K'(c_e)\right)^{2} \le 0$. A convex function has no stationary point that is not a minimum, and at a stationary point every bracket is zero. For part 3, $K'(c) = \lambda (\beta / \gamma) c^{\beta / \gamma - 1}$, so $q^{2} = (2 \lambda \beta / \gamma) c^{\beta / \gamma + 1} = (2 \lambda \beta / \gamma) r^{\beta + \gamma}$. Part 4 is immediate.
+
+The full proof, with the uniqueness of the minimum when $K$ is strictly convex, goes into Notes 04.
