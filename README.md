@@ -70,3 +70,13 @@ Each step records what it fetched, with a SHA-256 hash, in `data/MANIFEST.md`. N
 | ImageCAS-X | 800 coronary CT angiography scans with centrelines, lumen masks and surface meshes | CC BY 4.0 |
 
 What each file contains, line by line, is in `docs/DATA.md`.
+
+## Theory at a glance
+
+The notes turn standard results into statements specific to NCAs and to vessel networks. `theory/README.md` indexes all twelve propositions with their hypotheses and limits.
+
+- **Notes 01, NCA-specific propositions.** Influence travels only through live cells. Moving the seed is moving the environment. Alive masking makes development piecewise smooth. A rule that reads only unmet demand cannot keep a conduit and track demand at the same time.
+- **Notes 02, what can be recovered from radii.** Radii give flows up to one scale factor. Conservation identifies the exponent. Balanced junctions carry the information. The error budget follows.
+- **Notes 03, junctions and growth signals.** The junction law needs no flow directions and no tree. Each junction is a point in a plane, with a bound not to mistake for a finding. Noise blurs the curve in a way that can be calibrated. A growth rule's local signal decides the exponent.
+
+The notes are seeds of preprints and have not been through peer review. They were reviewed four times by a second model.
