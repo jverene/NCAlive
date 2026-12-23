@@ -95,3 +95,12 @@ The same lattice, layout and demand in both. Only the physics changes.
 **The cost coefficient.** It must place the equilibrium below the cap. The segment that carries the whole inflow $Q$ has radius $(Q / \kappa)^{1/\alpha}$ at equilibrium. Choose $\lambda$ so that this radius is at most 0.8. The tube-like setting of the scratch run below was run without this rule and its conduits sat at the cap.
 
 If the two clouds come out on their two predicted curves, that is the first result: the physics sets the exponent, before learning enters at all.
+
+## The growth rule and its time step
+
+- Each step: solve the pressures with the current conductances, then update every edge by
+$$c_e \leftarrow \min\big(\max\big(c_e \exp(\rho\, s_e),\ \varepsilon\big),\ 1\big), \qquad s_e = \frac{q_e^{2}}{2 c_e^{2}} - K'(c_e).$$
+- The step is in the logarithm of the conductance. It keeps every conductance positive and it has the same stationary points as the differential rule, because $s_e = 0$ is the condition in both. Its rate $\rho$ is stated with each run.
+- **One assertion per run.** $F$ after a step is not above $F$ before it, beyond a stated tolerance. The count of steps that break it is written into the summary, and the run is rejected if the count is not zero.
+- **Stopping.** When the largest $|s_e|$ over edges above the floor is below a stated tolerance, or after a stated number of steps. Both numbers go into the summary.
+- **The pressure solve.** Warm-started from the previous step, to a stated tolerance relative to the total inflow. The first version uses relaxation, as in the committed check script. If it is too slow, conjugate gradients, which is also standard library. NumPy only if neither is enough, and then as a stated dependency.
