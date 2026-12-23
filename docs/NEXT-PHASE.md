@@ -30,27 +30,28 @@ If it does, two things follow. The physics of the environment sets the exponent 
 
 **Setup.**
 
-- A network of segments $e$ joining nodes. Each segment has conductance $c_e > 0$.
+- A network of segments $e$ joining nodes. Each segment has a radius-like width $w_e > 0$ and conductance $c_e = w_e^{\gamma}$, with $\gamma > 0$.
 - Prescribed flows at the boundary nodes: $s_v$, with $\sum_v s_v = 0$. A source has $s_v > 0$, a sink $s_v < 0$.
-- The flows $q(c)$ are the unique minimiser of the dissipation $D(q, c) = \sum_e q_e^{2} / (2 c_e)$ over all $q$ that conserve flow: at every node $v$, the flow in minus the flow out equals $s_v$.
-- **The rule.** Each segment follows the gradient of its own dissipation at its frozen flow, plus the gradient of a cost:
-$$\dot c_e = k\left(\frac{q_e^{2}}{2 c_e^{2}} - K'(c_e)\right),$$
-with $K$ differentiable, increasing and convex, and $k > 0$.
+- The flows $q(w)$ are the unique minimiser of the dissipation $\tfrac12 \sum_e q_e^{2} / w_e^{\gamma}$ over all $q$ that conserve flow: at every node $v$, the flow in minus the flow out equals $s_v$.
+- **The rule.** Each segment follows the gradient of its own work at its frozen flow, with a cost $\lambda w^{\beta}$ per unit of width. This is the rule of Proposition 12, applied segment by segment:
+$$\dot w_e = k\, S_e(w), \qquad S_e = \frac{\gamma q_e^{2}}{2 w_e^{\gamma + 1}} - \lambda\beta\, w_e^{\beta - 1}, \qquad \beta > 0.$$
 
 **Statement.**
 
-1. **The rule is a gradient flow.** $F(c) = D(q(c), c) + \sum_e K(c_e)$ is convex in $c$, and its partial derivative is $\partial F / \partial c_e = -q_e^{2} / (2 c_e^{2}) + K'(c_e)$. So the rule is gradient descent on $F$, and $F$ does not increase along any trajectory.
-2. **Every interior equilibrium is on one curve.** At a stationary point of $F$ with every $c_e > 0$, $q_e^{2} = 2 c_e^{2} K'(c_e)$ on every segment.
-3. **The exponent.** With $c = r^{\gamma}$ and $K = \lambda r^{\beta}$, for $\gamma > 0$ and $\beta > 0$: $|q_e| = \kappa\, r_e^{\alpha}$ on every segment, with $\alpha = (\gamma + \beta) / 2$ and $\kappa = \sqrt{2 \lambda \beta / \gamma}$. By Proposition 9, at every junction the widest segment is the trunk, there is no tie, and $x^{\alpha} + y^{\alpha} = 1$.
-4. **Unused segments shrink.** A segment that carries no flow has $\dot c_e = -k K'(c_e) < 0$. The minimum of $F$ may lie on the boundary $c_e = 0$ for such segments. Segments above zero satisfy part 2.
+1. **The rule is a gradient flow.** $F(w) = \tfrac12 \sum_e q_e(w)^{2} w_e^{-\gamma} + \lambda \sum_e w_e^{\beta}$ is continuously differentiable where every width is positive, and its partial derivative is $\partial F / \partial w_e = -S_e(w)$. So the rule is gradient descent on $F$, and $F$ does not increase along any trajectory. The same holds for the rule written in logarithmic form.
+2. **Every interior equilibrium is on one curve.** At a stationary point of $F$, $|q_e| = \kappa\, w_e^{\alpha}$ on every segment, with $\alpha = (\gamma + \beta) / 2$ and $\kappa = \sqrt{2 \lambda \beta / \gamma}$. By Proposition 9, at every junction the widest segment is the trunk, there is no tie, and $x^{\alpha} + y^{\alpha} = 1$.
+3. **On a closed box.** With every width between a floor and a cap, $F$ attains its minimum. There, every segment strictly between the floor and the cap is on the curve. A segment at the floor has $S_e \le 0$, and one at the cap has $S_e \ge 0$.
+4. **Unique in the plain setting.** If $\gamma = 1$ and $\beta \ge 1$, $F$ is convex in $w$. Its set of minima is convex, and a single point if $\beta > 1$.
+5. **Not unique in general.** For $\gamma > 1$, $F$ is not convex. Two parallel segments have a symmetric stationary point, and when $\beta < \gamma$ it is a saddle: along the direction in which one grows and the other shrinks, the second derivative of $F$ there is $2 \lambda \beta (\beta - \gamma) w^{\beta - 2}$, which is negative. So the tube-like setting makes parallel paths compete, and the curve holds at every local minimum without the minimum being unique.
 
-**Proof, in outline.** For a fixed $q$, each term $q_e^{2} / (2 c_e)$ is convex in $c_e$, and the sum over segments is jointly convex in $(q, c)$. The minimum over $q$ of a jointly convex function on an affine set is convex, so $F$ is convex. Because $q(c)$ is the unique minimiser in $q$, the derivative of $F$ in $c$ is the partial derivative at frozen $q$, which is $-q_e^{2} / (2 c_e^{2})$. Then $\dot F = \sum_e \frac{\partial F}{\partial c_e} \dot c_e = -k \sum_e \left(q_e^{2} / (2 c_e^{2}) - K'(c_e)\right)^{2} \le 0$. A convex function has no stationary point that is not a minimum, and at a stationary point every bracket is zero. For part 3, $K'(c) = \lambda (\beta / \gamma) c^{\beta / \gamma - 1}$, so $q^{2} = (2 \lambda \beta / \gamma) c^{\beta / \gamma + 1} = (2 \lambda \beta / \gamma) r^{\beta + \gamma}$. Part 4 is immediate.
+**Proof, in outline.** The flows are the solution of a linear system that depends smoothly on the widths, so $F$ is smooth. The derivative of $F$ in the widths has a part through the change of the flows and a part at frozen flows. The first part vanishes: conservation holds for every choice of widths, so the change of the flows adds to no node, and the derivative of the dissipation in the flows is a difference of pressures. What remains is the derivative at frozen flows, which is $-S_e$. Then $\dot F = \sum_e \frac{\partial F}{\partial w_e} \dot w_e = -k \sum_e S_e^{2} \le 0$. At a stationary point every $S_e$ is zero, which is $\gamma q_e^{2} = 2 \lambda \beta w_e^{\gamma + \beta}$. Part 3 is the Kuhn–Tucker condition for a box. For part 4, $q^{2} / (2 w)$ is jointly convex in $(q, w)$, $w^{\beta}$ is convex for $\beta \ge 1$, and the minimum over $q$ of a jointly convex function on an affine set is convex. For part 5, two parallel segments carrying a prescribed flow $Q$ have $F = \tfrac{Q^{2}}{2 (w_1^{\gamma} + w_2^{\gamma})} + \lambda (w_1^{\beta} + w_2^{\beta})$; at the symmetric point $w_1 = w_2 = w$ with $Q = 2 \kappa w^{\alpha}$, its second derivative along $(1, -1)$ is $2 \lambda \beta (\beta - \gamma) w^{\beta - 2}$.
 
-The full proof, with the uniqueness of the minimum when $K$ is strictly convex, goes into Notes 04.
+The full proof goes into Notes 04. An earlier version of this section claimed convexity in the conductances for every setting. That was wrong for the tube-like setting, where the cost is a square root of the conductance, and it was corrected on 2026-12-23 while the proof was being written.
 
 ## What Proposition 13 does not say
 
 - **That a simulation reaches the equilibrium.** The statement is about stationary points. A time step that is too large can oscillate. The simulation counts any rise of $F$.
+- **That the equilibrium is unique.** Only the plain setting is convex. In the tube-like setting parallel paths compete, one wins and the others die. A layout with a symmetry can rest on a saddle if the initial condition has the same symmetry, so the simulation breaks symmetry with its seed.
 - **Where the junctions are, or how many.** That comes from the layout of sources and sinks, not from the rule.
 - **Anything about a trained NCA.** The proposition is about a designed rule. It gives the reference that a trained rule is measured against, which is the question Notes 03 already poses: how far the trained cloud lies from the rewarded optimum, and whether that gap depends on the local signal.
 - **Anything under fixed pressures.** See the next section.
@@ -62,7 +63,7 @@ The owner's design has sinks with demand. In the simulation demand is a prescrib
 
 **Why not fixed pressures.** With the pressures at the boundary held fixed, the rule is not a gradient flow of dissipation plus cost. One tube between two reservoirs shows it. With a pressure difference $\Delta p$ and conductance $c$ the flow is $c \Delta p$, the dissipation is $c \Delta p^{2} / 2$, and the total cost $c (\Delta p^{2} / 2 + \lambda)$ increases with $c$. Yet the rule grows the tube whenever $\Delta p^{2} / 2 > \lambda$. The envelope argument fails because the boundary flows move with $c$.
 
-Fixed pressures are not abandoned. By the Dirichlet principle the dissipation is the minimum over potentials of a function linear in the conductances, so it is concave in $c$, and the rule then climbs the concave function $D - \sum_e K$. An interior stationary point satisfies the same curve. This is left for Notes 04 to state and prove, and for a second setting to simulate.
+Fixed pressures are not abandoned. By the Dirichlet principle the dissipation is the minimum over potentials of a function linear in the conductances, so it is concave in the conductances. The rule written in the conductances then climbs dissipation minus cost, and any stationary point satisfies the same curve. That function is concave, with a single maximum, only when the cost is convex in the conductances: the plain setting is, the tube-like setting is not. This is left for Notes 04 to state and prove, and for a second setting to simulate.
 
 ## The environment, input by input
 
@@ -71,17 +72,16 @@ Fixed pressures are not abandoned. By the Dirichlet principle the dissipation is
 | Source | one or more inlets among the boundary leaves; the files do not say which | one feed cell with a prescribed inflow | inflow sets the scale, which is never compared |
 | Sinks | outlets among the leaves | two or three drain cells with prescribed outflows | |
 | Topology | as published | a square lattice with nearest-neighbour edges | not compared |
-| Segment radius | diameters as published, in microns | $r_e = c_e^{1/\gamma}$ for each edge | as ratios $x$ and $y$ at a junction |
-| Conductance | Poiseuille with length, an approximation at these diameters | $c_e = r_e^{\gamma}$ | $\gamma$ is the setting, not a measurement |
+| Segment radius | diameters as published, in microns | the state $w_e$ of each segment | as ratios $x$ and $y$ at a junction |
+| Conductance | Poiseuille with length, an approximation at these diameters | $c_e = w_e^{\gamma}$ | $\gamma$ is the setting, not a measurement |
 | Flows | need a solution and inlet labels | found by relaxation | known exactly in the simulation |
-| Cost | not observed | $K = \lambda r^{\beta}$ per edge | $\beta$ is the setting |
+| Cost | not observed | $\lambda w_e^{\beta}$ per segment | $\beta$ is the setting |
 
 **Definition.**
 
 - **Lattice.** An $n \times n$ square lattice with edges between nearest neighbours. The feed is a cell on the left boundary; the drains are cells on the right boundary. A lattice with diagonals is an option if staircase paths dominate the shapes. The lattice changes the shapes, not the proposition.
-- **State.** One conductance $c_e$ per edge, between a floor $\varepsilon$ and a cap of 1. The floor is the background leak of the first experiment: it makes the flow problem solvable from the first step and keeps unused segments at a small conductance instead of zero.
+- **State.** One width $w_e$ per edge, between a floor $\varepsilon$ and a cap of 1. The floor is the background leak of the first experiment: it makes the flow problem solvable from the first step and keeps unused segments at a small conductance instead of zero.
 - **Boundary.** Inflow 1 at the feed. Outflows $d_i$ at the drains with $\sum_i d_i = 1$.
-- **Width.** $r_e = c_e^{1/\gamma}$.
 
 ## Two settings with the same demand
 
@@ -98,19 +98,18 @@ If the two clouds come out on their two predicted curves, that is the first resu
 
 ## The growth rule and its time step
 
-- Each step: solve the pressures with the current conductances, then update every edge by
-$$c_e \leftarrow \min\big(\max\big(c_e \exp(\rho\, s_e),\ \varepsilon\big),\ 1\big), \qquad s_e = \frac{q_e^{2}}{2 c_e^{2}} - K'(c_e).$$
-- The step is in the logarithm of the conductance. It keeps every conductance positive and it has the same stationary points as the differential rule, because $s_e = 0$ is the condition in both. Its rate $\rho$ is stated with each run.
+- Each step: solve the pressures with the current widths, then update every segment by the rule of Proposition 12, $w_e \leftarrow w_e + k \Delta t\, S_e$, clipped to the box $[\varepsilon, 1]$.
+- The step is Euler's. It has the stationary points of the differential rule, because $S_e = 0$ is the condition in both. Its size $k \Delta t$ is stated with each run, and halved for that step whenever $F$ would rise.
 - **One assertion per run.** $F$ after a step is not above $F$ before it, beyond a stated tolerance. The count of steps that break it is written into the summary, and the run is rejected if the count is not zero.
-- **Stopping.** When the largest $|s_e|$ over edges above the floor is below a stated tolerance, or after a stated number of steps. Both numbers go into the summary.
+- **Stopping.** When the largest $|S_e|$ over segments strictly inside the box is below a stated tolerance, or after a stated number of steps. Both numbers go into the summary.
 - **The pressure solve.** Warm-started from the previous step, to a stated tolerance relative to the total inflow. The first version uses relaxation, as in the committed check script. If it is too slow, conjugate gradients, which is also standard library. NumPy only if neither is enough, and then as a stated dependency.
 
 ## What will be measured
 
-1. **One curve.** For every edge above the floor, $\kappa_e = |q_e| / c_e^{\alpha / \gamma}$. The report gives the least, the greatest, the mean and the spread, against the predicted $\kappa$.
-2. **The junction law, with known flows.** At every interior node with exactly three edges above the floor: that the widest is the trunk, checked against the signs of the flows and not only against the widths; that there is no tie; and the residual $|x^{\alpha} + y^{\alpha} - 1|$.
+1. **One curve.** For every segment strictly inside the box, $\kappa_e = |q_e| / w_e^{\alpha}$. The report gives the least, the greatest, the mean and the spread, against the predicted $\kappa$.
+2. **The junction law, with known flows.** At every interior node with exactly three segments strictly inside the box: that the widest is the trunk, checked against the signs of the flows and not only against the widths; that there is no tie; and the residual $|x^{\alpha} + y^{\alpha} - 1|$.
 3. **The cloud.** Every such junction as a point $(x, y)$ of the plane of Proposition 10, with the curve of the predicted exponent and Murray's curve drawn on the same figure.
-4. **The approach.** $F$ against the step, the number of edges above the floor, and the largest $|s_e|$ at the end.
+4. **The approach.** $F$ against the step, the number of segments strictly inside the box, and the largest $|S_e|$ at the end.
 5. **Repetition.** Several layouts, and several initial conductances for each layout. The initial condition is the only source of randomness, and its seed is recorded.
 6. **Side by side with the real clouds**, each read from its own file by its own function, labelled, with no distance until one is defined.
 
@@ -132,7 +131,7 @@ results/growth/<setting>/<layout>/<run>/
 
 ## Evidence that the plan can work
 
-Three scratch runs on 2026-12-22, in code that is not in the repository. They are recorded here so that the plan's numbers are not a guess, and for no other purpose.
+Three scratch runs on 2026-12-22, in code that is not in the repository. They are recorded here so that the plan's numbers are not a guess, and for no other purpose. They used the conductance as the variable and a logarithmic step, which has the same stationary points as the rule of Proposition 13, since the two gradients vanish together.
 
 1. **Random networks with loops, fixed pressures.** Ten runs of the committed `random_network`, 1,500 steps. The total cost never rose, and most segments shrank throughout. None had settled. This is the case the section on boundary conditions explains.
 2. **The same networks, prescribed flows.** Four completed runs of 4,000 steps, three in the plain setting and one in the tube-like one. The total cost settled by step 2,000 and never rose. On every segment above the floor, $\kappa$ was the same to five decimals and equal to the predicted value: 0.44721 in the plain setting and 0.31623 in the tube-like one, for $\lambda = 0.1$. Each network collapsed to a minimal tree of 6 to 18 segments, with no interior junction, so the junction law was not exercised. The tube-like run took 35 minutes, because without a floor the relaxation is badly conditioned.
@@ -150,37 +149,39 @@ Notes first, so that the simulation has something to test.
 4. Proposition 13, proof.
 5. What it does not say.
 6. Fixed pressures: the concave function the rule climbs, stated and proved.
-7. `theory/check_network_growth.py`: convexity and the envelope derivative on random networks.
-8. The same script: the curve at equilibrium, by settling the rule numerically.
-9. The same script: the junction law at equilibrium, with known flows.
-10. The same script: the fixed-pressure case.
-11. Notes 04: check results.
-12. Notes 04: open targets.
+7. `theory/check_network_growth.py`: the envelope derivative by finite differences, and convexity in the plain setting, on small networks with exact solves.
+8. The same script: two parallel segments and their saddle in the tube-like setting.
+9. The same script: the curve at a minimum, by descending $F$ to a stationary point.
+10. The same script: the junction law at a minimum, with known flows.
+11. The same script: the fixed-pressure case on one tube with a series resistor, whose stationary point is known in closed form.
+12. Notes 04: check results.
+13. Notes 04: open targets.
 
 Then the simulation, one piece at a time.
 
-13. `growth/lattice.py`: the lattice, edges, feed and drains. With a check.
-14. `growth/flow.py`: the pressure solve with prescribed flows, warm start, conjugate gradients. With a check against the committed relaxation on a fixed-pressure problem.
-15. `growth/rule.py`: one step, the floor and the cap. With a check that $F$ does not rise.
-16. `growth/measure.py`: $\kappa$ per edge, junctions, residuals. With a check on a network built to lie on a curve.
-17. `growth/origin.py`: the origin tag and the summary writer. With a check that a run without one is refused.
-18. `growth/cloud.py`: the figure, as SVG with the standard library.
-19. `growth/run.py`: the command line.
-20. One run, plain setting, one layout. Numbers into Notes 04.
-21. The tube-like setting on the same layout.
-22. A second and a third layout.
-23. Several seeds for one layout.
-24. The fixed-pressure setting.
-25. A side-by-side figure with the two mesentery clouds, by a script that reads both.
-26. `docs/RECORD.md`: the phase's entry, with anything that went wrong.
-27. `theory/README.md` and `README.md`: updated.
+14. `growth/lattice.py`: the lattice, edges, feed and drains. With a check.
+15. `growth/flow.py`: the pressure solve with prescribed flows, warm start, conjugate gradients. With a check against the committed relaxation on a fixed-pressure problem.
+16. `growth/rule.py`: one step, the floor and the cap. With a check that $F$ does not rise.
+17. `growth/measure.py`: $\kappa$ per segment, junctions, residuals. With a check on a network built to lie on a curve.
+18. `growth/origin.py`: the origin tag and the summary writer. With a check that a run without one is refused.
+19. `growth/cloud.py`: the figure, as SVG with the standard library.
+20. `growth/run.py`: the command line.
+21. One run, plain setting, one layout. Numbers into Notes 04.
+22. The tube-like setting on the same layout.
+23. A second and a third layout.
+24. Several seeds for one layout.
+25. The fixed-pressure setting.
+26. A side-by-side figure with the two mesentery clouds, by a script that reads both.
+27. `docs/RECORD.md`: the phase's entry, with anything that went wrong.
+28. `theory/README.md` and `README.md`: updated.
 
 ## Risks, and what would change the plan
 
 - **Too few junctions.** The equilibrium may be a minimal tree, as in the second scratch run. Then the layouts move the drains further apart and change their demands, so that a trunk must branch. The number of interior junctions is reported, and a run with fewer than ten is not used for the cloud.
 - **The cap binds.** Then the run is repeated with a larger cost coefficient, by the rule in the section on settings.
 - **Too slow.** A full relaxation at every step took 26 minutes for a 12 by 12 lattice. Warm starts, a looser inner tolerance and conjugate gradients come first; NumPy only after those.
-- **Oscillation.** A step that is too large shows as a rise of $F$, and the run is rejected. The rate is then halved.
+- **Oscillation.** A step that is too large shows as a rise of $F$, and the step is halved until $F$ falls.
+- **A symmetric layout.** If the layout and the initial widths share a symmetry, a run can rest on a saddle where two parallel paths stay equal. The seed breaks the symmetry. The report then checks that the largest $|S_e|$ is small and that $F$ does not fall when either path is nudged.
 - **Lattice artefacts.** Staircase paths on a square lattice. Diagonals are the first remedy, and the lattice is stated in the origin tag either way.
 - **Small flows.** Edges near the floor carry small flows that double precision resolves poorly. Every threshold is stated before the run, and the thresholds of Notes 03 are the starting point.
 - **Scope.** No training in this phase. The learned NCA needs the cell form of the environment, a training framework, and this phase's reference first.
