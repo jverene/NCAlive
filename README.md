@@ -7,14 +7,14 @@ Two lines of work share this repository:
 - **NCAlive**, specified in `PRD.md`: an NCA that is never trained and then deployed, but learns during one continuous lifetime without losing its organization.
 - **Function-first morphogenesis**: train an NCA to a function with no shape target, see whether the shape it grows into repeats, and state the relation between that shape and the shape of real organs that perform the same function.
 
-What is here on 2026-12-22 is the theory and the data for the second line, and the proof work it needs. No NCA has been trained yet.
+What is here on 2026-12-23 is the theory and the data for the second line, and the proof work it needs. No NCA has been trained yet.
 
-## Status on 2026-12-22
+## Status on 2026-12-23
 
-- Three theory notes with twelve propositions, each with a proof and a brute-force check or a reason for having none. A fourth note is planned.
+- Four theory notes with fourteen propositions, each with a proof and a brute-force check or a reason for having none. The fourth says what holds when a whole network is grown by a designed local rule.
 - The first real-data result: on two rat mesentery networks, Murray's law with a single exponent is rejected far beyond what rounding of the diameters can explain. The junctions of each network are read as a cloud in a plane, without flow directions.
 - Real data downloaded, hashed and documented: Secomb lab microvascular networks, Secomb lab code for reference, and ImageCAS-X.
-- A plan for the first growth simulation, written before any of it is built: `docs/NEXT-PHASE.md`.
+- A plan for the first growth simulation, written before any of it is built: `docs/NEXT-PHASE.md`. Its proposition is now proved and checked; the simulation itself is not built.
 - A complete record of how the work reached this state, including every mistake and correction: `docs/RECORD.md`.
 
 ## Layout
@@ -23,9 +23,9 @@ What is here on 2026-12-22 is the theory and the data for the second line, and t
 PRD.md                 the NCAlive specification, version 0.1
 DATASETS.md            what public data exists for comparing simulated and real organs, and why
 docs/DATA.md           every downloaded file: format, units, conventions, provenance of every number
-docs/RECORD.md         the record of the work, 2026-12-20 to 22
+docs/RECORD.md         the record of the work, 2026-12-20 to 23
 docs/NEXT-PHASE.md     the planned first growth simulation and the proposition behind it
-theory/                three notes with propositions and proofs, an index, and three check scripts
+theory/                four notes with propositions and proofs, an index, and four check scripts
 scripts/               download, inspect, and a first look at the mesentery junctions
 data/                  downloaded data, not in git, except data/MANIFEST.md
 results/               simulated outputs, not in git; never mixed with data/
@@ -40,6 +40,7 @@ python3 theory/check_propositions.py      # 12 assertions, about 3 seconds
 python3 theory/check_identification.py   # 19 assertions, about 1 second
 python3 scripts/inspect_secomb.py        # 12 assertions; needs the Secomb network files
 python3 theory/check_junctions.py         # 26 assertions; needs the Secomb network files
+python3 theory/check_network_growth.py      # 123 assertions, about 2 seconds
 ```
 
 Each script prints every assertion with PASS or FAIL and exits non-zero if one fails. `docs/RECORD.md` records which assertions failed on the way to these versions and why.
@@ -78,8 +79,9 @@ The notes turn standard results into statements specific to NCAs and to vessel n
 - **Notes 01, NCA-specific propositions.** Influence travels only through live cells. Moving the seed is moving the environment. Alive masking makes development piecewise smooth. A rule that reads only unmet demand cannot keep a conduit and track demand at the same time.
 - **Notes 02, what can be recovered from radii.** Radii give flows up to one scale factor. Conservation identifies the exponent. Balanced junctions carry the information. The error budget follows.
 - **Notes 03, junctions and growth signals.** The junction law needs no flow directions and no tree. Each junction is a point in a plane, with a bound not to mistake for a finding. Noise blurs the curve in a way that can be calibrated. A growth rule's local signal decides the exponent.
+- **Notes 04, growth of a whole network.** A network grown from demand by that rule comes to rest on one curve, with the exponent the physics of the environment predicts. The plain setting is convex. In the tube-like setting parallel paths compete, and which one wins depends on the start. Under fixed pressures the rule climbs a different function.
 
-The notes are seeds of preprints and have not been through peer review. They were reviewed four times by a second model.
+The notes are seeds of preprints and have not been through peer review. Notes 01 to 03 were reviewed four times by a second model.
 
 ## Data at a glance
 
