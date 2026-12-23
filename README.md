@@ -30,3 +30,22 @@ scripts/               download, inspect, and a first look at the mesentery junc
 data/                  downloaded data, not in git, except data/MANIFEST.md
 results/               simulated outputs, not in git; never mixed with data/
 ```
+
+## Reproduce the checks
+
+Python 3.12 and nothing else. The scripts use only the standard library.
+
+```
+python3 theory/check_propositions.py      # 12 assertions, about 3 seconds
+python3 theory/check_identification.py   # 19 assertions, about 1 second
+python3 scripts/inspect_secomb.py        # 12 assertions; needs the Secomb network files
+python3 theory/check_junctions.py         # 26 assertions; needs the Secomb network files
+```
+
+Each script prints every assertion with PASS or FAIL and exits non-zero if one fails. `docs/RECORD.md` records which assertions failed on the way to these versions and why.
+
+The two mesentery files that the last two scripts read are small. Fetch just them and their companions:
+
+```
+python3 scripts/download.py secomb-networks
+```
