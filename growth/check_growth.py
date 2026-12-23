@@ -44,6 +44,53 @@ def main():
         ("positions for drawing run from the bottom row upward", grid.xy(grid.index(0, 2)) == (2, 2) and grid.xy(grid.index(2, 0)) == (0, 0)),
     ]
 
+    # the relaxation against two committed solvers: the exact elimination of Notes 04 and the relaxation of Notes 03
+    from growth import flow
+    exact = committed("check_network_growth")
+    notes_03 = committed("check_junctions")
+    pos, edges, held = notes_03.random_network(random.Random(7))
+    c = [rng.uniform(0.5, 2.0) for _ in edges]
+    _, relaxed_q = notes_03.relax(edges, c, held)
+    scale = max(abs(x) for x in relaxed_q)
+
+    solver = flow.Solver(lattice.Lattice.from_edges(edges, fixed=held))
+    sweeps = solver.relax(c)
+    mine = solver.flows(c)
+    exact_q = [c[k] * x for k, x in enumerate(exact.Network(edges, {}, held).drops(c))]
+    assertions += [
+        ("with fixed pressures, the relaxation agrees with the committed relaxation of Notes 03 to 1e-9",
+         max(abs(a - b) for a, b in zip(mine, relaxed_q)) / scale < 1e-9),
+        ("and with the exact solve of Notes 04 to 1e-9", max(abs(a - b) for a, b in zip(mine, exact_q)) / scale < 1e-9),
+        ("the held nodes kept their pressures", all(solver.pressure[v] == held[v] for v in held)),
+    ]
+
+    sources = {edges[-5][0]: 1.0, **{edges[-k][0]: -0.25 for k in range(1, 5)}}
+    net = lattice.Lattice.from_edges(edges, sources=sources)
+    exact_q = [c[k] * x for k, x in enumerate(exact.Network(edges, sources).drops(c))]
+    scale = max(abs(x) for x in exact_q)
+    solver = flow.Solver(net)
+    sweeps = solver.relax(c)
+    mine = solver.flows(c)
+    balance = max(abs(sum(mine[k] * (1 if net.edges[k][0] == v else -1) for k, _ in net.inc[v]) - sources.get(v, 0.0))
+                  for v in net.nodes)                     # flow out of the node minus flow into it, against its source term
+    assertions += [
+        ("with prescribed flows, the relaxation agrees with the exact solve to 1e-9",
+         max(abs(a - b) for a, b in zip(mine, exact_q)) / scale < 1e-9),
+        ("and conserves flow at every node to 1e-10", balance < 1e-10),
+    ]
+
+    cold_solver, warm_solver = flow.Solver(net), flow.Solver(net)
+    cold = cold_solver.relax(c)
+    warm_solver.relax(c)
+    nudged = [x * 1.01 for x in c]
+    after = warm_solver.relax(nudged)
+    assertions += [
+        ("a warm start takes fewer sweeps after a one percent change than a cold start does", after < cold),
+        ("an over-relaxation factor outside [1, 2) is refused", refused(lambda: flow.Solver(net, omega=2.5))),
+        ("a node held at a fixed pressure and given a source term is refused",
+         refused(lambda: lattice.Lattice.from_edges(edges, sources={next(iter(held)): 1.0}, fixed=held))),
+    ]
+
     for name, ok in assertions:
         print(("PASS  " if ok else "FAIL  ") + name)
     print("ALL ASSERTIONS HELD" if all(ok for _, ok in assertions) else "SOME ASSERTIONS FAILED")
