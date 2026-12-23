@@ -18,7 +18,7 @@ import os
 import random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEAK = 1e-7                # a segment whose conductance has fallen to this is left out of the flow solve
+FLOOR = 1e-14              # the smallest width; a segment at it is left out of the flow solve
 CAP = 1.0                  # the largest width
 
 
@@ -62,7 +62,8 @@ def solve(a, b):
 
 class Network:
     """Segments with end nodes, source terms at nodes, and nodes held at a fixed pressure.
-    If no fixed pressure reaches a live segment, one node is taken as the reference, at pressure zero."""
+    Each part joined by live segments is solved on its own. Where no fixed pressure reaches a part, one node
+    of it is the reference, at pressure zero."""
 
     def __init__(self, edges, sources=None, fixed=None):
         self.edges = [tuple(e) for e in edges]
@@ -76,14 +77,37 @@ class Network:
         self.free = [v for v in self.nodes if v not in self.fixed]
 
     def drops(self, conductance, live=None):
-        """Pressure difference along each segment. Segments that are not live are left out of the solve."""
+        """Pressure difference along each segment. Segments that are not live are left out of the solve.
+        A part with neither a source nor a held node carries no flow, and its pressures are left at zero.
+        A node reached only through segments that are not live gets the pressure interpolated to it through
+        them, with the others as boundary."""
         live = [True] * len(self.edges) if live is None else live
         held = {v: p for v, p in self.fixed.items() if any(live[k] for k, _ in self.inc[v])}
-        used = [v for v in self.free if any(live[k] for k, _ in self.inc[v])]
-        if any(self.sources.get(v, 0.0) != 0.0 and v not in used for v in self.free):
-            raise Infeasible("a source node with no live segment")
-        if not held and used:
-            held, used = {used[0]: 0.0}, used[1:]
+        part, parts = {}, []
+        for s in self.nodes:
+            if s not in part:
+                part[s] = len(parts)
+                parts.append([s])
+                stack = [s]
+                while stack:
+                    for k, o in self.inc[stack.pop()]:
+                        if live[k] and o not in part:
+                            part[o] = len(parts)
+                            parts[-1].append(o)
+                            stack.append(o)
+        used = []
+        for comp in parts:
+            alive = any(live[k] for v in comp for k, _ in self.inc[v])
+            source = [self.sources.get(v, 0.0) for v in comp]
+            anchored = any(v in held for v in comp)
+            if abs(sum(source)) > 1e-12 and not (alive and anchored):
+                raise Infeasible("a source that no live segment joins to the sinks")
+            free = [v for v in comp if v not in held]
+            if alive and (anchored or any(source)):
+                if not anchored and free:                 # the reference of a part that no held node reaches
+                    held[next((v for v in free if self.sources.get(v, 0.0) > 0.0), free[0])] = 0.0
+                    free = [v for v in free if v not in held]
+                used += free
         where = {v: i for i, v in enumerate(used)}
         n = len(used)
         a = [[0.0] * n for _ in range(n)]
@@ -100,6 +124,21 @@ class Network:
         p = dict.fromkeys(self.nodes, 0.0)
         p.update(held)
         p.update(zip(used, solve(a, b)))
+        # the nodes reached only through segments that are not live: an exact solve among themselves
+        rest = [v for v in self.free if not any(live[k] for k, _ in self.inc[v])] if (used or held) else []
+        where = {v: i for i, v in enumerate(rest)}
+        n = len(rest)
+        a = [[0.0] * n for _ in range(n)]
+        b = [0.0] * n
+        for v in rest:
+            i = where[v]
+            for k, o in self.inc[v]:
+                a[i][i] += conductance[k]
+                if o in where:
+                    a[i][where[o]] -= conductance[k]
+                else:
+                    b[i] += conductance[k] * p[o]
+        p.update(zip(rest, solve(a, b)))
         return [p[x] - p[y] for x, y in self.edges]
 
 
@@ -114,11 +153,6 @@ def lattice(rows, cols, feed, drains):
     return Network(edges, sources)
 
 
-def floor(gamma):
-    """The width at which a segment is left out of the flow solve."""
-    return LEAK ** (1.0 / gamma)
-
-
 def curve(gamma, beta, lam):
     """The exponent and the scale of Proposition 13."""
     return (gamma + beta) / 2.0, math.sqrt(2.0 * lam * beta / gamma)
@@ -126,12 +160,14 @@ def curve(gamma, beta, lam):
 
 def prescribed(w, net, gamma, beta, lam):
     """Flows, signals S_e and the total cost F, for prescribed flows.
-    A segment at the floor is left out of the solve; its signal uses the flux that would cross it there."""
+    A segment at the floor is left out of the solve and out of the dissipation; its signal uses the flux that
+    would cross it there, which changes the cost by less than 1e-14."""
     c = [u ** gamma for u in w]
-    drop = net.drops(c, [u > floor(gamma) for u in w])
+    live = [u > FLOOR for u in w]
+    drop = net.drops(c, live)
     q = [c[k] * drop[k] for k in range(len(c))]
     s = [gamma * q[k] * q[k] / (2.0 * w[k] ** (gamma + 1.0)) - lam * beta * w[k] ** (beta - 1.0) for k in range(len(w))]
-    f = 0.5 * sum(x * x / y for x, y in zip(q, c)) + lam * sum(u ** beta for u in w)
+    f = 0.5 * sum(x * x / y for x, y, on in zip(q, c, live) if on) + lam * sum(u ** beta for u in w)
     return q, s, f
 
 
@@ -144,14 +180,14 @@ def fixed(c, net, lam):
 
 
 def in_box(w, gamma):
-    return [min(max(u, floor(gamma)), CAP) for u in w]
+    return [min(max(u, FLOOR), CAP) for u in w]
 
 
 def settle(net, gamma, beta, lam, start):
     """Take the rule to a minimum of the total cost on the box.
     First Euler steps along the rule, each halved until the cost falls. Then damped steps toward the width
     each segment would want at its present flow, which is exact in one step on a tree."""
-    low = floor(gamma)
+    low = FLOOR
     w = in_box(start, gamma)
     q, s, f = prescribed(w, net, gamma, beta, lam)
     out = dict(f_start=f, refused=0, rule_steps=0, target_steps=0)
@@ -163,7 +199,7 @@ def settle(net, gamma, beta, lam, start):
             value = prescribed(new, net, gamma, beta, lam)[2]
         except Infeasible:
             value = math.inf
-        if value > f + 1e-15 * abs(f):
+        if value > f + 1e-12 * abs(f):
             out["refused"] += 1
             return False
         w, f = new, value
@@ -171,7 +207,9 @@ def settle(net, gamma, beta, lam, start):
         return True
 
     def worst():
-        return max([abs(g) for e, g in enumerate(s) if low < w[e] < CAP] + [0.0]) / (lam * beta)
+        """The largest relative deviation of kappa_e^2 from kappa^2 over the segments strictly inside the box:
+        the signal over the scale of its material term."""
+        return max([abs(g) / (lam * beta * w[e] ** (beta - 1.0)) for e, g in enumerate(s) if low < w[e] < CAP] + [0.0])
 
     def refine_step(new):
         """Near a minimum the change in the cost is below round-off. A step is then judged by the signal:
@@ -211,7 +249,7 @@ def settle(net, gamma, beta, lam, start):
 def summarise(net, gamma, beta, lam, state):
     """What Propositions 9 and 13 say about a settled network, measured."""
     w, q, s = state["w"], state["q"], state["s"]
-    low = floor(gamma)
+    low = FLOOR
     alpha, kappa = curve(gamma, beta, lam)
     inside = [e for e, u in enumerate(w) if low < u < CAP]
     dead = [e for e, u in enumerate(w) if u <= low]
@@ -236,8 +274,8 @@ def summarise(net, gamma, beta, lam, state):
                 kappa_least=min(ratios) if ratios else 0.0, kappa_greatest=max(ratios) if ratios else 0.0, kappa=kappa,
                 junctions=count, ties=int(ties), wrong_trunk=int(wrong_trunk),
                 worst_residual=max(residual) if residual else 0.0,
-                dead_wants_to_grow=max([s[e] for e in dead] + [0.0]) / (lam * beta),
-                capped_wants_to_shrink=max([-s[e] for e in capped] + [0.0]) / (lam * beta))
+                dead_wants_to_grow=max([s[e] for e in dead] + [0.0]) / (lam * beta * low ** (beta - 1.0)),
+                capped_wants_to_shrink=max([-s[e] for e in capped] + [0.0]) / (lam * beta * CAP ** (beta - 1.0)))
 
 
 def gradient_flow(net, rng, gamma, beta, lam, trials=30):
