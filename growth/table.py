@@ -78,6 +78,13 @@ def main(argv=None):
         print("  rises of the cost beyond the tolerance: %d, the largest %.1e; within it %d, the largest %.1e on costs of %.0f and more; steps halved %d" % (
             sum(r["rose"] > 0.0 for r in mine), max(r["rose"] for r in mine), sum(r["summary"]["rises_within_tolerance"] for r in mine),
             max(r["summary"]["largest_rise"] for r in mine), min(r["summary"]["cost"] for r in mine), sum(r["summary"]["halvings"] for r in mine)))
+        nudged = [n for r in mine for n in r["summary"]["nudges"]]
+        if nudged:
+            print("  rest states nudged, %d times in each of %d runs: the rule settled again in %d of %d, back to the same live segments in %d; "
+                  "the costs after a nudge from %.6f to %.6f, against %.6f to %.6f at rest; the greatest fall below the cost at rest %.1e" % (
+                      len(mine[0]["summary"]["nudges"]), len(mine), sum(n["stopped_because"] == "every segment inside the box is on the curve" for n in nudged),
+                      len(nudged), sum(n["same_segments"] for n in nudged), min(n["cost"] for n in nudged), max(n["cost"] for n in nudged),
+                      min(r["summary"]["cost"] for r in mine), max(r["summary"]["cost"] for r in mine), max(r["summary"]["nudge_fell"] for r in mine)))
         print("  runs stopped because every segment was on the curve: %d of %d; a segment at the floor wanting to grow, at most %.1e; at the cap wanting to shrink, at most %.1e" % (
             sum(r["summary"]["stopped_because"] == "every segment inside the box is on the curve" for r in mine), len(mine),
             max(r["summary"]["floor_wants_to_grow"] for r in mine), max(r["summary"]["cap_wants_to_shrink"] for r in mine)))
