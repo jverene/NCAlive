@@ -80,3 +80,10 @@ The notes turn standard results into statements specific to NCAs and to vessel n
 - **Notes 03, junctions and growth signals.** The junction law needs no flow directions and no tree. Each junction is a point in a plane, with a bound not to mistake for a finding. Noise blurs the curve in a way that can be calibrated. A growth rule's local signal decides the exponent.
 
 The notes are seeds of preprints and have not been through peer review. They were reviewed four times by a second model.
+
+## Data at a glance
+
+Two facts shaped the theory and the plan.
+
+- **The real networks have loops.** 262 independent loops in the 913-segment network and 159 in the 546-segment one. Flow directions cannot be read from radii by conservation alone. That forced the direction-free reading of Notes 03.
+- **No single exponent fits.** Pooled estimates move by half a unit to nearly a whole unit with the choice of weighting. This failure is published work by Pries, Secomb and co-workers and is not claimed as new. The mesentery networks are used as a benchmark cloud, not as a law.
