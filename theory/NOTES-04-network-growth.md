@@ -98,6 +98,40 @@ The middle term is $\sum_v h_v (Bq)_v$. It vanishes: the net flow is zero at eve
 
 **Example.** A tube of conductance $c$ in series with a fixed resistor of conductance $c_0$, between pressures 1 and 0, with a cost $\lambda c$. The drop across the tube is $c_0 / (c + c_0)$, so the rule stops where $c_0^{2} / 2 (c + c_0)^{2} = \lambda$, that is at $c^{*} = c_0 \left( 1 / \sqrt{2 \lambda} - 1 \right)$, which is positive when $2 \lambda < 1$. Under a prescribed flow $Q$ the same tube would rest at $Q / \sqrt{2 \lambda}$.
 
+## Proposition 15: with a linear cost the layout alone sets the cost at rest
+
+The simulation of these notes, in `growth/`, gave the same cost at rest in the plain setting from six different starts on each lattice. This proposition says why. It is an elementary observation, and a classical one: a cost linear in the flow turns the design of a network into a problem of least total flow. It is recorded because the simulation can then be checked against a number found by hand.
+
+**Setup.** The cost has the exponent of the conductance, $\beta = \gamma$. The network has one feed, with $s = 1$, and drains $i$ with shares $d_i > 0$ that sum to one. Let $h_i$ be the least number of segments on a path from the feed to drain $i$. A segment has no length, so each counts as one. The **reach** of the network is $L = \sum_i d_i h_i$.
+
+**Statement.**
+
+1. **The cost is at least $\kappa$ times the total flow.** For every width $w > 0$,
+$$F(w) \;\ge\; \kappa \sum_e |q_e(w)|,$$
+with equality if and only if $|q_e| = \kappa w_e^{\gamma}$ on every segment.
+2. **The total flow is at least the reach.** For every flow $q$ in $Q(s)$, $\sum_e |q_e| \ge L$.
+3. **So the cost is at least $\kappa L$**, for every $w > 0$ and so at every rest state.
+4. **In the plain setting every rest state has that cost.** With $\gamma = \beta = 1$, $F$ is convex (Proposition 13, part 5), so every rest state on the box $[\varepsilon, M]^E$ is a minimum of $F$ there. If some flow of least total flow has $|q_e| \le \kappa M$ on every segment, that minimum tends to $\kappa L$ as $\varepsilon \to 0$. So the cost at rest is $\kappa L$, up to the material of the segments at the floor, from every start.
+
+**Proof.**
+
+*Part 1.* For $a, b > 0$, $a + b \ge 2\sqrt{ab}$, with equality if and only if $a = b$. Take $a = q_e^{2} / (2 w_e^{\gamma})$, half the dissipation of the segment over its conductance, and $b = \lambda w_e^{\gamma}$, its cost when $\beta = \gamma$. Then $2\sqrt{ab} = \sqrt{2\lambda}\,|q_e|$, which is $\kappa |q_e|$ since $\kappa = \sqrt{2\lambda\beta / \gamma} = \sqrt{2\lambda}$. Sum over the segments. Equality holds if and only if $q_e^{2} = 2\lambda w_e^{2\gamma} = \kappa^{2} w_e^{2\gamma}$, which is the curve with $\alpha = \gamma$. ∎
+
+*Part 2.* Let $h(v)$ be the least number of segments from the feed to node $v$, so $h$ is zero at the feed and $h_i$ at drain $i$. The ends of a segment differ by at most one in $h$, so on $e = (a_e, b_e)$,
+$$q_e \,(h(a_e) - h(b_e)) \;\le\; |q_e| \, |h(a_e) - h(b_e)| \;\le\; |q_e|.$$
+Sum over the segments. As in Proposition 13, part 1, the sum on the left is $\sum_v h(v) (Bq)_v$ for any function $h$ on the nodes, and here $(Bq)_v = s_v$. The feed has $s = 1$ and $h = 0$, and drain $i$ has $s = -d_i$ and $h = h_i$, so the sum is $-L$. Hence $\sum_e |q_e| \ge L$. Equality holds for a flow that carries each drain's share along a path of $h_i$ segments: such a flow runs toward the drain on every segment it uses, where $h$ falls by one. ∎
+
+*Part 3.* Parts 1 and 2 hold on a box as on all positive widths. ∎
+
+*Part 4.* Convexity is Proposition 13, part 5, and a rest state on a box is a stationary point of $F$ there in the sense of the Kuhn–Tucker conditions, which for a convex function is a minimum. For the value of the minimum, let $q^{*}$ be a flow of least total flow with $|q^{*}_e| \le \kappa M$, and $U$ the segments it uses. The linear program of least total flow has node potentials: a function $\pi$ on the nodes with $\pi_{a_e} - \pi_{b_e} = 1$ where $q^{*}_e > 0$ and $-1$ where $q^{*}_e < 0$. Take $w_e = |q^{*}_e| / \kappa$ on $U$ and $w_e = \varepsilon$ outside $U$. By Thomson's principle, $q(w)$ is the flow of least dissipation, and as $\varepsilon \to 0$ it tends to the flow of least dissipation on $U$ alone. That flow is $q^{*}$: with the potentials $p = \kappa \pi$ it is $q^{*}_e = w_e (p_{a_e} - p_{b_e})$, and a flow that comes from potentials is the one of least dissipation. At $w_e = |q^{*}_e| / \kappa$ the dissipation of $U$ is $\tfrac{\kappa}{2} \sum_{U} |q^{*}_e|$ and its cost is $\tfrac{\lambda}{\kappa} \sum_U |q^{*}_e| = \tfrac{\kappa}{2} \sum_U |q^{*}_e|$, since $\lambda = \kappa^{2} / 2$. Outside $U$ the dissipation vanishes with $\varepsilon$ and the material is $\lambda \varepsilon$ a segment. So $F \to \kappa L$. ∎
+
+**Plain reading.**
+
+- In the plain setting the layout alone fixes the cost at rest. It is $\kappa$ times the demand-weighted distance from the feed to the drains, counted in segments. The start has no say in it.
+- What the start does decide is which flow of least total flow is reached. These flows form a convex set, made of the shortest paths from the feed to the drains in any combination. A segment that such a flow does not use has no width at rest, since its signal there is $-\lambda\beta w^{\beta - 1}$. So a rest state of the plain setting is a combination of shortest paths, and nothing more.
+- Two rest states of very different shape can have one cost. On a square lattice a flow spread thinly over every segment, and on the same lattice with diagonals a branched mesh with most segments dead, both lie in that set.
+- The bound of parts 1 to 3 holds whenever $\beta = \gamma$. For $\gamma \ne 1$ the function is not known to be convex, and part 4 is not claimed.
+
 ## What this gives the experiment
 
 1. **A reference before any training.** Run the designed rule in the environment. Its cloud of junctions lies on the curve of exponent $(\gamma + \beta) / 2$, wherever there are junctions. A trained NCA is then measured against that cloud.
