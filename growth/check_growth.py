@@ -43,6 +43,12 @@ def main():
         ("drain shares that do not sum to one are refused", refused(lambda: lattice.Lattice(3, 4, (1, 0), [((0, 3), 0.4), ((2, 3), 0.5)]))),
         ("a drain on the feed is refused", refused(lambda: lattice.Lattice(3, 4, (1, 0), [((1, 0), 1.0)]))),
         ("positions for drawing run from the bottom row upward", grid.xy(grid.index(0, 2)) == (2, 2) and grid.xy(grid.index(2, 0)) == (0, 0)),
+        ("each drain's share times its least segment count from the feed, summed: 4 on the 3 by 4 lattice, by hand, and 3 with diagonals",
+         grid.reach() == 4.0 and diagonal.reach() == 3.0),
+        ("the same on the layouts, by hand: 13.75, 16.5, 14, 11 + 216/78 and 29 without diagonals; 11 and 23 with them",
+         [lattice.layout(n, d).reach() for n, d in (("three-drains", False), ("two-corners", False), ("twelve-drains", False), ("graded-drains", False),
+                                                    ("twenty-four-drains", False), ("twelve-drains", True), ("twenty-four-drains", True))]
+         == [13.75, 16.5, 14.0, 11.0 + 216.0 / 78.0, 29.0, 11.0, 23.0]),
     ]
 
     # the relaxation against two committed solvers: the exact elimination of Notes 04 and the relaxation of Notes 03
@@ -139,6 +145,8 @@ def main():
         ("the plain setting predicts exponent 1 and kappa 1.25, so its cost coefficient is 0.78125",
          plain.alpha == 1.0 and plain.kappa == 1.25 and plain.lam == 0.78125),
         ("the tube-like setting predicts exponent 3 and kappa 1.953125", tube.alpha == 3.0 and abs(tube.kappa - 1.953125) < 1e-15),
+        ("the least cost there could be is kappa times the reach of the lattice when the cost has the exponent of the conductance, 5 on the 3 by 4 lattice, and is not claimed otherwise",
+         plain.least(grid) == 5.0 and tube.least(grid) == 0.0),
         ("in both, a segment carrying the whole inflow comes to rest at width 0.8, below the cap",
          abs(rest(plain) - 0.8) < 1e-12 and abs(rest(tube) - 0.8) < 1e-12),
         ("a segment at the floor changes the total cost by less than 1e-14, by its material or by the shunt it gives",
@@ -253,6 +261,8 @@ def main():
     # every segment stays live on this lattice, and the committed descent now leaves floor segments out as this does
     assertions.append(("plain setting: the cost at rest equals what the committed descent of Notes 04 finds, to 1e-9",
                        abs(at_rest["plain"].cost - settled["f"]) <= 1e-9 * abs(settled["f"])))
+    assertions.append(("plain setting: and equals the least cost there could be, kappa times the reach of the lattice, to 1e-9 (Proposition 15)",
+                       abs(at_rest["plain"].cost - plain.least(grid)) <= 1e-9))
 
     wide = lattice.Lattice(6, 8, (3, 0), [((0, 7), 0.25), ((3, 7), 0.5), ((5, 7), 0.25)])
     for setting, name in ((plain, "plain"), (tube, "tube-like")):
@@ -265,6 +275,9 @@ def main():
             ("%s setting, 6 by 8 lattice: and the total cost did not rise beyond 1e-12 relative" % name,
              all(b[1] - a[1] <= 1e-12 * max(1.0, abs(a[1])) for a, b in zip(rows, rows[1:]))),
         ]
+        if name == "plain":
+            assertions.append(("plain setting, 6 by 8 lattice: the cost at rest is the least cost there could be, to 1e-9 (Proposition 15)",
+                               abs(g.cost - setting.least(wide)) <= 1e-9))
     assertions.append(("in the tube-like setting most of that lattice has died, so the solve is tested with dead segments",
                        g.counts()[1] > 40))
 
@@ -275,6 +288,8 @@ def main():
     reason = g.run(5000, 1e-8, rows)
     assertions.append(("plain setting, 12 by 12 lattice with diagonals: the rule settles, as it did not before a floor segment was asked what it would carry",
                        reason == "every segment inside the box is on the curve" and g.steps < 1000))
+    assertions.append(("and although 229 of its 506 segments die, its cost at rest is still the least cost there could be, kappa times 11",
+                       abs(g.cost - plain.least(slanted)) <= 1e-9 and plain.least(slanted) == 13.75))
 
     # the mechanism, on a path with a fan of dead segments beside it: the one next to the feed wants to grow and
     # leads nowhere. By hand, the leaves take the mean of the node beside the feed and the drain, and that node
