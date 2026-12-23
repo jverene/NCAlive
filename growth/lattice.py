@@ -1,7 +1,8 @@
 """The lattice a network grows on: nodes, segments, a feed and drains with prescribed flows.
 
 A segment joins nearest neighbours. Its state is a width; its conductance is a power of the width. The feed
-has unit inflow and the drains have shares that sum to one, so the source terms sum to zero.
+has unit inflow and the drains have shares that sum to one, so the source terms sum to zero. Nodes can also be
+held at a fixed pressure, which is the other boundary condition of Notes 04.
 """
 import math
 
@@ -15,28 +16,44 @@ class Lattice:
     """
 
     def __init__(self, rows, cols, feed, drains, diagonals=False):
-        self.rows, self.cols, self.diagonals = rows, cols, diagonals
-        edges = [(self.index(i, j), self.index(i, j + 1)) for i in range(rows) for j in range(cols - 1)]
-        edges += [(self.index(i, j), self.index(i + 1, j)) for i in range(rows - 1) for j in range(cols)]
-        self.lengths = [1.0] * len(edges)
+        edges = [(i * cols + j, (i * cols + j + 1)) for i in range(rows) for j in range(cols - 1)]
+        edges += [(i * cols + j, (i + 1) * cols + j) for i in range(rows - 1) for j in range(cols)]
+        lengths = [1.0] * len(edges)
         if diagonals:
-            edges += [(self.index(i, j), self.index(i + 1, j + 1)) for i in range(rows - 1) for j in range(cols - 1)]
-            edges += [(self.index(i + 1, j), self.index(i, j + 1)) for i in range(rows - 1) for j in range(cols - 1)]
-            self.lengths += [math.sqrt(2.0)] * (2 * (rows - 1) * (cols - 1))
-        self.edges = edges
-        self.sources = {self.index(*feed): 1.0}
+            edges += [(i * cols + j, (i + 1) * cols + j + 1) for i in range(rows - 1) for j in range(cols - 1)]
+            edges += [((i + 1) * cols + j, i * cols + j + 1) for i in range(rows - 1) for j in range(cols - 1)]
+            lengths += [math.sqrt(2.0)] * (2 * (rows - 1) * (cols - 1))
+        sources = {feed[0] * cols + feed[1]: 1.0}
         for cell, share in drains:
-            node = self.index(*cell)
-            if node in self.sources:
+            node = cell[0] * cols + cell[1]
+            if node in sources:
                 raise ValueError("a drain cannot sit on the feed")
-            self.sources[node] = -share
-        if abs(sum(self.sources.values())) > 1e-12:
-            raise ValueError("the shares of the drains must sum to one")
+            sources[node] = -share
+        self.rows, self.cols, self.diagonals = rows, cols, diagonals
+        self._finish(edges, lengths, sources, {})
+
+    @classmethod
+    def from_edges(cls, edges, sources=None, fixed=None, lengths=None):
+        """A network given by its segments, with source terms and nodes held at a fixed pressure."""
+        self = cls.__new__(cls)
+        self.rows = self.cols = self.diagonals = None
+        self._finish([tuple(e) for e in edges], list(lengths or [1.0] * len(edges)), dict(sources or {}), dict(fixed or {}))
+        return self
+
+    def _finish(self, edges, lengths, sources, fixed):
+        if len(lengths) != len(edges):
+            raise ValueError("one length per segment")
+        if any(set(sources) & set(fixed)):
+            raise ValueError("a node held at a fixed pressure cannot also have a source term")
+        if not fixed and abs(sum(sources.values())) > 1e-12:
+            raise ValueError("the source terms must sum to zero unless some nodes are held at a fixed pressure")
+        self.edges, self.lengths, self.sources, self.fixed = edges, lengths, sources, fixed
         self.inc = {}
         for k, (x, y) in enumerate(edges):
             self.inc.setdefault(x, []).append((k, y))
             self.inc.setdefault(y, []).append((k, x))
         self.nodes = sorted(self.inc)
+        self.free = [v for v in self.nodes if v not in fixed]
 
     def index(self, i, j):
         return i * self.cols + j
@@ -46,4 +63,6 @@ class Lattice:
         return v % self.cols, self.rows - 1 - v // self.cols
 
     def describe(self):
+        if self.rows is None:
+            return "%d nodes and %d segments" % (len(self.nodes), len(self.edges))
         return "%d by %d%s" % (self.rows, self.cols, ", with diagonals" if self.diagonals else "")
