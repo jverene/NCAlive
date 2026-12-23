@@ -151,6 +151,14 @@ Faults in the first runs of the script. All were in the tests, and none in the s
 - A step scaled like Newton's method stalled on thin segments. A refinement that never moved the segments at the floor stalled when such a segment wanted to grow. Near a rest state the change in the cost falls below round-off, so the last steps are judged by the signal.
 - A count of steps was advanced twice per step.
 
+Faults in the check of the box, found on 2026-12-23. Each had been masked. The first hid the others: once it was corrected, nine assertions failed until the rest were.
+
+- A node reached only through segments at the floor was given a pressure of zero. A floor segment ending at such a node had a meaningless flux, and a meaningless dissipation was counted in the cost, $10^{-6}$ at most for each. In the plain runs every node stayed live. In the tube-like runs the cost of a floor segment was far larger than the meaningless term.
+- The floor was a conductance of $10^{-7}$, which is a width of 0.018 in the tube-like setting. A segment at it cost $1.2 \times 10^{-3}$. The tube-like costs in the table were higher by that for every dead segment: by 0.013 to 0.06.
+- A part of the live segments with neither a source nor a held node was solved together with the rest, and the system is singular for such a part. At the lower floor it returned pressures of $3 \times 10^{7}$ on a mesh of segments a millionth wide, on the 5 by 7 lattice, and the descent stuck there.
+- The run was stopped on the size of the signal. In the tube-like setting that falls with the width, so a segment on its way to the floor counted as live, off the curve, and made junctions that were not there.
+- A step was refused if the cost rose by more than $10^{-15}$ relative, which is below the noise of the arithmetic.
+
 ## Open targets
 
 1. **Whether every rest state in the tube-like setting is a tree.** The runs found trees, and the parallel example shows one of two parallel segments dying. A proof for a general network is open.
