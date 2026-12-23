@@ -129,3 +129,13 @@ results/growth/<setting>/<layout>/<run>/
 - `results/` is not in git. A number quoted in a note is produced by a committed script and read from a summary file.
 - Nothing from `data/` is copied into `results/`. A figure that shows a real cloud and a simulated one is made by a script that reads both at run time, and its title names both files.
 - A run without an `origin.json` is not a result.
+
+## Evidence that the plan can work
+
+Three scratch runs on 2026-12-22, in code that is not in the repository. They are recorded here so that the plan's numbers are not a guess, and for no other purpose.
+
+1. **Random networks with loops, fixed pressures.** Ten runs of the committed `random_network`, 1,500 steps. The total cost never rose, and most segments shrank throughout. None had settled. This is the case the section on boundary conditions explains.
+2. **The same networks, prescribed flows.** Four completed runs of 4,000 steps, three in the plain setting and one in the tube-like one. The total cost settled by step 2,000 and never rose. On every segment above the floor, $\kappa$ was the same to five decimals and equal to the predicted value: 0.44721 in the plain setting and 0.31623 in the tube-like one, for $\lambda = 0.1$. Each network collapsed to a minimal tree of 6 to 18 segments, with no interior junction, so the junction law was not exercised. The tube-like run took 35 minutes, because without a floor the relaxation is badly conditioned.
+3. **A 12 by 12 lattice, one feed, three drains, floor $10^{-4}$.** With $\gamma = \beta = 2$, which predicts an exponent of 2: 195 edges above the floor, $\kappa$ equal to 0.447214 on all of them, and 32 interior junctions. The widest was the trunk at every one, with the flow signs agreeing, and the largest residual was $6 \times 10^{-4}$. The total cost never rose. With the tube-like setting and the same $\lambda$, the conduits sat at the cap, $\kappa$ lay between 0.333 and 0.334 against a predicted 0.316, and there was no interior junction. Each run took about 26 minutes in pure Python.
+
+What these runs say for the plan: the per-segment curve holds at equilibrium under prescribed flows; the junction law holds where there are junctions; the cost coefficient has to keep the equilibrium below the cap; and the pressure solve needs a floor and a faster method than a full relaxation at every step.
