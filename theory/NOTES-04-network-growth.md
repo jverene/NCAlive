@@ -5,7 +5,7 @@
 Notes 03, Proposition 12, says what exponent one segment gets from its growth signal when the segment's flow is held fixed. In a network every flow depends on every width. These notes say what holds when the flows are solved again at every step.
 
 - Written by the assistant on 2026-12-23. They follow a plan written before any simulation was built, `docs/NEXT-PHASE.md`.
-- Checked by `theory/check_network_growth.py`, which prints every assertion it makes and solves every linear system exactly. One hundred and twenty-three held on 2026-12-23. The first runs failed on faults in the script, which are listed under Check results.
+- Checked by `theory/check_network_growth.py`, which prints every assertion it makes and solves every linear system exactly. One hundred and forty-one held on 2026-12-23. The first runs failed on faults in the script, which are listed under Check results.
 - Two boundary conditions are treated. With prescribed flows the rule is a gradient flow of dissipation plus cost. With fixed pressures it is not, and it climbs a different function.
 - These notes are the seed of a preprint, not a preprint, and have not been through peer review.
 
@@ -142,7 +142,7 @@ Sum over the segments. As in Proposition 13, part 1, the sum on the left is $\su
 
 ## Check results
 
-`python3 theory/check_network_growth.py` ran on 2026-12-23 and all 123 assertions held. It takes about two seconds. It imports the committed check of Notes 03, for its random networks with loops and for its relaxation. The script was corrected later that day, after the simulation in `growth/` was built on it and exposed five faults in how it treated the floor. They are listed below the table. The tube-like costs in the table fell by the material of the segments at the floor; no other verdict moved.
+`python3 theory/check_network_growth.py` ran on 2026-12-23 and all 141 assertions held. It takes about two seconds. It imports the committed check of Notes 03, for its random networks with loops and for its relaxation. The script was corrected later that day, after the simulation in `growth/` was built on it and exposed five faults in how it treated the floor. They are listed below the table. The tube-like costs in the table fell by the material of the segments at the floor; no other verdict moved.
 
 Every linear system is solved exactly, by elimination, so that the check measures the statements and not the convergence of a solver. To take the rule to a rest state, the script first follows it in Euler steps, each halved until the cost falls. Then it takes damped steps toward the width each segment would want at its present flow, which would be exact in one step on a tree. A step is refused if it would raise the cost by more than $10^{-12}$ relative. A segment whose width has fallen to $10^{-14}$ is left out of the flow solve and out of the dissipation, and that width is the floor of the box. A segment at the floor changes the cost by less than $10^{-14}$, by its material or by the shunt it gives its neighbours. Its signal uses the flux that would cross it there. A node reached only through segments at the floor gets the pressure interpolated to it through them. A part of the live segments with neither a source nor a held node carries no flow. The run stops when every segment strictly inside the box has $\kappa_e^{2}$ within $10^{-12}$ of $\kappa^{2}$, where $\kappa_e = |q_e| / w_e^{\alpha}$.
 
@@ -156,6 +156,7 @@ Every linear system is solved exactly, by elimination, so that the check measure
 | Proposition 14, part 1. Thirty pairs of conductances with fixed pressures | No midpoint below the chord. All 30 strictly above. Derivative against half the squared drop: $10^{-10}$ |
 | Proposition 14, part 2 | A small step of the rule raised dissipation minus cost in 30 of 30 trials |
 | Proposition 14, example | A tube in series with a resistor of unit conductance, with $\lambda = 0.1$: the rest conductance 1.236068 from the closed form is reached to $10^{-11}$, and the drop across the tube is 0.447214 against $\sqrt{2 \lambda} = 0.447214$ |
+| Proposition 15. The plain setting on the same three lattices, from two starts each | The reach is 4, 6.5 and 7, and $\kappa L$ is 5.656854, 9.192388 and 9.899495. The cost at rest differs from $\kappa L$ by $1 \times 10^{-13}$ at most. The total flow at rest is the reach, to $1 \times 10^{-14}$. Of forty flows at random widths on each lattice, none has a total flow below the reach |
 
 The lattices are nearest-neighbour squares with a feed of unit inflow on the left and drains on the right. A junction is a node without a source where exactly three segments above the floor meet, none of them at the cap.
 
@@ -173,7 +174,8 @@ The lattices are nearest-neighbour squares with a feed of unit inflow on the lef
 
 - In every run the largest relative deviation of $\kappa_e^{2}$ from $\kappa^{2}$ on a segment inside the box was below $10^{-12}$. $\kappa$ was the same on every segment inside the box to nine decimals, and equal to the predicted value. At every junction the widest segment was the trunk, with the signs of the flows agreeing, and there was no tie. No segment at the floor wanted to grow, by more than $10^{-13}$ of the material it costs there. No run had a segment at the cap.
 - The plain setting has $\gamma = \beta = 1$ and $\lambda = 1$. The plain setting with a quadratic cost has $\gamma = 1$, $\beta = 2$ and $\lambda = 0.1$. The tube-like setting has $\gamma = 4$, $\beta = 2$ and $\lambda = 4$.
-- In the plain setting with a linear cost the two starts reached the same cost and different widths. That is the set of minima of part 5, which is not a single point when $\beta = 1$. With a quadratic cost the two starts reached the same widths.
+- In the plain setting with a linear cost the two starts reached the same cost and different widths. That is the set of minima of part 5, which is not a single point when $\beta = 1$. By Proposition 15 the cost is $\kappa L$, with $L$ the reach of the lattice: 4, 6.5 and 7 segments, demand-weighted.
+ With a quadratic cost the two starts reached the same widths.
 - In the tube-like setting two starts reached trees with different costs on two lattices, and the same tree on the third.
 - The tube-like rest states are trees of 7 to 13 segments, on lattices of 17 to 58. The plain rest states keep the whole lattice alive, except for ten segments on the largest.
 
