@@ -94,3 +94,11 @@ Two facts shaped the theory and the plan.
 - **Diameters are diameters.** The mesentery files are in diameters, in microns. Every threshold and every error in the notes refers to a diameter.
 - **Nothing is typed in from a scratch run.** A number in a note comes from a committed script.
 - **Small commits.** One commit per section, fix or script change, with Conventional Commit messages.
+
+## Open decisions
+
+These are the owner's to make.
+
+1. Whether to merge the working branch `notes/theory-and-datasets` into `main`. `main` holds the initial commit.
+2. Which licence to add. The repository is public and has none, which leaves it all rights reserved by default.
+3. Whether to start the planned growth simulation.
