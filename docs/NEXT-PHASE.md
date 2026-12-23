@@ -47,3 +47,11 @@ with $K$ differentiable, increasing and convex, and $k > 0$.
 **Proof, in outline.** For a fixed $q$, each term $q_e^{2} / (2 c_e)$ is convex in $c_e$, and the sum over segments is jointly convex in $(q, c)$. The minimum over $q$ of a jointly convex function on an affine set is convex, so $F$ is convex. Because $q(c)$ is the unique minimiser in $q$, the derivative of $F$ in $c$ is the partial derivative at frozen $q$, which is $-q_e^{2} / (2 c_e^{2})$. Then $\dot F = \sum_e \frac{\partial F}{\partial c_e} \dot c_e = -k \sum_e \left(q_e^{2} / (2 c_e^{2}) - K'(c_e)\right)^{2} \le 0$. A convex function has no stationary point that is not a minimum, and at a stationary point every bracket is zero. For part 3, $K'(c) = \lambda (\beta / \gamma) c^{\beta / \gamma - 1}$, so $q^{2} = (2 \lambda \beta / \gamma) c^{\beta / \gamma + 1} = (2 \lambda \beta / \gamma) r^{\beta + \gamma}$. Part 4 is immediate.
 
 The full proof, with the uniqueness of the minimum when $K$ is strictly convex, goes into Notes 04.
+
+## What Proposition 13 does not say
+
+- **That a simulation reaches the equilibrium.** The statement is about stationary points. A time step that is too large can oscillate. The simulation counts any rise of $F$.
+- **Where the junctions are, or how many.** That comes from the layout of sources and sinks, not from the rule.
+- **Anything about a trained NCA.** The proposition is about a designed rule. It gives the reference that a trained rule is measured against, which is the question Notes 03 already poses: how far the trained cloud lies from the rewarded optimum, and whether that gap depends on the local signal.
+- **Anything under fixed pressures.** See the next section.
+- **The same for a cell variable.** If the width is a property of a cell and each edge's conductance is made from the two cells it joins, the cell's equilibrium condition is a sum over its edges, and the per-segment curve does not follow. So the first simulation gives each segment its own variable. The cell form is the NCA's environment and is a later step, with its own reference measured by the same method.
