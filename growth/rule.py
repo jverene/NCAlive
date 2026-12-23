@@ -30,6 +30,12 @@ FLOOR = 1e-14               # the smallest width
 CAP = 1.0                   # the largest width
 SETTINGS = {"plain": (1.0, 1.0), "tube-like": (4.0, 2.0)}     # exponent of the conductance, of the cost
 TRUNK = 0.8                 # the width a segment carrying the whole inflow comes to at rest
+NUDGE_SEED = 7919           # the first of the seeds that draw the directions of the nudges
+# In these settings the rest state of a run is nudged, `count` times by `size` up or down at random on every
+# segment, and the rule is taken on from there. The plain setting is convex (Notes 04, Proposition 13, part 5),
+# so it has no saddle to find; in the tube-like setting two parallel segments make one (part 6), and a start
+# with the same symmetry rests on it, on the curve.
+NUDGES = {"tube-like": dict(count=2, size=0.05)}
 
 
 class Setting:
@@ -99,6 +105,13 @@ def initial(lattice, seed, low=0.3, high=0.7):
     """Widths drawn uniformly between low and high: the only randomness of a run."""
     rng = random.Random(seed)
     return [rng.uniform(low, high) for _ in lattice.edges]
+
+
+def nudged(widths, setting, size, seed):
+    """The widths moved by size, up or down at random on every segment, and kept in the box: a nudge, to ask
+    whether a rest state is a minimum. The directions are drawn from the seed, so a nudge repeats."""
+    rng = random.Random(seed)
+    return [setting.clip(u + size if rng.random() < 0.5 else u - size) for u in widths]
 
 
 class Growth:
