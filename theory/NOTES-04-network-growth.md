@@ -71,3 +71,29 @@ When $\beta = \gamma$ the second derivative is zero and the point is flat to tha
 - **The same for a cell variable.** If the width belongs to a cell and a segment's conductance is made from the two cells it joins, a cell's condition at rest is a sum over its segments, and the per-segment curve does not follow. The reference for the NCA's environment has to be measured by running the same rule in that environment.
 - **That real networks obey it.** On the mesentery networks the single-exponent law is rejected (Notes 03). This is what one designed rule produces.
 - **Anything about a signal that depends on more than the segment.** A rule that reads pressure or a conducted response has a local exponent that differs from place to place (Notes 03, Proposition 12).
+
+## Proposition 14: with fixed pressures the rule climbs a different function
+
+**Setup.** A set of nodes $V_0$ is held at fixed pressures, and every connected component contains one of them. There are no source terms. The state is the conductance $c_e > 0$ of each segment. Conservation holds at every node outside $V_0$, with $q_e = c_e (p_{a_e} - p_{b_e})$. The dissipation is $D(c) = \tfrac12 \sum_e q_e^{2} / c_e$. Each segment has a differentiable, increasing cost $K(c_e)$, and the rule in the conductances is
+$$\dot c_e = k\, T_e(c), \qquad T_e = \frac{q_e^{2}}{2 c_e^{2}} - K'(c_e).$$
+This is the rule of Proposition 13 in another variable. With $c = w^{\gamma}$ and $K(c) = \lambda c^{\beta / \gamma}$, the two signals vanish together: $S_e = \gamma c_e T_e / w_e$.
+
+**Statement.**
+
+1. **The dissipation is concave in the conductances.** $D(c) = \min \left\{ \tfrac12 \sum_e c_e (u_{a_e} - u_{b_e})^{2} \;:\; u = \bar p \text{ on } V_0 \right\}$, attained at $u = p(c)$. So $D$ is concave in $c$, and $\partial D / \partial c_e = \tfrac12 (p_{a_e} - p_{b_e})^{2} = q_e^{2} / (2 c_e^{2})$.
+2. **The rule climbs dissipation minus cost.** With $G(c) = D(c) - \sum_e K(c_e)$: $\partial G / \partial c_e = T_e$, so $\dot G = k \sum_e T_e^{2} \ge 0$. Every stationary point of $G$ satisfies $q_e^{2} = 2 c_e^{2} K'(c_e)$, which is the curve of Proposition 13.
+3. **If $K$ is convex**, $G$ is concave, and every stationary point of $G$ is a global maximum.
+
+**Proof.**
+
+*Part 1.* Take any $u$ equal to $\bar p$ on $V_0$, and put $h = u - p$. Expanding the square,
+$$\frac12 \sum_e c_e (u_{a_e} - u_{b_e})^{2} = D(c) + \sum_e c_e (p_{a_e} - p_{b_e}) (h_{a_e} - h_{b_e}) + \frac12 \sum_e c_e (h_{a_e} - h_{b_e})^{2}.$$
+The middle term is $\sum_v h_v (Bq)_v$. It vanishes: the net flow is zero at every node outside $V_0$, and $h_v = 0$ on $V_0$. So the energy of $u$ is $D$ plus a term that is never negative, and $D$ is the least energy. It is the pointwise minimum of functions affine in $c$, so it is concave in $c$. For the derivative, $p(c)$ is the unique minimiser in $u$ of the energy and is smooth in $c$; by the argument of Proposition 13, part 1, the derivative of $D$ in $c$ is the partial derivative at frozen $u$, which is $\tfrac12 (p_{a_e} - p_{b_e})^{2}$. ∎
+
+*Part 2.* The chain rule, as in Proposition 13. At a stationary point every $T_e$ is zero. ∎
+
+*Part 3.* The sum of two concave functions is concave, and a differentiable concave function has no stationary point that is not a global maximum. ∎
+
+**Plain reading.** Under fixed pressures a segment reads its own pressure drop. It grows when half the square of that drop exceeds the marginal cost of its conductance, and it shrinks otherwise. The network is not minimising its work. A single tube between two reservoirs shows it: with a drop $\Delta p$ and conductance $c$ the dissipation is $c \Delta p^{2} / 2$, so dissipation plus cost rises with $c$, yet the rule grows the tube whenever $\Delta p^{2} / 2 > K'(c)$. What the rule does is raise dissipation minus cost until the two terms balance. The curve at rest is the same as under prescribed flows; what differs is which states are reached, and that the plain setting has a single maximum here only when $K$ is convex in the conductance, which the tube-like cost is not.
+
+**Example.** A tube of conductance $c$ in series with a fixed resistor of conductance $c_0$, between pressures 1 and 0, with a cost $\lambda c$. The drop across the tube is $c_0 / (c + c_0)$, so the rule stops where $c_0^{2} / 2 (c + c_0)^{2} = \lambda$, that is at $c^{*} = c_0 \left( 1 / \sqrt{2 \lambda} - 1 \right)$, which is positive when $2 \lambda < 1$. Under a prescribed flow $Q$ the same tube would rest at $Q / \sqrt{2 \lambda}$.
