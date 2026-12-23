@@ -87,3 +87,10 @@ Two facts shaped the theory and the plan.
 
 - **The real networks have loops.** 262 independent loops in the 913-segment network and 159 in the 546-segment one. Flow directions cannot be read from radii by conservation alone. That forced the direction-free reading of Notes 03.
 - **No single exponent fits.** Pooled estimates move by half a unit to nearly a whole unit with the choice of weighting. This failure is published work by Pries, Secomb and co-workers and is not claimed as new. The mesentery networks are used as a benchmark cloud, not as a law.
+
+## Conventions
+
+- **Keep data apart.** Real data is read only, in `data/`. Simulated outputs go in `results/` with an origin tag naming the rule, the settings and the seed. Every number is reported with the network it came from. Each real file has its own noise model. The rules are in `DATASETS.md` under "Keeping data apart".
+- **Diameters are diameters.** The mesentery files are in diameters, in microns. Every threshold and every error in the notes refers to a diameter.
+- **Nothing is typed in from a scratch run.** A number in a note comes from a committed script.
+- **Small commits.** One commit per section, fix or script change, with Conventional Commit messages.
