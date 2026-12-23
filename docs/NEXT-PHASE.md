@@ -191,3 +191,11 @@ Then the simulation, one piece at a time.
 2. **`FlowEstimateV1`, when real directions are needed.** Its shear target builds Murray-like scaling into the flows it estimates, so it can label inlets and give directions but cannot test the junction law. Its program is non-commercial only, so the published method is implemented here and cited.
 3. **A distance between two clouds**, by band of trunk size, with law-abiding clouds under rounding as the null.
 4. **A rule with context-dependent signal**, as in the Secomb code, on a simulated network: whether one network then lies on more than one curve.
+
+## Decisions for the owner
+
+1. Whether to start this phase.
+2. Whether notes before simulation is the right order, or both at once.
+3. The lattice: nearest neighbours first, with diagonals as the remedy. This is the assistant's choice unless the owner prefers another.
+4. Segments before cells: the first simulation gives each edge its own variable, and the cell form comes with the NCA. This is the assistant's choice, for the reason under "What Proposition 13 does not say".
+5. The two decisions still open from before: merging the working branch into `main`, and adding a licence.
