@@ -102,3 +102,10 @@ These are the owner's to make.
 1. Whether to merge the working branch `notes/theory-and-datasets` into `main`. `main` holds the initial commit.
 2. Which licence to add. The repository is public and has none, which leaves it all rights reserved by default.
 3. Whether to start the planned growth simulation.
+
+## Where to read next
+
+- The question in the owner's words and the first experiment designed for it: `DATASETS.md`, Purpose.
+- How the data is meant to be used: `DATASETS.md`, "How the data is meant to be used".
+- What was tried, what failed, and what was corrected: `docs/RECORD.md`.
+- What comes next and why: `docs/NEXT-PHASE.md`.
