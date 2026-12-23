@@ -40,19 +40,37 @@ class Solver:
             self.inc[i].append((k, j))
             self.inc[j].append((k, i))
         self.sweeps_done = 0
-        self.still = [False] * len(lattice.edges)     # live segments of a part with neither a source nor a held node
+        self.still = [False] * len(lattice.edges)     # segments that carry nothing: peeled tendrils, and live segments of a part
+                                                     # with neither a source nor a held node
 
     def relax(self, conductance, live=None, tol=1e-12, max_sweeps=200000, dead_tol=1e-9):
         """Pressures for the given conductances. Returns the sweeps taken.
 
-        The live parts are swept until no live segment's flow changes by more than tol times the largest flow.
-        A live part with neither a source nor a held node carries no flow. Then the nodes outside the solved
+        A node without a source that is a leaf of the live segments carries no flow on its only segment. Such
+        tendrils are peeled first, segment by segment, and carry exactly nothing whatever their conductance:
+        the test by flow changes cannot resolve the pressure of a node whose links are all very weak. A live
+        part with neither a source nor a held node carries no flow either. The live parts are swept until no
+        live segment's flow changes by more than tol times the largest flow. Then the nodes outside the solved
         parts are swept, with the others as their boundary, until no pressure moves by more than dead_tol times
         the pressure scale. A source that no live segment joins to the sinks raises Infeasible; a solve that
         does not converge raises RuntimeError.
         """
         p, inc, held, omega = self.pressure, self.inc, self.held, self.omega
-        live = [True] * len(self.ends) if live is None else list(live)
+        given = [True] * len(self.ends) if live is None else list(live)
+        live = list(given)
+        links = [[(k, j) for k, j in inc[i] if live[k]] for i in range(len(p))]
+        bound = lambda i: self.source[i] != 0.0 or i in held
+        queue = [i for i in range(len(p)) if len(links[i]) == 1 and not bound(i)]
+        while queue:
+            i = queue.pop()
+            if len(links[i]) != 1 or bound(i):
+                continue
+            k, j = links[i][0]
+            live[k] = False
+            links[i] = []
+            links[j] = [(other, o) for other, o in links[j] if other != k]
+            if len(links[j]) == 1 and not bound(j):
+                queue.append(j)
 
         # the parts joined by live segments, and what fixes the level of each
         part = [-1] * len(p)
@@ -77,7 +95,7 @@ class Solver:
             if abs(sum(self.source[i] for i in comp)) > 1e-12 and not (alive and anchored):
                 raise Infeasible("a source that no live segment joins to the sinks")
             kind.append("dead" if not alive else "solved" if anchored or has_source else "floating")
-        self.still = [live[k] and kind[part[i]] == "floating" for k, (i, _) in enumerate(self.ends)]
+        self.still = [given[k] and (not live[k] or kind[part[i]] == "floating") for k, (i, _) in enumerate(self.ends)]
 
         pins = set()
         for comp, sort in zip(parts, kind):
@@ -140,7 +158,7 @@ class Solver:
 
     def flows(self, conductance):
         """The flow along each segment, from its first node to its second, with the pressures as they stand.
-        A segment left out of the solve gets the flux that would cross it; one in a part with neither a source
-        nor a held node gets none."""
+        A segment left out of the solve gets the flux that would cross it; a peeled tendril and a segment in a
+        part with neither a source nor a held node get none."""
         p = self.pressure
         return [0.0 if self.still[k] else c * (p[i] - p[j]) for k, (c, (i, j)) in enumerate(zip(conductance, self.ends))]

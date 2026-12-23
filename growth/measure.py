@@ -49,7 +49,7 @@ def measure(growth):
         segments=len(w), inside=growth.counts()[0], at_floor=growth.counts()[1], at_cap=growth.counts()[2],
         alpha=setting.alpha, kappa=setting.kappa,
         width_least=widths[0], width_median=widths[len(widths) // 2], width_greatest=widths[-1],
-        kappa_least=min(kappas), kappa_greatest=max(kappas), kappa_spread=(max(kappas) - min(kappas)) / min(kappas),
+        kappa_least=min(kappas), kappa_greatest=max(kappas), kappa_spread=(max(kappas) - min(kappas)) / setting.kappa,
         junctions=len(found), ties=sum(j["tie"] for j in found), wrong_trunk=sum(j["wrong_trunk"] for j in found),
         fourfold=sum(growth.lattice.sources.get(v, 0.0) == 0.0 and sum(setting.inside(w[k]) for k, _ in growth.lattice.inc[v]) == 4
                      for v in growth.lattice.nodes),
