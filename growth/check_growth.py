@@ -23,7 +23,7 @@ def committed(name):
 
 
 def main():
-    from growth import lattice
+    from growth import lattice, flow, rule
     rng = random.Random(5)
     assertions = []
 
@@ -45,7 +45,6 @@ def main():
     ]
 
     # the relaxation against two committed solvers: the exact elimination of Notes 04 and the relaxation of Notes 03
-    from growth import flow
     exact = committed("check_network_growth")
     notes_03 = committed("check_junctions")
     pos, edges, held = notes_03.random_network(random.Random(7))
@@ -54,14 +53,14 @@ def main():
     scale = max(abs(x) for x in relaxed_q)
 
     solver = flow.Solver(lattice.Lattice.from_edges(edges, fixed=held))
-    sweeps = solver.relax(c)
+    solver.relax(c)
     mine = solver.flows(c)
     exact_q = [c[k] * x for k, x in enumerate(exact.Network(edges, {}, held).drops(c))]
     assertions += [
         ("with fixed pressures, the relaxation agrees with the committed relaxation of Notes 03 to 1e-9",
          max(abs(a - b) for a, b in zip(mine, relaxed_q)) / scale < 1e-9),
         ("and with the exact solve of Notes 04 to 1e-9", max(abs(a - b) for a, b in zip(mine, exact_q)) / scale < 1e-9),
-        ("the held nodes kept their pressures", all(solver.pressure[v] == held[v] for v in held)),
+        ("the held nodes kept their pressures", all(solver.pressure[i] == p for i, p in solver.held.items())),
     ]
 
     sources = {edges[-5][0]: 1.0, **{edges[-k][0]: -0.25 for k in range(1, 5)}}
@@ -69,7 +68,7 @@ def main():
     exact_q = [c[k] * x for k, x in enumerate(exact.Network(edges, sources).drops(c))]
     scale = max(abs(x) for x in exact_q)
     solver = flow.Solver(net)
-    sweeps = solver.relax(c)
+    solver.relax(c)
     mine = solver.flows(c)
     balance = max(abs(sum(mine[k] * (1 if net.edges[k][0] == v else -1) for k, _ in net.inc[v]) - sources.get(v, 0.0))
                   for v in net.nodes)                     # flow out of the node minus flow into it, against its source term
@@ -91,18 +90,162 @@ def main():
          refused(lambda: lattice.Lattice.from_edges(edges, sources={next(iter(held)): 1.0}, fixed=held))),
     ]
 
+    # segments left out of the solve
+    two = lattice.Lattice(2, 4, (0, 0), [((0, 3), 1.0)])
+    c = [rng.uniform(0.5, 2.0) for _ in two.edges]
+    dead = [3, 4, 5, 6, 7]                  # the bottom path, and the two rungs nearest the feed
+    live = [k not in dead for k in range(len(c))]
+    for k in dead:
+        c[k] = 1e-7 * rng.uniform(0.5, 2.0)
+    solver = flow.Solver(two)
+    sweeps = solver.relax(c, live, dead_tol=1e-11)
+    mine = solver.flows(c)
+    exact_q = [c[k] * x for k, x in enumerate(exact.lattice(2, 4, (0, 0), [((0, 3), 1.0)]).drops(c, live))]
+    scale = max(abs(x) for x in exact_q)
+    harmonic = max(abs(solver.pressure[i] - sum(c[k] * solver.pressure[j] for k, j in two.inc[i]) / sum(c[k] for k, _ in two.inc[i]))
+                   for i in (4, 5))
+    assertions += [
+        ("with every segment of one of two paths left out, the live flows agree with the exact solve of Notes 04 to 1e-9",
+         max(abs(mine[k] - exact_q[k]) for k in range(len(c)) if live[k]) / scale < 1e-9),
+        ("a segment left out, whose ends are both live, gets the flux that would cross it: the exact solve's to 1e-9",
+         abs(mine[5] - exact_q[5]) / scale < 1e-9 and abs(mine[5]) > 0.0),
+        ("a node reached only through segments left out gets the conductance-weighted mean of its neighbours, to 1e-9 when asked for 1e-11",
+         harmonic < 1e-9),
+        ("the solve took fewer than 2000 sweeps", sweeps < 2000),
+    ]
+    lone = lattice.Lattice(3, 4, (1, 0), [((0, 3), 0.5), ((2, 3), 0.5)])
+    c = [rng.uniform(0.5, 2.0) for _ in lone.edges]
+    live = [tuple(sorted(lone.edges[k])) not in {(0, 1), (0, 4)} for k in range(len(c))]      # the first node is joined to the rest by nothing live
+    solver = flow.Solver(lone)
+    sweeps = solver.relax(c, live)
+    mine, exact_q = solver.flows(c), [c[k] * x for k, x in enumerate(exact.lattice(3, 4, (1, 0), [((0, 3), 0.5), ((2, 3), 0.5)]).drops(c, live))]
+    scale = max(abs(x) for x in exact_q)
+    assertions += [
+        ("when the first node is joined to the rest by nothing live, the level is fixed elsewhere: the solve converges",
+         sweeps < 2000),
+        ("and the live flows still agree with the exact solve to 1e-9", max(abs(mine[k] - exact_q[k]) for k in range(len(c)) if live[k]) / scale < 1e-9),
+        ("a drain that no live segment joins to the feed is refused",
+         refused(lambda: flow.Solver(lattice.Lattice(1, 4, (0, 0), [((0, 3), 1.0)])).relax([0.5, 1e-7, 0.5], [True, False, True]), flow.Infeasible)),
+        ("a live part with neither a source nor a held node carries no flow", loop_flows()),
+        ("a solve that cannot converge in the sweeps allowed raises instead of returning",
+         refused(lambda: flow.Solver(lattice.Lattice(6, 8, (3, 0), [((0, 7), 1.0)])).relax([0.5] * 82, max_sweeps=1), RuntimeError)),
+    ]
+
+    # the rule: against the committed functions of Notes 04, and the total cost as a Lyapunov function
+    plain, tube = rule.Setting.named("plain"), rule.Setting.named("tube-like")
+    rest = lambda s: (1.0 / s.kappa) ** (1.0 / s.alpha)
+    assertions += [
+        ("the plain setting predicts exponent 1 and kappa 1.25, so its cost coefficient is 0.78125",
+         plain.alpha == 1.0 and plain.kappa == 1.25 and plain.lam == 0.78125),
+        ("the tube-like setting predicts exponent 3 and kappa 1.953125", tube.alpha == 3.0 and abs(tube.kappa - 1.953125) < 1e-15),
+        ("in both, a segment carrying the whole inflow comes to rest at width 0.8, below the cap",
+         abs(rest(plain) - 0.8) < 1e-12 and abs(rest(tube) - 0.8) < 1e-12),
+        ("a segment at the floor changes the total cost by less than 1e-14, by its material or by the shunt it gives",
+         all(max(s.material(s.floor), 0.5 * s.floor ** s.gamma * s.kappa ** 2) < 1e-14 for s in (plain, tube))),
+        ("a setting with a non-positive exponent is refused", refused(lambda: rule.Setting(0.0, 1.0, 1.0))),
+        ("a setting with no name is refused", refused(lambda: rule.Setting.named("murray"))),
+    ]
+
+    net = exact.lattice(3, 4, (1, 0), [((0, 3), 0.5), ((2, 3), 0.5)])
+    w = [rng.uniform(0.5, 0.9) for _ in grid.edges]
+    q, s, f = exact.prescribed(w, net, plain.gamma, plain.beta, plain.lam)
+    g = rule.Growth(grid, plain, w, step=0.01)
+    assertions += [
+        ("flows, signals and the total cost agree with the committed functions of Notes 04 to 1e-9",
+         max(abs(a - b) for a, b in zip(g.flows, q)) / max(abs(x) for x in q) < 1e-9
+         and max(abs(a - b) for a, b in zip(g.signals, s)) / max(abs(x) for x in s) < 1e-9
+         and abs(g.cost - f) / abs(f) < 1e-9),
+        ("initial widths outside the box are refused", refused(lambda: rule.Growth(grid, plain, [0.5] * 16 + [2.0]))),
+    ]
+    wanted = [(plain.gamma * x * x / (2.0 * plain.lam * plain.beta)) ** (1.0 / (plain.gamma + plain.beta)) for x in q]
+    assertions.append(("the width each segment wants is where its own signal vanishes at its present flow",
+                       max(abs(plain.signal(t, x)) for t, x in zip(wanted, q)) < 1e-9 * max(abs(x) for x in s)))
+    for share in (1e-3, 0.1, 0.5):
+        g = rule.Growth(grid, plain, w, step=share)
+        before = g.cost
+        g.advance()
+        assertions.append(("one step taking each segment %g of the way to the width it wants lowers the total cost" % share, g.cost < before))
+    g = rule.Growth(grid, plain, w, step=1e-3)
+    before = g.cost
+    g.advance()
+    move = sum(x * (t - u) for x, t, u in zip(s, wanted, w))
+    assertions.append(("a small step lowers the cost by the first-order amount, the signals times the moves, to one percent",
+                       abs((before - g.cost) - 1e-3 * move) < 1e-2 * move))
+
+    path = lattice.Lattice(1, 4, (0, 0), [((0, 3), 1.0)])
+    unguarded = rule.Growth(path, plain, [0.75] * 3, step=5.0)
+    trial = unguarded.solve([plain.clip(u + 5.0 * (t - u)) for u, t in zip(unguarded.widths, unguarded.wanted())])[2]
+    g = rule.Growth(path, plain, [0.75] * 3, step=5.0)
+    before = g.cost
+    g.advance()
+    assertions += [
+        ("a step taking each segment five times the way to the width it wants would raise the cost: the guard has something to refuse",
+         trial > before),
+        ("the step is then halved until the cost does not rise", g.halvings >= 1 and g.cost <= before),
+        ("and no width left the box", all(plain.floor <= u <= plain.cap for u in g.widths)),
+    ]
+
+    w0 = rule.initial(grid, 1)
+    at_rest = {}
+    for setting, name in ((plain, "plain"), (tube, "tube-like")):
+        g = rule.Growth(grid, setting, w0, step=0.5)
+        rows = []
+        reason = g.run(5000, 1e-8, rows)
+        rises, largest = g.rises, g.largest_rise
+        inside, dead, capped = g.counts()
+        at_rest[name] = g
+        kappas = [abs(x) / u ** setting.alpha for u, x in zip(g.widths, g.flows) if setting.inside(u)]
+        off = max([setting.signal(u, x) for u, x in zip(g.widths, g.flows) if u <= setting.floor] + [-1.0]) / (setting.lam * setting.beta)
+        under = max([-setting.signal(u, x) for u, x in zip(g.widths, g.flows) if u >= setting.cap] + [-1.0]) / (setting.lam * setting.beta)
+        assertions += [
+            ("%s setting, 3 by 4 lattice: the rule settles, every segment inside the box on the curve to 1e-8" % name,
+             reason == "settled" and g.off() <= 1e-8),
+            ("%s setting: the total cost never rose along the run beyond 1e-12 relative, nor within it by more than round-off" % name,
+             all(b[1] - a[1] <= 1e-12 * max(1.0, abs(a[1])) for a, b in zip(rows, rows[1:])) and largest <= 1e-14 * abs(g.cost)),
+            ("%s setting: every segment inside the box is on the one curve, to 1e-7 relative" % name,
+             inside > 0 and max(abs(k - setting.kappa) for k in kappas) < 1e-7 * setting.kappa),
+            ("%s setting: nothing at the floor wants to grow and nothing at the cap wants to shrink" % name, off <= 1e-6 and under <= 1e-6),
+        ]
+    settled = exact.settle(net, plain.gamma, plain.beta, plain.lam, w0)
+    # every segment stays live on this lattice, so the committed descent, with its higher floor, solves the same problem
+    assertions.append(("plain setting: the cost at rest equals what the committed descent of Notes 04 finds, to 1e-9",
+                       abs(at_rest["plain"].cost - settled["f"]) <= 1e-9 * abs(settled["f"])))
+
+    wide = lattice.Lattice(6, 8, (3, 0), [((0, 7), 0.25), ((3, 7), 0.5), ((5, 7), 0.25)])
+    for setting, name in ((plain, "plain"), (tube, "tube-like")):
+        g = rule.Growth(wide, setting, rule.initial(wide, 1), step=0.5)
+        rows = []
+        reason = g.run(150, 1e-8, rows)
+        assertions += [
+            ("%s setting, 6 by 8 lattice: the rule settles, in fewer than 2000 sweeps a step" % name,
+             reason == "settled" and g.sweeps < 2000 * g.steps),
+            ("%s setting, 6 by 8 lattice: and the total cost did not rise beyond 1e-12 relative" % name,
+             all(b[1] - a[1] <= 1e-12 * max(1.0, abs(a[1])) for a, b in zip(rows, rows[1:]))),
+        ]
+    assertions.append(("in the tube-like setting most of that lattice has died, so the solve is tested with dead segments",
+                       g.counts()[1] > 40))
+
     for name, ok in assertions:
         print(("PASS  " if ok else "FAIL  ") + name)
     print("ALL ASSERTIONS HELD" if all(ok for _, ok in assertions) else "SOME ASSERTIONS FAILED")
     return 0 if all(ok for _, ok in assertions) else 1
 
 
-def refused(call):
+def refused(call, error=ValueError):
     try:
         call()
-    except ValueError:
+    except error:
         return True
     return False
+
+
+def loop_flows():
+    """A path with a feed and a drain, and beside it a live loop with neither."""
+    from growth import flow, lattice
+    loop = lattice.Lattice.from_edges([(0, 1), (1, 2), (3, 4), (4, 5), (5, 3)], sources={0: 1.0, 2: -1.0})
+    solver = flow.Solver(loop)
+    solver.relax([0.5] * 5)
+    return max(abs(a - b) for a, b in zip(solver.flows([0.5] * 5), [1.0, 1.0, 0.0, 0.0, 0.0])) < 1e-9
 
 
 if __name__ == "__main__":
