@@ -323,6 +323,26 @@ def main():
     assertions.append(("and although 229 of its 506 segments die, its cost at rest is still the least cost there could be, kappa times 11",
                        abs(g.cost - plain.least(slanted)) <= 1e-9 and plain.least(slanted) == 13.75))
 
+    # the relaxation at that rest state against an exact solve of the same lattice with every segment live at its
+    # conductance, the floor ones included: the regularised problem whose limit the relaxation computes. A plain
+    # solve, before any floor segment is revived for its trial.
+    solver = flow.Solver(slanted)
+    c = [plain.conductance(u) for u in g.widths]
+    solver.relax(c, [u > plain.floor for u in g.widths], 1e-14)
+    drops = [x / y for x, y in zip(solver.flows(c), c)]
+    truth, level = exact_drops(slanted, g.widths, plain)
+    dead = [k for k, u in enumerate(g.widths) if u <= plain.floor]
+    feed = next(v for v, share in slanted.sources.items() if share > 0.0)
+    assertions += [
+        ("plain setting, 12 by 12 lattice with diagonals, at rest: over every live segment the relaxation's drop is that of the exact solve, to 1e-12",
+         max(abs(drops[k] - truth[k]) for k in range(len(c)) if k not in set(dead)) < 1e-12),
+        ("and over every dead segment the interpolated drop is, to 3e-9 of the largest pressure: the tolerance the interpolation was given",
+         level > 10.0 and max(abs(drops[k] - truth[k]) for k in dead) < 3e-9 * level),
+        ("so the dead segments that want to grow are the same by both: the two hanging off the feed, which lead nowhere and are dead ends",
+         [k for k in dead if abs(drops[k]) > plain.kappa] == [k for k in dead if abs(truth[k]) > plain.kappa]
+         and g.dead_ends == 2 and all(feed in slanted.edges[k] for k in dead if abs(drops[k]) > plain.kappa)),
+    ]
+
     # the mechanism, on a path with a fan of dead segments beside it: the one next to the feed wants to grow and
     # leads nowhere. By hand, the leaves take the mean of the node beside the feed and the drain, and that node
     # takes the mean of the feed and the three leaves, so it sits at 1.2 times the pressure of the drain, which
@@ -485,6 +505,27 @@ def main():
         print(("PASS  " if ok else "FAIL  ") + name)
     print("ALL ASSERTIONS HELD" if all(ok for _, ok in assertions) else "SOME ASSERTIONS FAILED")
     return 0 if all(ok for _, ok in assertions) else 1
+
+
+def exact_drops(lattice, widths, setting):
+    """The pressure drop over every segment of a lattice with every segment live at its conductance, the ones
+    at the floor included, solved exactly by the committed elimination: the regularised problem whose limit
+    the relaxation computes. Returns the drops and the largest pressure."""
+    module = committed("check_network_growth")
+    c = [setting.conductance(u) for u in widths]
+    n = len(lattice.nodes)
+    a = [[0.0] * n for _ in range(n)]
+    b = [0.0] * n
+    for v in lattice.nodes:
+        for k, u in lattice.inc[v]:
+            a[v][v] += c[k]
+            a[v][u] -= c[k]
+        b[v] = lattice.sources.get(v, 0.0)
+    feed = next(v for v, s in lattice.sources.items() if s > 0.0)
+    a[feed], b[feed] = [0.0] * n, 0.0
+    a[feed][feed] = 1.0
+    p = module.solve(a, b)
+    return [p[i] - p[j] for i, j in lattice.edges], max(abs(x) for x in p)
 
 
 def refused(call, error=ValueError):
