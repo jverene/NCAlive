@@ -7,6 +7,8 @@ Pure Python, standard library. Every linear system is solved exactly, by elimina
     inside the box is on one curve, and the junction law holds where three such segments meet.
   Proposition 14, fixed pressures: the dissipation is concave in the conductances, and the rule climbs
     dissipation minus cost.
+  Proposition 15, a setting whose cost has the exponent of its conductance: the cost at rest is kappa times
+    the reach of the network, and the flow at rest is of least total flow.
 
 Every assertion is printed with PASS or FAIL. The exit code is non-zero if one fails.
 
@@ -278,6 +280,35 @@ def summarise(net, gamma, beta, lam, state):
                 capped_wants_to_shrink=max([-s[e] for e in capped] + [0.0]) / (lam * beta * CAP ** (beta - 1.0)))
 
 
+def reach(net):
+    """Proposition 15. Each drain's share times the least number of segments from the feed to it, summed."""
+    feed = next(v for v, s in net.sources.items() if s > 0.0)
+    hops = {feed: 0}
+    frontier = [feed]
+    while frontier:
+        near = []
+        for v in frontier:
+            for _, u in net.inc[v]:
+                if u not in hops:
+                    hops[u] = hops[v] + 1
+                    near.append(u)
+        frontier = near
+    return sum(-s * hops[v] for v, s in net.sources.items() if s < 0.0)
+
+
+def against_reach(net, rng, gamma, beta, lam, state, trials=40):
+    """Proposition 15. The cost at rest against kappa times the reach of the network; the total flow at rest
+    against the reach; and, over widths drawn at random, the least total flow of all the flows the rule sees,
+    against the reach."""
+    _, kappa = curve(gamma, beta, lam)
+    far = reach(net)
+    live = [u > FLOOR for u in state["w"]]
+    least = min(sum(abs(x) for x in prescribed([rng.uniform(0.3, 1.0) for _ in net.edges], net, gamma, beta, lam)[0])
+                for _ in range(trials))
+    return dict(reach=far, least_cost=kappa * far, cost_gap=state["f"] - kappa * far,
+                flow_gap=sum(abs(x) for x, on in zip(state["q"], live) if on) - far, least_flow_gap=least - far)
+
+
 def gradient_flow(net, rng, gamma, beta, lam, trials=30):
     """Proposition 13, part 1. For random widths and a random direction: the derivative of the total cost
     along the direction; the part of it that passes through the change of the flows; the derivative at frozen
@@ -361,7 +392,8 @@ def main():
             for state in runs:
                 settled.append(dict(layout=layout, setting=name, f=state["f"], f_start=state["f_start"],
                                     rule_steps=state["rule_steps"], target_steps=state["target_steps"], worst=state["worst"],
-                                    **summarise(net, gamma, beta, lam, state)))
+                                    **summarise(net, gamma, beta, lam, state),
+                                    **(against_reach(net, random.Random(15), gamma, beta, lam, state) if gamma == beta else {})))
             for r in settled[-2:]:
                 r["gap_between_starts"] = max(abs(x - y) for x, y in zip(runs[0]["w"], runs[1]["w"]))
 
@@ -448,6 +480,14 @@ def main():
         ]
         if r["setting"] == "plain, quadratic cost":
             assertions.append((tag + ": both starts reach the same widths", r["gap_between_starts"] < 1e-6))
+        if "reach" in r:
+            assertions += [
+                ("Prop 15, %s, %s: the cost at rest is kappa times each drain's share times its least segment count from the feed, to 1e-9"
+                 % (r["setting"], r["layout"]), abs(r["cost_gap"]) < 1e-9),
+                ("Prop 15, %s, %s: and the flow at rest is of least total flow, to 1e-9" % (r["setting"], r["layout"]), abs(r["flow_gap"]) < 1e-9),
+                ("Prop 15, %s, %s: and of forty flows at random widths, none has a smaller total flow" % (r["setting"], r["layout"]),
+                 r["least_flow_gap"] >= -1e-9),
+            ]
     assertions += [
         ("Prop 13: junctions were formed, so the junction tests are not vacuous", sum(r["junctions"] for r in settled) >= 20),
         ("Prop 14: the dissipation is concave in the conductances, no midpoint below the chord", concavity["worst_violation"] < 1e-9),
