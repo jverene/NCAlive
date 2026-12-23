@@ -139,3 +139,38 @@ Three scratch runs on 2026-12-22, in code that is not in the repository. They ar
 3. **A 12 by 12 lattice, one feed, three drains, floor $10^{-4}$.** With $\gamma = \beta = 2$, which predicts an exponent of 2: 195 edges above the floor, $\kappa$ equal to 0.447214 on all of them, and 32 interior junctions. The widest was the trunk at every one, with the flow signs agreeing, and the largest residual was $6 \times 10^{-4}$. The total cost never rose. With the tube-like setting and the same $\lambda$, the conduits sat at the cap, $\kappa$ lay between 0.333 and 0.334 against a predicted 0.316, and there was no interior junction. Each run took about 26 minutes in pure Python.
 
 What these runs say for the plan: the per-segment curve holds at equilibrium under prescribed flows; the junction law holds where there are junctions; the cost coefficient has to keep the equilibrium below the cap; and the pressure solve needs a floor and a faster method than a full relaxation at every step.
+
+## Plan of work, in commits
+
+Notes first, so that the simulation has something to test.
+
+1. `NOTES-04`: title and purpose.
+2. Setup: prescribed flows, the rule.
+3. Proposition 13, statement.
+4. Proposition 13, proof.
+5. What it does not say.
+6. Fixed pressures: the concave function the rule climbs, stated and proved.
+7. `theory/check_network_growth.py`: convexity and the envelope derivative on random networks.
+8. The same script: the curve at equilibrium, by settling the rule numerically.
+9. The same script: the junction law at equilibrium, with known flows.
+10. The same script: the fixed-pressure case.
+11. Notes 04: check results.
+12. Notes 04: open targets.
+
+Then the simulation, one piece at a time.
+
+13. `growth/lattice.py`: the lattice, edges, feed and drains. With a check.
+14. `growth/flow.py`: the pressure solve with prescribed flows, warm start, conjugate gradients. With a check against the committed relaxation on a fixed-pressure problem.
+15. `growth/rule.py`: one step, the floor and the cap. With a check that $F$ does not rise.
+16. `growth/measure.py`: $\kappa$ per edge, junctions, residuals. With a check on a network built to lie on a curve.
+17. `growth/origin.py`: the origin tag and the summary writer. With a check that a run without one is refused.
+18. `growth/cloud.py`: the figure, as SVG with the standard library.
+19. `growth/run.py`: the command line.
+20. One run, plain setting, one layout. Numbers into Notes 04.
+21. The tube-like setting on the same layout.
+22. A second and a third layout.
+23. Several seeds for one layout.
+24. The fixed-pressure setting.
+25. A side-by-side figure with the two mesentery clouds, by a script that reads both.
+26. `docs/RECORD.md`: the phase's entry, with anything that went wrong.
+27. `theory/README.md` and `README.md`: updated.
