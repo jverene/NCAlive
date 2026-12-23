@@ -32,8 +32,9 @@ def main():
     diagonal = lattice.Lattice(3, 4, (1, 0), [((0, 3), 0.5), ((2, 3), 0.5)], diagonals=True)
     assertions += [
         ("a 3 by 4 lattice has 12 nodes and 17 segments", len(grid.nodes) == 12 and len(grid.edges) == 17),
-        ("with diagonals it has 41 segments, 24 of them of length sqrt 2", len(diagonal.edges) == 41 and len(diagonal.lengths) == 41
-         and sum(abs(x - math.sqrt(2.0)) < 1e-12 for x in diagonal.lengths) == 24),
+        ("with diagonals it has 29 segments, the 12 diagonal ones of length sqrt 2",
+         len(diagonal.edges) == 29 and sum(abs(x - math.sqrt(2.0)) < 1e-12 for x in diagonal.lengths) == 12
+         and sum(x == 1.0 for x in diagonal.lengths) == 17),
         ("every node is joined to something, and no segment joins a node to itself",
          all(grid.inc[v] for v in grid.nodes) and all(a != b for a, b in grid.edges)),
         ("the source terms sum to zero: the feed gives one unit and the drains take it",
