@@ -69,6 +69,9 @@ def main(argv=None):
         print("%s, %d runs:" % (setting, len(mine)))
         print("  predicted kappa %.9f; kappa over every segment inside the box, least %.9f and greatest %.9f" % (
             mine[0]["summary"]["kappa"], min(r["summary"]["kappa_least"] for r in mine), max(r["summary"]["kappa_greatest"] for r in mine)))
+        if min(r["summary"]["least_cost"] for r in mine) > 0.0:
+            print("  the least cost there could be, kappa times each drain's share times its least segment count from the feed (Notes 04, Proposition 15): "
+                  "the costs at rest are above it by at most %.1e" % max(r["summary"]["cost"] - r["summary"]["least_cost"] for r in mine))
         print("  largest deviation from the curve %.1e; largest junction residual %.1e; ties %d; another segment than the widest as trunk %d" % (
             max(r["summary"]["off_curve"] for r in mine), max(r["summary"]["residual_worst"] for r in mine),
             sum(r["summary"]["ties"] for r in mine), sum(r["summary"]["wrong_trunk"] for r in mine)))

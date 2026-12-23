@@ -75,6 +75,15 @@ class Setting:
     def signal(self, w, q):
         return self.gamma * q * q / (2.0 * w ** (self.gamma + 1.0)) - self.lam * self.beta * w ** (self.beta - 1.0)
 
+    def least(self, lattice):
+        """The least total cost on a lattice with one feed, when the cost has the exponent of the conductance.
+        Segment by segment, q^2 / (2 w^gamma) + lam w^gamma is at least kappa |q|, with equality on the curve.
+        So the cost is at least kappa times the total flow, and that is at least each drain's share times the
+        least number of segments from the feed to it (Notes 04, Proposition 15). Nought when the two exponents
+        differ, or when the lattice has not one feed: then no such number is known."""
+        reach = lattice.reach()
+        return self.kappa * reach if self.beta == self.gamma and reach is not None else 0.0
+
     def clip(self, w):
         return min(max(w, self.floor), self.cap)
 

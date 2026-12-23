@@ -66,6 +66,24 @@ class Lattice:
         """Position for drawing, with y upward: column, then row counted from the bottom."""
         return v % self.cols, self.rows - 1 - v // self.cols
 
+    def reach(self):
+        """Each drain's share times the least number of segments from the feed to it, summed over the drains.
+        None without exactly one feed."""
+        feeds = [v for v, s in self.sources.items() if s > 0.0]
+        if len(feeds) != 1:
+            return None
+        hops = {feeds[0]: 0}
+        frontier = [feeds[0]]
+        while frontier:
+            near = []
+            for v in frontier:
+                for _, u in self.inc[v]:
+                    if u not in hops:
+                        hops[u] = hops[v] + 1
+                        near.append(u)
+            frontier = near
+        return sum(-s * hops[v] for v, s in self.sources.items() if s < 0.0)
+
     def describe(self):
         if self.rows is None:
             return "%d nodes and %d segments" % (len(self.nodes), len(self.edges))

@@ -47,7 +47,7 @@ def measure(growth):
     scale = setting.lam * setting.beta
     return dict(
         segments=len(w), inside=growth.counts()[0], at_floor=growth.counts()[1], at_cap=growth.counts()[2],
-        dead_ends=growth.dead_ends,
+        dead_ends=growth.dead_ends, least_cost=setting.least(growth.lattice),
         alpha=setting.alpha, kappa=setting.kappa,
         width_least=widths[0], width_median=widths[len(widths) // 2], width_greatest=widths[-1],
         kappa_least=min(kappas), kappa_greatest=max(kappas), kappa_spread=(max(kappas) - min(kappas)) / setting.kappa,
