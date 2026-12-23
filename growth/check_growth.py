@@ -281,6 +281,38 @@ def main():
     assertions.append(("in the tube-like setting most of that lattice has died, so the solve is tested with dead segments",
                        g.counts()[1] > 40))
 
+    # the nudges of a run, on the rest state of the tube-like setting on that lattice
+    from growth import run as driver
+    nudged = driver.nudge(g, 2, 0.05)
+    moved = rule.nudged(g.widths, tube, 0.05, driver.rule.NUDGE_SEED)
+    assertions += [
+        ("the rest state in the tube-like setting is nudged twice, by 0.05 up or down at random on every segment, and the rule settles both times, with no rise of the cost",
+         len(nudged) == 2 and all(n["stopped_because"] == "every segment inside the box is on the curve" and n["rose"] == 0.0 for n in nudged)),
+        ("and comes back to the same live segments, at a cost no lower than the cost at rest beyond 1e-9",
+         all(n["same_segments"] for n in nudged) and max(g.cost - n["cost"] for n in nudged) < 1e-9),
+        ("a nudge moves every segment by 0.05 unless the box stops it, keeps it in the box, and repeats from its seed",
+         all(tube.floor <= u <= tube.cap and any(abs(u - v) < 1e-12 for v in (tube.clip(w + 0.05), tube.clip(w - 0.05)))
+             for u, w in zip(moved, g.widths)) and moved == rule.nudged(g.widths, tube, 0.05, driver.rule.NUDGE_SEED) and moved != g.widths),
+    ]
+
+    # the saddle of two parallel segments, in the tube-like setting. A start with its symmetry rests there at once,
+    # on the curve: the stopping rule cannot tell it from a minimum. A nudge can.
+    pair = lattice.Lattice.from_edges([(0, 1), (0, 1)], sources={0: 1.0, 1: -1.0})
+    even = (0.5 / tube.kappa) ** (1.0 / tube.alpha)          # each carries half the inflow, on the curve
+    saddle = rule.Growth(pair, tube, [even, even], step=0.5)
+    take = lambda signs: rule.Growth(pair, tube, [tube.clip(even + sign * 0.05) for sign in signs], step=0.5)
+    apart, together = [take((1, -1)), take((-1, 1))], [take((1, 1)), take((-1, -1))]
+    for h in apart + together:
+        h.run(1000, 1e-8)
+    assertions += [
+        ("two parallel segments started equal, in the tube-like setting, rest at once on the curve: at the saddle, which the stopping rule cannot see",
+         saddle.off() < 1e-12 and saddle.run(100, 1e-8) == "every segment inside the box is on the curve" and saddle.steps == 0),
+        ("nudged apart, they fall to one segment carrying everything, at a lower cost",
+         all(h.cost < saddle.cost - 1e-6 and min(h.widths) == tube.floor and abs(max(h.widths) - 0.8) < 1e-6 for h in apart)),
+        ("nudged together, they come back to the saddle",
+         all(abs(h.cost - saddle.cost) < 1e-9 and abs(h.widths[0] - h.widths[1]) < 1e-9 for h in together)),
+    ]
+
     # the lattice with diagonals, where segments at the floor next to the feed want to grow but lead nowhere
     slanted = lattice.layout("twelve-drains", diagonals=True)
     g = rule.Growth(slanted, plain, rule.initial(slanted, 1), step=0.5)
@@ -407,6 +439,12 @@ def main():
             again = command.main(["tube-like", "twelve-drains", "1", "--run", "from-the-command-line"])
         assertions += [
             ("the command line grows a run and writes it", first == 0 and origin.read(written)[1]["junctions"] > 0),
+            ("a tube-like run is nudged twice from its rest state, and the rule settles both times",
+             len(origin.read(written)[1]["nudges"]) == 2
+             and all(n["stopped_because"] == "every segment inside the box is on the curve" for n in origin.read(written)[1]["nudges"])),
+            ("and neither nudge finds a cost below the cost at rest, beyond 1e-9", origin.read(written)[1]["nudge_fell"] < 1e-9),
+            ("and the tag says how rest states are nudged", "rest state nudged" in origin.read(written)[0]["rule"]),
+            ("a plain run is not nudged, its setting being convex", summary["nudges"] == [] and summary["nudge_fell"] == 0.0),
             ("and writes its cloud beside it", os.path.exists(os.path.join(written, "cloud.svg"))),
             ("it does not write a run over a run that is there", again == 2),
             ("a folder without a tag is refused as a run to set beside the mesentery clouds", refused(lambda: cloud.beside(home))),
@@ -428,6 +466,7 @@ def main():
              and sum(l.startswith(("plain, ", "tube-like, ")) and "runs:" in l for l in lines) == 2
              and any(l.startswith("passed over, no tag: ") for l in lines)),
             ("a pattern picks the runs whose path holds it", [r["setting"] for r in table.collect(home, ("tube-like",))[0]] == ["tube-like"]),
+            ("and the block of the tube-like setting says what the nudges came to", sum(l.startswith("  rest states nudged") for l in lines) == 1),
         ]
         if all(os.path.exists(os.path.join(cloud.ROOT, "data", "secomb-networks", name)) for name, _ in cloud.MESENTERY):
             counts = [len(cloud.real(name)) for name, _ in cloud.MESENTERY]
