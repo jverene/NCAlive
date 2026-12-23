@@ -12,7 +12,7 @@ import os
 import subprocess
 import time
 
-from growth import lattice, measure
+from growth import lattice, measure, rule
 
 SIMULATED = "simulated: a network grown by the designed rule of Notes 04, Proposition 13"
 FILES = ("edges.csv", "junctions.csv", "trace.csv", "summary.json", "origin.json")
@@ -46,7 +46,9 @@ def tag(name, setting, layout_name, seed, low=0.3, high=0.7, step=0.5, rise_tol=
         "rule": {"step": step, "step halved while it would raise the cost by more than": rise_tol,
                  "pressures solved until no flow changes by more than": pressure_tol,
                  "run stopped when": "every segment inside the box is on the curve to %g relative, "
-                                     "or no segment moves, or %d steps are taken" % (curve_tol, max_steps)},
+                                     "or no segment moves, or %d steps are taken" % (curve_tol, max_steps),
+                 "rest state nudged": "in these settings, count times by size up or down at random on every segment, "
+                                      "and the rule taken on from there: %s" % {n: dict(p) for n, p in sorted(rule.NUDGES.items())}},
         "lattice": {"rows": spec["rows"], "cols": spec["cols"], "shape": lattice.layout(layout_name, diagonals).describe()},
         "layout": {"name": layout_name, "feed": list(spec["feed"]),
                    "drains": [[cell[0], cell[1], share] for cell, share in spec["drains"]]},
@@ -65,9 +67,11 @@ def place(root, name, layout_name, run):
     return path
 
 
-def write(path, origin, growth, rows, seconds):
+def write(path, origin, growth, rows, seconds, nudges=()):
     """Write the segments, the junctions, the trace and the summary of a run, and last its tag. Returns the
-    summary. A run is not written without a tag that says it is simulated."""
+    summary. A run is not written without a tag that says it is simulated. The nudges are what the rule came
+    to from the rest state of the run after it was nudged; nudge_fell is the greatest fall of their costs
+    below the cost at rest, and naught when they did not fall."""
     if origin.get("origin") != SIMULATED:
         raise ValueError("a run is not written without a tag that says it is simulated")
     if rows[-1][0] != growth.steps:
@@ -93,6 +97,7 @@ def write(path, origin, growth, rows, seconds):
     summary = dict(measure.measure(growth), steps=growth.steps, stopped_because=growth.stopped,
                    halvings=growth.halvings, rises_within_tolerance=growth.rises, largest_rise=growth.largest_rise,
                    sweeps=growth.sweeps, step_least=growth.step_least, step_final=growth.step_size,
+                   nudges=list(nudges), nudge_fell=max([0.0] + [growth.cost - n["cost"] for n in nudges]),
                    cost_at_start=rows[0][1], seconds=round(seconds, 3))
     with open(os.path.join(path, "trace.csv"), "w", newline="") as f:
         out = csv.writer(f)
