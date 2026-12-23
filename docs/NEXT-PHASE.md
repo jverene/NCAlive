@@ -184,3 +184,10 @@ Then the simulation, one piece at a time.
 - **Lattice artefacts.** Staircase paths on a square lattice. Diagonals are the first remedy, and the lattice is stated in the origin tag either way.
 - **Small flows.** Edges near the floor carry small flows that double precision resolves poorly. Every threshold is stated before the run, and the thresholds of Notes 03 are the starting point.
 - **Scope.** No training in this phase. The learned NCA needs the cell form of the environment, a training framework, and this phase's reference first.
+
+## What follows this phase
+
+1. **The learned NCA in the same environment**, with the cell form of the state. The question is the gap from the rewarded optimum, and whether it depends on the local signal: unmet demand alone, or flux. This needs PyTorch, as the PRD specifies.
+2. **`FlowEstimateV1`, when real directions are needed.** Its shear target builds Murray-like scaling into the flows it estimates, so it can label inlets and give directions but cannot test the junction law. Its program is non-commercial only, so the published method is implemented here and cited.
+3. **A distance between two clouds**, by band of trunk size, with law-abiding clouds under rounding as the null.
+4. **A rule with context-dependent signal**, as in the Secomb code, on a simulated network: whether one network then lies on more than one curve.
