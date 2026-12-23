@@ -127,17 +127,17 @@ The lattices are nearest-neighbour squares with a feed of unit inflow on the lef
 
 | Lattice | Setting | Segments inside the box, and at the floor | Interior junctions | Largest junction residual | $\kappa$, measured and predicted | Total cost | Two starts |
 |---|---|---|---|---|---|---|---|
-| 3 by 4, two drains | plain | 17, 0 | 5 | $1 \times 10^{-15}$ | 1.414213562 | 5.656854 | The same cost, widths differing by up to 0.053 |
-| | plain, quadratic cost | 17, 0 | 5 | $2 \times 10^{-15}$ | 0.632455532 | 1.460219 | The same widths to $2 \times 10^{-13}$ |
-| | tube-like | 7 and 8, 10 and 9 | 1 and 0 | $2 \times 10^{-15}$ | 2.000000000 | 18.079034 and 19.060205 | Two different trees |
-| 4 by 6, two drains | plain | 38, 0 | 11 | $2 \times 10^{-15}$ | 1.414213562 | 9.192388 | The same cost, widths differing by up to 0.046 |
-| | plain, quadratic cost | 38, 0 | 11 | $2 \times 10^{-15}$ | 0.632455532 | 2.201803 | The same widths to $5 \times 10^{-13}$ |
-| | tube-like | 11 and 13, 27 and 25 | 1 and 0 | 0 | 2.000000000 | 29.023644 and 30.985992 | Two different trees |
-| 5 by 7, three drains | plain | 48, 10 | 20 | $3 \times 10^{-15}$ | 1.414213562 | 9.899497 | The same cost, widths differing by up to 0.033 |
-| | plain, quadratic cost | 58, 0 | 14 | $2 \times 10^{-15}$ | 0.632455532 | 2.367766 | The same widths to $9 \times 10^{-14}$ |
-| | tube-like | 10, 48 | 0 | None to test | 2.000000000 | 28.739477 | The same tree |
+| 3 by 4, two drains | plain | 17, 0 | 5 | $2 \times 10^{-15}$ | 1.414213562 | 5.656854 | The same cost, widths differing by up to 0.053 |
+| | plain, quadratic cost | 17, 0 | 5 | $2 \times 10^{-15}$ | 0.632455532 | 1.460219 | The same widths to $5 \times 10^{-14}$ |
+| | tube-like | 7 and 8, 10 and 9 | 1 and 0 | $7 \times 10^{-16}$ | 2.000000000 | 18.066373 and 19.048813 | Two different trees |
+| 4 by 6, two drains | plain | 38, 0 | 11 | $4 \times 10^{-15}$ | 1.414213562 | 9.192388 | The same cost, widths differing by up to 0.046 |
+| | plain, quadratic cost | 38, 0 | 11 | $3 \times 10^{-15}$ | 0.632455532 | 2.201803 | The same widths to $8 \times 10^{-14}$ |
+| | tube-like | 11 and 13, 27 and 25 | 1 and 0 | $2 \times 10^{-16}$ | 2.000000000 | 28.989441 and 30.954321 | Two different trees |
+| 5 by 7, three drains | plain | 48, 10 | 20 | $4 \times 10^{-15}$ | 1.414213562 | 9.899495 | The same cost, widths differing by up to 0.033 |
+| | plain, quadratic cost | 58, 0 | 14 | $5 \times 10^{-15}$ | 0.632455532 | 2.367766 | The same widths to $1 \times 10^{-15}$ |
+| | tube-like | 10, 48 | 0 | None to test | 2.000000000 | 28.678579 | The same tree |
 
-- In every run the largest signal on a segment inside the box was below $10^{-12}$, relative to $\lambda\beta$. $\kappa$ was the same on every segment inside the box to nine decimals, and equal to the predicted value. At every junction the widest segment was the trunk, with the signs of the flows agreeing, and there was no tie. No segment at the floor wanted to grow. No run had a segment at the cap.
+- In every run the largest relative deviation of $\kappa_e^{2}$ from $\kappa^{2}$ on a segment inside the box was below $10^{-12}$. $\kappa$ was the same on every segment inside the box to nine decimals, and equal to the predicted value. At every junction the widest segment was the trunk, with the signs of the flows agreeing, and there was no tie. No segment at the floor wanted to grow, by more than $10^{-13}$ of the material it costs there. No run had a segment at the cap.
 - The plain setting has $\gamma = \beta = 1$ and $\lambda = 1$. The plain setting with a quadratic cost has $\gamma = 1$, $\beta = 2$ and $\lambda = 0.1$. The tube-like setting has $\gamma = 4$, $\beta = 2$ and $\lambda = 4$.
 - In the plain setting with a linear cost the two starts reached the same cost and different widths. That is the set of minima of part 5, which is not a single point when $\beta = 1$. With a quadratic cost the two starts reached the same widths.
 - In the tube-like setting two starts reached trees with different costs on two lattices, and the same tree on the third.
