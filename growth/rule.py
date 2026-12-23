@@ -15,7 +15,11 @@ A step is halved as long as it would raise F.
 The floor of the box is a width, and a segment at it takes no part in the flow problem. A segment is left
 small enough that its leaving or joining changes the total cost by less than 1e-14, through its material or
 through the shunt it gives its neighbours. The signal of a segment at the floor uses the flux that would
-cross it, found from the pressures at its ends.
+cross it, found from the pressures interpolated to its ends through the segments at the floor. A segment at
+the floor that wants to grow by that flux is then asked what it would carry if it were revived with every
+other such segment: one that would carry nothing, because it leads only to dead nodes, stays at the floor.
+Without that question such a segment alternates between the floor and a width of 1e-14 forever, at a cost
+the guard cannot see.
 """
 import math
 import random
@@ -109,17 +113,25 @@ class Growth:
         self.solver = flow.Solver(lattice)
         self.sweeps = 0
         self.widths = [float(u) for u in widths]
-        self.flows, self.signals, self.cost = self.solve(self.widths)
         self.steps = self.halvings = self.rises = 0
         self.largest_rise = 0.0
         self.stopped = None                       # why the last run stopped, once it has
+        self.dead_ends = 0                        # segments at the floor that want to grow but would carry nothing
+        self.flows, self.signals, self.cost = self.solve(self.widths)
 
     def solve(self, widths):
         """Flows, signals and the total cost at the given widths, with the pressures as they stand."""
         setting = self.setting
         conductance = [setting.conductance(u) for u in widths]
-        self.sweeps += self.solver.relax(conductance, [u > setting.floor for u in widths], self.pressure_tol)
+        live = [u > setting.floor for u in widths]
+        self.sweeps += self.solver.relax(conductance, live, self.pressure_tol)
         flows = self.solver.flows(conductance)
+        wanting = [k for k, on in enumerate(live) if not on and setting.signal(widths[k], flows[k]) > 0.0]
+        if wanting:                               # what they would carry, revived together
+            self.sweeps += self.solver.relax(conductance, [on or k in wanting for k, on in enumerate(live)], self.pressure_tol)
+            revived = self.solver.flows(conductance)
+            flows = [revived[k] if k in wanting else x for k, x in enumerate(flows)]
+        self.dead_ends = sum(flows[k] == 0.0 for k in wanting)
         return flows, [setting.signal(u, x) for u, x in zip(widths, flows)], setting.total(widths, flows)
 
     def wanted(self):
