@@ -413,7 +413,7 @@ After it would come the learned NCA in the same environment, which needs a train
 
 **What was done.** The slip was fixed, the notes corrected, the two assumptions asserted, and six rules written into `DATASETS.md` under "Keeping data apart". The assistant also saved them as a standing instruction for itself.
 
-**What was proposed after the audit.** The plain-grid growth simulation, under those rules, starting with a proof: if flows stay at their dissipation minimum and conductances follow the gradient of dissipation plus cost, then at any interior equilibrium every segment carries the same flow-to-conductance relation, so Proposition 9's law should hold across a whole network with exponent $(\gamma + \beta) / 2$. That is the network version of Proposition 12. The statement, the hypotheses and the plan are in `docs/NEXT-PHASE.md`.
+**What was proposed after the audit.** The plain-grid growth simulation, under those rules, starting with a proof: if flows stay at their dissipation minimum and conductances follow the gradient of dissipation plus cost, then at any interior equilibrium every segment carries the same flow-to-conductance relation, so Proposition 9's law should hold across a whole network with exponent $(\gamma + \beta) / 2$. That is the network version of Proposition 12. The statement, the hypotheses and the plan are in `docs/NEXT-PHASE.md`, with three scratch runs made while the plan was written. Those runs are not results and are described only there.
 
 ## The ledger of mistakes
 
@@ -493,4 +493,5 @@ One process note: a background download was started without silencing its progre
 4. What exponent would a trained NCA show, and does the gap from the rewarded optimum depend on the local signal it is given?
 5. Does a rule with context-dependent signal, as in the Secomb code, put one network on more than one curve?
 6. What does the ImageCAS-X archive give in the plane, for 800 coronary trees, once its centrelines are read?
-7. Does a flow solver in the environment break Proposition 1? A solver recomputes the whole field in one step, so influence is no longer local unless a fixed number of diffusion steps is run per NCA step.
+7. Does a flow solver in the environment break Proposition 1? Notes 01 already say that a global solver does, and that a fixed number of local relaxation steps per NCA step keeps the bound at a larger radius. The environment in `docs/NEXT-PHASE.md` solves the pressure globally at each step, which is right for a designed rule and has to be revisited for the learned NCA.
+8. Does Proposition 13 hold as stated in `docs/NEXT-PHASE.md`? Its proof is an outline. Three scratch runs agree with it under prescribed flows and show that the cost coefficient and the pressure solver need care.
