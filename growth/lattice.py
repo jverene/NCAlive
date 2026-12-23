@@ -11,8 +11,12 @@ class Lattice:
     """A rows by cols square lattice with a feed and one or more drains.
 
     feed is a cell (row, column) with unit inflow. drains is a list of ((row, column), share). With diagonals
-    set, each cell is also joined to its four diagonal neighbours, and those segments are the square root of
-    two as long. Node v sits in row v // cols and column v % cols.
+    set, each cell is also joined to its four diagonal neighbours. Node v sits in row v // cols and column
+    v % cols.
+
+    Every segment is of unit length in the flow problem and in the cost, a diagonal one as well: the setup of
+    Notes 04 gives a conductance w^gamma and a cost lam w^beta for a segment, with no length. The lengths are
+    kept for a later environment that has them, and nothing uses them.
     """
 
     def __init__(self, rows, cols, feed, drains, diagonals=False):
