@@ -1,6 +1,6 @@
 # Theory notes: index
 
-Three notes hold twelve propositions. Each proposition has a statement, a proof, a plain reading, and a brute-force check or a reason for having none. This page indexes them so that a reader can find a result, its hypotheses and its limits without reading the notes in order.
+Four notes hold fourteen propositions. Each proposition has a statement, a proof, a plain reading, and a brute-force check or a reason for having none. This page indexes them so that a reader can find a result, its hypotheses and its limits without reading the notes in order.
 
 ## How to read the index
 
@@ -24,14 +24,17 @@ Three notes hold twelve propositions. Each proposition has a statement, a proof,
 | 9 | 03 | The link and conservation, on any network | The widest segment is the trunk, there is no tie, and $x^{\alpha} + y^{\alpha} = 1$ | `check_junctions.py`: 20 random networks with loops, 35 junctions; 2,642 circulations all raised dissipation | Junctions carrying under 1% of the largest flow are left out as unresolvable |
 | 10 | 03 | The link | Every junction is a point of the plane, and $\alpha \le \ln 2 / (-\ln y)$, with equality exactly when $x = y$ | `check_junctions.py`: 500 random junctions | A bound built into the coordinates. A summary of exponents in bands of $y$ can report the bound as if it were a finding |
 | 11 | 03 | Independent errors of standard deviation $\sigma$ on each radius | $\operatorname{Var}(u)$ for the residual, and a calibrated rejection | `check_junctions.py`: mean calibrated residual 195 and 1.7 million on the two mesentery networks | Needs the noise model of each file. The mesentery files are rounded on different grids |
-| 12 | 03 | One segment, its flow held fixed | The exponent is $-(r\,\partial H/\partial r)/(q\,\partial H/\partial q)$. A shear set point gives 3, the gradient of work $(\gamma + \beta)/2$, a drifting set point $3 + \beta$ | `check_junctions.py`: six growth rules settled numerically and compared with the formula | The flow is held fixed. The network version, where every flow moves with every radius, is planned |
+| 12 | 03 | One segment, its flow held fixed | The exponent is $-(r\,\partial H/\partial r)/(q\,\partial H/\partial q)$. A shear set point gives 3, the gradient of work $(\gamma + \beta)/2$, a drifting set point $3 + \beta$ | `check_junctions.py`: six growth rules settled numerically and compared with the formula | The flow is held fixed. The network version is Proposition 13 |
+| 13 | [04](NOTES-04-network-growth.md) | The rule of Proposition 12 on every segment, prescribed flows, widths on a box | The rule is a gradient flow of dissipation plus cost. Every segment inside the box is on one curve at a minimum, with exponent $(\gamma + \beta)/2$, so the junction law holds across the network. The plain setting is convex. When $\beta < \gamma$, two parallel segments make a saddle | `check_network_growth.py`: the derivative by finite differences, convexity over 40 pairs, the parallel saddle, and 18 settled runs on three lattices with exact solves | Says nothing about a trained NCA or about a cell variable. The rest state is unique only in the plain setting with a cost of degree above one |
+| 14 | 04 | Fixed pressures at some nodes, the rule written in the conductances | The dissipation is concave in the conductances, and the rule climbs dissipation minus cost. A stationary point is on the same curve, and a global maximum when the cost is convex | `check_network_growth.py`: concavity over 30 pairs, the derivative, small steps raising the function, and one tube in series with a resistor at its closed-form rest point | A different landscape from prescribed flows. Not concave when the cost is concave in the conductance, as in the tube-like setting |
 
 ## Running the checks
 
 ```
-python3 theory/check_propositions.py     # 12 assertions, about 3 seconds
-python3 theory/check_identification.py  # 19 assertions, about 1 second
-python3 theory/check_junctions.py        # 26 assertions, about 2 seconds; reads the two Secomb mesentery files
+python3 theory/check_propositions.py       # 12 assertions, about 3 seconds
+python3 theory/check_identification.py    # 19 assertions, about 1 second
+python3 theory/check_junctions.py          # 26 assertions, about 2 seconds; reads the two Secomb mesentery files
+python3 theory/check_network_growth.py     # 123 assertions, about 2 seconds; imports check_junctions.py
 ```
 
 Pure Python 3.12, standard library only. `check_junctions.py` needs the downloaded Secomb network files, which `python3 scripts/download.py secomb-networks` fetches.
@@ -39,10 +42,13 @@ Pure Python 3.12, standard library only. `check_junctions.py` needs the download
 ## What the notes are and are not
 
 - They are the seed of preprints, one per note, written to be cited from the main experiment papers.
-- They were reviewed four times by a second model, whose points are incorporated and named where they matter. They have not been through peer review.
+- Notes 01 to 03 were reviewed four times by a second model, whose points are incorporated and named where they matter. Notes 04 has been checked by its script and read by nobody else. None of them has been through peer review.
 - That Murray's law fails with a single exponent in microvascular networks is published work by Pries, Secomb and co-workers. Notes 03 says so and does not claim it.
 - The history, including every mistake and correction, is in `docs/RECORD.md`.
 
-## What is planned
+## What is not here yet
 
-- **Notes 04, growth of a whole network.** A proposition that at any interior equilibrium of a network grown by the gradient of dissipation plus cost, every segment lies on one flow-to-radius curve with exponent $(\gamma + \beta)/2$. The statement, hypotheses and plan are in `docs/NEXT-PHASE.md`. It is not yet written or checked.
+- **The simulation that Notes 04 prepares.** A network grown from demand by the designed rule, on a lattice, in a plain and a tube-like setting, with its cloud of junctions set beside the mesentery clouds. The plan is `docs/NEXT-PHASE.md`.
+- **The learned NCA.** Notes 01 give what holds for any NCA with alive masking. Nothing here says what a trained rule does.
+- **A distance between two clouds** of junctions.
+- **The response-field proposal** the owner brought, which is assessed in `docs/RECORD.md` and not developed here.
