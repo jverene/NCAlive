@@ -105,3 +105,48 @@ The middle term is $\sum_v h_v (Bq)_v$. It vanishes: the net flow is zero at eve
 3. **The boundary condition is part of the environment.** Demand as a prescribed flow and demand as a fixed pressure give the same curve at rest and different landscapes. The plan starts with prescribed flows.
 4. **The start matters in the tube-like setting.** Two starts can reach different trees with different costs. A simulation records its seed and is repeated from several starts.
 5. **A cost coefficient that keeps the rest state below the cap.** A segment at the cap is not on the curve, and the law holds only at junctions whose three segments are all strictly inside the box.
+
+## Check results
+
+`python3 theory/check_network_growth.py` ran on 2026-12-23 and all 123 assertions held. It takes about two seconds. It imports the committed check of Notes 03, for its random networks with loops and for its relaxation.
+
+Every linear system is solved exactly, by elimination, so that the check measures the statements and not the convergence of a solver. To take the rule to a rest state, the script first follows it in Euler steps, each halved until the cost falls. Then it takes damped steps toward the width each segment would want at its present flow, which would be exact in one step on a tree. A segment whose conductance has fallen to $10^{-7}$ is left out of the flow solve. The width at which that happens is the floor of the box.
+
+| Check | Result |
+|---|---|
+| Exact solve | Agrees with the committed relaxation on a random network with loops and fixed pressures, to $8 \times 10^{-14}$ of the largest flow. Conserves the prescribed flow at every node, to round-off |
+| Proposition 13, part 1. Thirty random widths and directions on a network with loops | Derivative of the total cost against the derivative at frozen flows: $9 \times 10^{-10}$ in the plain setting and $7 \times 10^{-9}$ in the tube-like one, relative. The part that passes through the change of the flows: $10^{-10}$. The flows do change along the directions. A small step of the rule lowered the cost in 30 of 30 trials, in both settings |
+| Proposition 13, part 5. Forty pairs of widths on the same network | No midpoint above the chord. All 40 strictly below |
+| Proposition 13, part 6. Two parallel segments | The symmetric point is stationary to round-off. Second derivative along the direction in which one grows and the other shrinks: $-2 \times 10^{-9}$ against 0 for $\gamma = \beta = 1$; 1.200 against 1.200 for $\gamma = 1$ and $\beta = 2$; $1 \times 10^{-6}$ against 0 for $\gamma = \beta = 2$; $-31.9997$ against $-32$ in the tube-like setting, where the cost falls on both sides of the point |
+| Proposition 13, parts 2 and 3. Eighteen runs on three lattices, from two starts each | The table below |
+| Proposition 14, part 1. Thirty pairs of conductances with fixed pressures | No midpoint below the chord. All 30 strictly above. Derivative against half the squared drop: $10^{-10}$ |
+| Proposition 14, part 2 | A small step of the rule raised dissipation minus cost in 30 of 30 trials |
+| Proposition 14, example | A tube in series with a resistor of unit conductance, with $\lambda = 0.1$: the rest conductance 1.236068 from the closed form is reached to $10^{-11}$, and the drop across the tube is 0.447214 against $\sqrt{2 \lambda} = 0.447214$ |
+
+The lattices are nearest-neighbour squares with a feed of unit inflow on the left and drains on the right. A junction is a node without a source where exactly three segments above the floor meet, none of them at the cap.
+
+| Lattice | Setting | Segments inside the box, and at the floor | Interior junctions | Largest junction residual | $\kappa$, measured and predicted | Total cost | Two starts |
+|---|---|---|---|---|---|---|---|
+| 3 by 4, two drains | plain | 17, 0 | 5 | $1 \times 10^{-15}$ | 1.414213562 | 5.656854 | The same cost, widths differing by up to 0.053 |
+| | plain, quadratic cost | 17, 0 | 5 | $2 \times 10^{-15}$ | 0.632455532 | 1.460219 | The same widths to $2 \times 10^{-13}$ |
+| | tube-like | 7 and 8, 10 and 9 | 1 and 0 | $2 \times 10^{-15}$ | 2.000000000 | 18.079034 and 19.060205 | Two different trees |
+| 4 by 6, two drains | plain | 38, 0 | 11 | $2 \times 10^{-15}$ | 1.414213562 | 9.192388 | The same cost, widths differing by up to 0.046 |
+| | plain, quadratic cost | 38, 0 | 11 | $2 \times 10^{-15}$ | 0.632455532 | 2.201803 | The same widths to $5 \times 10^{-13}$ |
+| | tube-like | 11 and 13, 27 and 25 | 1 and 0 | 0 | 2.000000000 | 29.023644 and 30.985992 | Two different trees |
+| 5 by 7, three drains | plain | 48, 10 | 20 | $3 \times 10^{-15}$ | 1.414213562 | 9.899497 | The same cost, widths differing by up to 0.033 |
+| | plain, quadratic cost | 58, 0 | 14 | $2 \times 10^{-15}$ | 0.632455532 | 2.367766 | The same widths to $9 \times 10^{-14}$ |
+| | tube-like | 10, 48 | 0 | None to test | 2.000000000 | 28.739477 | The same tree |
+
+- In every run the largest signal on a segment inside the box was below $10^{-12}$, relative to $\lambda\beta$. $\kappa$ was the same on every segment inside the box to nine decimals, and equal to the predicted value. At every junction the widest segment was the trunk, with the signs of the flows agreeing, and there was no tie. No segment at the floor wanted to grow. No run had a segment at the cap.
+- The plain setting has $\gamma = \beta = 1$ and $\lambda = 1$. The plain setting with a quadratic cost has $\gamma = 1$, $\beta = 2$ and $\lambda = 0.1$. The tube-like setting has $\gamma = 4$, $\beta = 2$ and $\lambda = 4$.
+- In the plain setting with a linear cost the two starts reached the same cost and different widths. That is the set of minima of part 5, which is not a single point when $\beta = 1$. With a quadratic cost the two starts reached the same widths.
+- In the tube-like setting two starts reached trees with different costs on two lattices, and the same tree on the third.
+- The tube-like rest states are trees of 7 to 13 segments, on lattices of 17 to 58. The plain rest states keep the whole lattice alive, except for ten segments on the largest.
+
+Faults in the first runs of the script. All were in the tests, and none in the statements.
+
+- The feed node of the random network was read from the wrong edge. Its inflow was missing, the source terms did not sum to zero, and the node taken as the pressure reference supplied the difference. No assertion noticed.
+- The conservation test had its sign against the solver's convention, in which a positive source term is flow that leaves the node.
+- A segment at the floor was treated as live by the solve and as dead by the report. The leak through it left a residual of $2 \times 10^{-7}$ at a junction.
+- A step scaled like Newton's method stalled on thin segments. A refinement that never moved the segments at the floor stalled when such a segment wanted to grow. Near a rest state the change in the cost falls below round-off, so the last steps are judged by the signal.
+- A count of steps was advanced twice per step.
