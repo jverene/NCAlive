@@ -82,3 +82,16 @@ Fixed pressures are not abandoned. By the Dirichlet principle the dissipation is
 - **State.** One conductance $c_e$ per edge, between a floor $\varepsilon$ and a cap of 1. The floor is the background leak of the first experiment: it makes the flow problem solvable from the first step and keeps unused segments at a small conductance instead of zero.
 - **Boundary.** Inflow 1 at the feed. Outflows $d_i$ at the drains with $\sum_i d_i = 1$.
 - **Width.** $r_e = c_e^{1/\gamma}$.
+
+## Two settings with the same demand
+
+The same lattice, layout and demand in both. Only the physics changes.
+
+| Setting | Conductance | Cost | Predicted exponent | Predicted $\kappa$ | In words |
+|---|---|---|---|---|---|
+| Plain | $c = r$ | $K = \lambda r$ | 1 | $\sqrt{2 \lambda}$ | the trunk is as wide as its branches together |
+| Tube-like | $c = r^{4}$ | $K = \lambda r^{2}$ | 3 | $\sqrt{\lambda}$ | Murray's law |
+
+**The cost coefficient.** It must place the equilibrium below the cap. The segment that carries the whole inflow $Q$ has radius $(Q / \kappa)^{1/\alpha}$ at equilibrium. Choose $\lambda$ so that this radius is at most 0.8. The tube-like setting of the scratch run below was run without this rule and its conduits sat at the cap.
+
+If the two clouds come out on their two predicted curves, that is the first result: the physics sets the exponent, before learning enters at all.
