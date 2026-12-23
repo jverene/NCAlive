@@ -9,3 +9,11 @@ This is the plan for the first growth simulation, written before any of it is bu
 - Proposition 13 is stated as planned. Its proof is to be written into a fourth note, `theory/NOTES-04`, and checked by a committed script.
 - Three scratch runs were made to make sure the plan can work. They are described under "Evidence that the plan can work". They are not results and no number from them is to be quoted as one.
 - The owner has not yet said to start.
+
+## The question this phase answers
+
+Proposition 12 of Notes 03 says what exponent one segment gets from its growth signal, with the segment's flow held fixed. In a growing network every flow moves with every radius. So the question is:
+
+**Does a whole network, grown from demand by one local rule, land on one curve, with the exponent that the physics of the environment predicts?**
+
+If it does, two things follow. The physics of the environment sets the exponent before learning enters at all. And the simulation gives the reference that a trained NCA is then measured against. If it does not, the network version of Proposition 12 needs other hypotheses, and it is better to know that before any training.
