@@ -150,3 +150,13 @@ Faults in the first runs of the script. All were in the tests, and none in the s
 - A segment at the floor was treated as live by the solve and as dead by the report. The leak through it left a residual of $2 \times 10^{-7}$ at a junction.
 - A step scaled like Newton's method stalled on thin segments. A refinement that never moved the segments at the floor stalled when such a segment wanted to grow. Near a rest state the change in the cost falls below round-off, so the last steps are judged by the signal.
 - A count of steps was advanced twice per step.
+
+## Open targets
+
+1. **Whether every rest state in the tube-like setting is a tree.** The runs found trees, and the parallel example shows one of two parallel segments dying. A proof for a general network is open.
+2. **The cell form of the state.** The NCA's width will belong to a cell. Its reference cloud is to be measured by running the same rule in that environment.
+3. **What selects among the continuum in the plain setting with a linear cost.** The start does. Whether anything does beyond the start is open.
+4. **The growth trajectories.** These notes are about rest states. What the network passes through on the way, and whether that resembles a developing organ, is for the simulation.
+5. **Fixed pressures with a cost concave in the conductance**, as in the tube-like setting. Part 3 of Proposition 14 does not apply, and the shape of the set of maxima is not known.
+6. **A signal that reads more than the segment**, such as the pressure at its nodes or a conducted response. Then the local exponent differs from place to place, by Notes 03.
+7. **Real networks against these clouds**, by band of trunk size, once a distance between two clouds is defined.
