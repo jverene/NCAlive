@@ -207,7 +207,46 @@ def main():
             ("%s setting: nothing at the floor wants to grow and nothing at the cap wants to shrink" % name, off <= 1e-6 and under <= 1e-6),
         ]
     settled = exact.settle(net, plain.gamma, plain.beta, plain.lam, w0)
-    # every segment stays live on this lattice, so the committed descent, with its higher floor, solves the same problem
+    # the measurement: on a tree built to lie on the curve
+    from growth import measure
+    for setting, name in ((plain, "plain"), (tube, "tube-like")):
+        trunk = 0.8                                   # it carries the whole inflow, so it is the width each setting was built for
+        children = [trunk * share ** (1.0 / setting.alpha) for share in (0.6, 0.4)]
+        tree = lattice.Lattice.from_edges([(0, 1), (1, 2), (1, 3)], sources={0: 1.0, 2: -0.6, 3: -0.4})
+        m = measure.measure(rule.Growth(tree, setting, [trunk] + children, step=0.5))
+        assertions += [
+            ("%s: on a tree built to lie on the curve, kappa_e equals kappa on every segment, to 1e-12" % name,
+             m["inside"] == 3 and max(abs(m["kappa_least"] - setting.kappa), abs(m["kappa_greatest"] - setting.kappa)) < 1e-12 * setting.kappa),
+            ("%s: its junction is found, the widest segment is the one the flows name as trunk, there is no tie, and the residual is below 1e-12" % name,
+             m["junctions"] == 1 and m["wrong_trunk"] == 0 and m["ties"] == 0 and m["residual_worst"] < 1e-12),
+            ("%s: its point of the plane has the smaller child on x and the larger on y, as in Notes 03" % name,
+             m["cloud"] == [[sorted(c / trunk for c in children)[0], sorted(c / trunk for c in children)[1]]] and m["cloud"][0][0] < m["cloud"][0][1]),
+        ]
+        wider = measure.measure(rule.Growth(tree, setting, [trunk, children[0] * 1.01, children[1]], step=0.5))
+        assertions.append(("%s: a child one percent too wide shows: kappa spreads by more than one percent and the residual leaves zero" % name,
+                           wider["kappa_spread"] > 0.009 and wider["residual_worst"] > 1e-3))
+        smaller = measure.measure(rule.Growth(tree, setting, [trunk / 2.0] + children, step=0.5))
+        assertions.append(("%s: when a child is wider than the segment the flows name as trunk, that is counted" % name, smaller["wrong_trunk"] == 1))
+        level = measure.measure(rule.Growth(tree, setting, [trunk, trunk, 0.05], step=0.5))
+        assertions.append(("%s: two segments of one width at a junction are a tie" % name, level["ties"] == 1))
+        cross = lattice.Lattice.from_edges([(0, 1), (1, 2), (1, 3), (1, 4)], sources={0: 1.0, 2: -0.6, 3: -0.4})
+        assertions += [
+            ("%s: a fourth segment at the floor leaves the junction a junction" % name,
+             measure.measure(rule.Growth(cross, setting, [trunk] + children + [setting.floor], step=0.5))["junctions"] == 1),
+            ("%s: a fourth segment inside the box makes it none" % name,
+             measure.measure(rule.Growth(cross, setting, [trunk] + children + [0.05], step=0.5))["junctions"] == 0),
+        ]
+    measured = {name: measure.measure(g) for name, g in at_rest.items()}
+    assertions += [
+        ("plain setting, 3 by 4 lattice at rest: five junctions, as in the table of Notes 04", measured["plain"]["junctions"] == 5),
+        ("at rest, in both settings: at every junction the widest segment is the trunk by flows, and there is no tie",
+         all(m["wrong_trunk"] == 0 and m["ties"] == 0 for m in measured.values())),
+        ("at rest, in both settings: every junction lies on the curve, to 1e-8", all(m["residual_worst"] < 1e-8 for m in measured.values())),
+        ("at rest, in both settings: nothing at the floor wants to grow and nothing at the cap wants to shrink",
+         all(m["floor_wants_to_grow"] <= 1e-6 and m["cap_wants_to_shrink"] <= 1e-6 for m in measured.values())),
+    ]
+
+    # every segment stays live on this lattice, and the committed descent now leaves floor segments out as this does
     assertions.append(("plain setting: the cost at rest equals what the committed descent of Notes 04 finds, to 1e-9",
                        abs(at_rest["plain"].cost - settled["f"]) <= 1e-9 * abs(settled["f"])))
 
