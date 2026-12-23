@@ -317,7 +317,7 @@ def main():
         ]
         # the figure and the command line
         import xml.etree.ElementTree as xml
-        from growth import cloud, run as command
+        from growth import cloud, run as command, table
         tri = cloud.curve(3.0)
         figure = cloud.svg(summary["cloud"], summary["alpha"], "a title", ["a line"])
         xml.fromstring(figure)
@@ -340,6 +340,24 @@ def main():
             ("and writes its cloud beside it", os.path.exists(os.path.join(written, "cloud.svg"))),
             ("it does not write a run over a run that is there", again == 2),
             ("a folder without a tag is refused as a run to set beside the mesentery clouds", refused(lambda: cloud.beside(home))),
+        ]
+        os.makedirs(os.path.join(home, "results", "growth", "plain", "three-drains", "scratch"))
+        found, passed = table.collect(home)
+        table.ROOT = home
+        shown = io.StringIO()
+        with contextlib.redirect_stdout(shown):
+            table.main([])
+        lines = shown.getvalue().splitlines()
+        assertions += [
+            ("the table of runs reads the two tagged runs, and passes over a folder without a tag",
+             sorted(r["run"] for r in found) == ["from-the-command-line", "seed-1"]
+             and passed == [os.path.join("results", "growth", "plain", "three-drains", "scratch")]),
+            ("and is written: a row for each run, a line for each setting and layout, one for each setting, and the folder passed over",
+             sum("seed-1 " in l or "from-the-command-line " in l for l in lines) == 2
+             and sum("runs. Costs at rest:" in l for l in lines) == 2
+             and sum(l.startswith(("plain, ", "tube-like, ")) and "runs:" in l for l in lines) == 2
+             and any(l.startswith("passed over, no tag: ") for l in lines)),
+            ("a pattern picks the runs whose path holds it", [r["setting"] for r in table.collect(home, ("tube-like",))[0]] == ["tube-like"]),
         ]
         if all(os.path.exists(os.path.join(cloud.ROOT, "data", "secomb-networks", name)) for name, _ in cloud.MESENTERY):
             counts = [len(cloud.real(name)) for name, _ in cloud.MESENTERY]
