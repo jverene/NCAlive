@@ -9,6 +9,7 @@ import math
 import os
 import random
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -199,7 +200,7 @@ def main():
         under = max([-setting.signal(u, x) for u, x in zip(g.widths, g.flows) if u >= setting.cap] + [-1.0]) / (setting.lam * setting.beta)
         assertions += [
             ("%s setting, 3 by 4 lattice: the rule settles, every segment inside the box on the curve to 1e-8" % name,
-             reason == "settled" and g.off() <= 1e-8),
+             reason == "every segment inside the box is on the curve" and g.off() <= 1e-8),
             ("%s setting: the total cost never rose along the run beyond 1e-12 relative, nor within it by more than round-off" % name,
              all(b[1] - a[1] <= 1e-12 * max(1.0, abs(a[1])) for a, b in zip(rows, rows[1:])) and largest <= 1e-14 * abs(g.cost)),
             ("%s setting: every segment inside the box is on the one curve, to 1e-7 relative" % name,
@@ -239,6 +240,7 @@ def main():
     measured = {name: measure.measure(g) for name, g in at_rest.items()}
     assertions += [
         ("plain setting, 3 by 4 lattice at rest: five junctions, as in the table of Notes 04", measured["plain"]["junctions"] == 5),
+        ("and its two interior nodes, where four segments meet, are counted apart and are not junctions", measured["plain"]["fourfold"] == 2),
         ("at rest, in both settings: at every junction the widest segment is the trunk by flows, and there is no tie",
          all(m["wrong_trunk"] == 0 and m["ties"] == 0 for m in measured.values())),
         ("at rest, in both settings: every junction lies on the curve, to 1e-8", all(m["residual_worst"] < 1e-8 for m in measured.values())),
@@ -257,12 +259,57 @@ def main():
         reason = g.run(150, 1e-8, rows)
         assertions += [
             ("%s setting, 6 by 8 lattice: the rule settles, in fewer than 2000 sweeps a step" % name,
-             reason == "settled" and g.sweeps < 2000 * g.steps),
+             reason == "every segment inside the box is on the curve" and g.sweeps < 2000 * g.steps),
             ("%s setting, 6 by 8 lattice: and the total cost did not rise beyond 1e-12 relative" % name,
              all(b[1] - a[1] <= 1e-12 * max(1.0, abs(a[1])) for a, b in zip(rows, rows[1:]))),
         ]
     assertions.append(("in the tube-like setting most of that lattice has died, so the solve is tested with dead segments",
                        g.counts()[1] > 40))
+
+    # the tag of a run, and its files
+    import json
+    import re
+    import shutil
+    import tempfile
+    from growth import origin
+    home = tempfile.mkdtemp()
+    try:
+        wide = lattice.layout("three-drains")
+        g = rule.Growth(wide, plain, rule.initial(wide, 1), step=0.5)
+        rows = []
+        started = time.time()
+        g.run(5000, 1e-8, rows)
+        tag = origin.tag("plain", plain, "three-drains", 1)
+        path = origin.place(home, "plain", "three-drains", "seed-1")
+        summary = origin.write(path, tag, g, rows, time.time() - started)
+        back, read_back = origin.read(path)
+        edges = origin.table(path, "edges.csv")
+        text = json.dumps(tag)
+        assertions += [
+            ("a tag says that its network is simulated, and names the setting, the layout, the seed, the code and the date",
+             tag["origin"] == origin.SIMULATED and tag["setting"]["name"] == "plain" and tag["layout"]["name"] == "three-drains"
+             and tag["start"]["seed"] == 1 and re.fullmatch(r"[0-9a-f]{40}", tag["code"]["commit"] or "") is not None
+             and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", tag["date"]) is not None),
+            ("and it holds no path of this machine", os.path.expanduser("~") not in text and os.sep not in text),
+            ("the tag and the summary read back are the ones written, and the cost is the run's",
+             back == tag and read_back == summary and summary["cost"] == g.cost),
+            ("the segments table has a row for every segment, the junctions table one for every junction, and the trace one for every state",
+             len(edges) == len(wide.edges) and len(origin.table(path, "junctions.csv")) == summary["junctions"]
+             and len(origin.table(path, "trace.csv")) == g.steps + 1),
+            ("in that run, in the plain setting, every segment stays inside the box", set(r["state"] for r in edges) == {"inside"}),
+            ("the code the tag names is the code the check runs in", origin.code() == tag["code"]),
+            ("the summary says why the run stopped and what the run cost at the start",
+             summary["stopped_because"] == "every segment inside the box is on the curve" and summary["cost_at_start"] == rows[0][1]),
+            ("a run is not placed where a run already is", refused(lambda: origin.place(home, "plain", "three-drains", "seed-1"))),
+            ("a run is not written without a tag that says it is simulated",
+             refused(lambda: origin.write(os.path.join(home, "bare"), {"origin": "real"}, g, rows, 0.0))
+             and refused(lambda: origin.write(os.path.join(home, "bare"), {}, g, rows, 0.0))),
+            ("a folder without a tag is not a run",
+             refused(lambda: origin.read(os.path.join(home, "bare"))) and refused(lambda: origin.read(home))),
+            ("a tag for a layout that does not exist is refused", refused(lambda: origin.tag("plain", plain, "nowhere", 1))),
+        ]
+    finally:
+        shutil.rmtree(home)
 
     for name, ok in assertions:
         print(("PASS  " if ok else "FAIL  ") + name)
