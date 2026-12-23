@@ -50,10 +50,11 @@ class Solver:
         tendrils are peeled first, segment by segment, and carry exactly nothing whatever their conductance:
         the test by flow changes cannot resolve the pressure of a node whose links are all very weak. A live
         part with neither a source nor a held node carries no flow either. The live parts are swept until no
-        live segment's flow changes by more than tol times the largest flow. Then the nodes outside the solved
-        parts are swept, with the others as their boundary, until no pressure moves by more than dead_tol times
-        the pressure scale. A source that no live segment joins to the sinks raises Infeasible; a solve that
-        does not converge raises RuntimeError.
+        live segment's flow changes by more than tol times the largest flow. Then the pressures of the nodes
+        outside the solved parts are interpolated to them through the segments at the floor, until no pressure
+        moves by more than dead_tol times the pressure scale. A segment that carries no flow shorts its ends
+        there, as it would in the limit of a vanishing floor. A source that no live segment joins to the sinks
+        raises Infeasible; a solve that does not converge raises RuntimeError.
         """
         p, inc, held, omega = self.pressure, self.inc, self.held, self.omega
         given = [True] * len(self.ends) if live is None else list(live)
@@ -129,25 +130,56 @@ class Solver:
             else:
                 raise RuntimeError("the pressures did not converge in %d sweeps" % max_sweeps)
 
-        beyond = [i for comp, sort in zip(parts, kind) if sort != "solved" for i in comp if i not in held]
-        if beyond:
-            rows = self._rows(beyond, conductance, [True] * len(live))
+        # The nodes outside the solved parts have their pressures interpolated to them through the segments at
+        # the floor, which all have one conductance. A segment that carries no flow, a peeled tendril or a
+        # segment of a floating part, shorts its ends: in the limit of a vanishing floor its two nodes are at
+        # one pressure. The shorted nodes are one unknown, and ones joined to a solved node take its pressure.
+        short = self.still
+        root = list(range(len(p)))
+
+        def find(i):
+            while root[i] != i:
+                root[i] = root[root[i]]
+                i = root[i]
+            return i
+
+        for k, on in enumerate(short):
+            if on:
+                a, b = self.ends[k]
+                root[find(a)] = find(b)
+        pinned = {find(i): p[i] for comp, sort in zip(parts, kind) if sort == "solved" for i in comp}
+        members = {}
+        for comp, sort in zip(parts, kind):
+            if sort != "solved":
+                for i in comp:
+                    if find(i) in pinned:
+                        p[i] = pinned[find(i)]
+                    else:
+                        members.setdefault(find(i), []).append(i)
+        rows = [(r, links, 1.0 / sum(c for c, _ in links)) for r, nodes in members.items()
+                for links in [[(conductance[k], find(j)) for i in nodes for k, j in inc[i] if not given[k]]] if links]
+        if rows:
+            value = {r: p[members[r][0]] for r, _, _ in rows}
             level = max(1.0, max(abs(x) for x in p))
             for _ in range(max_sweeps):
                 worst = 0.0
-                for i, row, inverse in rows:
+                for r, links, inverse in rows:
                     total = 0.0
-                    for c, j in row:
-                        total += c * p[j]
-                    change = omega * (total * inverse - p[i])
-                    p[i] += change
+                    for c, j in links:
+                        total += c * value.get(j, p[j])
+                    change = omega * (total * inverse - value[r])
+                    value[r] += change
                     if abs(change) > worst:
                         worst = abs(change)
                 sweeps += 1
                 if worst <= dead_tol * level:
                     break
             else:
-                raise RuntimeError("the pressures outside the live parts did not converge in %d sweeps" % max_sweeps)
+                raise RuntimeError("the pressures outside the solved parts did not converge in %d sweeps" % max_sweeps)
+            for r, nodes in members.items():
+                if r in value:
+                    for i in nodes:
+                        p[i] = value[r]
         self.sweeps_done += sweeps
         return sweeps
 
