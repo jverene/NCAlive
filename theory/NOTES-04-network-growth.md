@@ -61,3 +61,13 @@ When $\beta = \gamma$ the second derivative is zero and the point is flat to tha
 - A segment needs to know only the flux through itself. The rest is done by the flow solution, which is itself reached by a local relaxation of pressures (Notes 03). So the rule can be run as a local rule in two layers: relax the pressures, then move the widths.
 - In the plain setting every segment at rest has the same pressure drop. In the tube-like setting every segment has the same wall shear stress, which is the classical argument for Murray's law.
 - The two settings treat alternatives differently. In the plain setting with a linear cost, two parallel paths can share the flow in any proportion and the cost is the same: there is a continuum of rest states. In the tube-like setting parallel paths compete, one wins and the other dies, and which one wins depends on where the growth started.
+
+## What Proposition 13 does not say
+
+- **That a simulation reaches the rest state.** The statement is about stationary points and about the cost falling along the way. A time step that is too large can overshoot. The check halves the step until the cost falls.
+- **Where the junctions are, or how many.** That comes from the layout, not from the rule.
+- **That the rest state is unique**, outside the plain setting with a cost of degree above one.
+- **Anything about a trained NCA.** The proposition is about a designed rule. It gives the reference that a trained rule is measured against. The question for a trained rule stays the one Notes 03 poses: how far its cloud lies from the reference, and whether that gap depends on the local signal it was given.
+- **The same for a cell variable.** If the width belongs to a cell and a segment's conductance is made from the two cells it joins, a cell's condition at rest is a sum over its segments, and the per-segment curve does not follow. The reference for the NCA's environment has to be measured by running the same rule in that environment.
+- **That real networks obey it.** On the mesentery networks the single-exponent law is rejected (Notes 03). This is what one designed rule produces.
+- **Anything about a signal that depends on more than the segment.** A rule that reads pressure or a conducted response has a local exponent that differs from place to place (Notes 03, Proposition 12).
