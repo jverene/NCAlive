@@ -104,3 +104,12 @@ $$c_e \leftarrow \min\big(\max\big(c_e \exp(\rho\, s_e),\ \varepsilon\big),\ 1\b
 - **One assertion per run.** $F$ after a step is not above $F$ before it, beyond a stated tolerance. The count of steps that break it is written into the summary, and the run is rejected if the count is not zero.
 - **Stopping.** When the largest $|s_e|$ over edges above the floor is below a stated tolerance, or after a stated number of steps. Both numbers go into the summary.
 - **The pressure solve.** Warm-started from the previous step, to a stated tolerance relative to the total inflow. The first version uses relaxation, as in the committed check script. If it is too slow, conjugate gradients, which is also standard library. NumPy only if neither is enough, and then as a stated dependency.
+
+## What will be measured
+
+1. **One curve.** For every edge above the floor, $\kappa_e = |q_e| / c_e^{\alpha / \gamma}$. The report gives the least, the greatest, the mean and the spread, against the predicted $\kappa$.
+2. **The junction law, with known flows.** At every interior node with exactly three edges above the floor: that the widest is the trunk, checked against the signs of the flows and not only against the widths; that there is no tie; and the residual $|x^{\alpha} + y^{\alpha} - 1|$.
+3. **The cloud.** Every such junction as a point $(x, y)$ of the plane of Proposition 10, with the curve of the predicted exponent and Murray's curve drawn on the same figure.
+4. **The approach.** $F$ against the step, the number of edges above the floor, and the largest $|s_e|$ at the end.
+5. **Repetition.** Several layouts, and several initial conductances for each layout. The initial condition is the only source of randomness, and its seed is recorded.
+6. **Side by side with the real clouds**, each read from its own file by its own function, labelled, with no distance until one is defined.
