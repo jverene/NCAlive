@@ -19,3 +19,45 @@ Notes 03, Proposition 12, says what exponent one segment gets from its growth si
 $$\dot w_e = k\, S_e(w), \qquad S_e = \frac{\gamma q_e^{2}}{2 w_e^{\gamma + 1}} - \lambda\beta\, w_e^{\beta - 1}, \qquad \lambda, \beta, k > 0.$$
 A segment reads one local quantity, the flux through it. It does not read the network.
 - **Total cost.** $F(w) = \tfrac12 \sum_e q_e(w)^{2} w_e^{-\gamma} + \lambda \sum_e w_e^{\beta}$: the dissipation of the network plus the cost of its material.
+
+## Proposition 13: a network grown by the gradient of work lies on one curve
+
+**Statement.** With prescribed flows:
+
+1. **The rule is a gradient flow.** $F$ is continuously differentiable where every width is positive, and $\partial F / \partial w_e = -S_e(w)$. So $\dot F = -k \sum_e S_e^{2} \le 0$, with equality only where every $S_e$ is zero. The same holds for the rule in logarithmic form, $\dot w_e = \rho w_e S_e$, for which $\dot F = -\rho \sum_e w_e S_e^{2}$.
+2. **Every stationary point is on one curve.** If $\nabla F(w^{*}) = 0$, then $|q_e| = \kappa\, w_e^{*\alpha}$ on every segment, with $\alpha = (\gamma + \beta) / 2$ and $\kappa = \sqrt{2 \lambda \beta / \gamma}$. By Proposition 9 of Notes 03, at every node where three segments meet the widest is the trunk, there is no tie, and $x^{\alpha} + y^{\alpha} = 1$.
+3. **On a box.** Let the widths lie in $[\varepsilon, M]^{E}$ with $0 < \varepsilon < M$. $F$ attains its minimum there. At a minimum, a segment with $\varepsilon < w_e < M$ is on the curve. A segment at the floor has $S_e \le 0$, and a segment at the cap has $S_e \ge 0$.
+4. **What is uniform.** At a stationary point the pressure drop along a segment is $|q_e| / c_e = \sqrt{2 \lambda \beta / \gamma}\; w_e^{(\beta - \gamma) / 2}$. In the plain setting, with $\gamma = \beta$, it is the same on every segment. In the tube-like setting, with $\gamma = 4$ and $\beta = 2$, it is inversely proportional to the width, so the wall shear stress, which is proportional to $q / w^{3}$, is the same on every segment.
+5. **The plain setting is convex.** If $\gamma = 1$ and $\beta \ge 1$, $F$ is convex in $w$. Its minima form a convex set, and a single point if $\beta > 1$.
+6. **Parallel segments make a saddle when $\beta < \gamma$.** Two parallel segments carrying a prescribed flow $Q$ have a symmetric stationary point, $w_1 = w_2 = w$ with $Q = 2 \kappa w^{\alpha}$. Along the direction in which one grows while the other shrinks, the second derivative of $F$ there is $2 \lambda \beta (\beta - \gamma) w^{\beta - 2}$. When $\beta < \gamma$ this is negative, so the point is a saddle, and $F$ is not convex. The tube-like setting is of this kind.
+
+**Proof.**
+
+*Part 1.* Write $B$ for the node-segment incidence matrix, so that $(Bq)_v$ is the flow out of $v$ minus the flow into it, and $Bq(w) = s$ for every $w$. The flows are $q_e = c_e (p_{a_e} - p_{b_e})$ for a pressure $p(w)$ that solves a linear system on the nodes, with the weighted Laplacian as its matrix and one node per connected component taken as the reference. For positive widths the matrix of that system is positive definite, and it depends smoothly on $w$. By Cramer's rule $p(w)$ is smooth, and so are $q(w)$ and $F$.
+
+Fix $w$ and a direction $d$, and differentiate along $w + t d$ at $t = 0$, writing $\dot q_e$ for the rate of change of the flow:
+$$\dot F = \sum_e \frac{q_e}{w_e^{\gamma}}\, \dot q_e \;-\; \sum_e \frac{\gamma q_e^{2}}{2 w_e^{\gamma + 1}}\, d_e \;+\; \lambda\beta \sum_e w_e^{\beta - 1} d_e.$$
+The first sum vanishes. Conservation holds along the whole line, so $B \dot q = 0$. And $q_e / w_e^{\gamma} = p_{a_e} - p_{b_e}$. So
+$$\sum_e (p_{a_e} - p_{b_e})\, \dot q_e = \sum_v p_v (B \dot q)_v = 0.$$
+What remains is $-\sum_e S_e d_e$. This holds for every $d$, so $\nabla F = -S$. The rest is the chain rule. ∎
+
+*Part 2.* $\nabla F = 0$ if and only if every $S_e = 0$, which is $\gamma q_e^{2} = 2 \lambda\beta\, w_e^{\gamma + \beta}$. ∎
+
+*Part 3.* $F$ is continuous on a compact box, so it attains its minimum. For a smooth function on a box, at a minimum the one-sided derivative away from a bound cannot be negative. At the floor that derivative is upward, $\partial F / \partial w_e \ge 0$, which is $S_e \le 0$. At the cap it is downward, $\partial F / \partial w_e \le 0$, which is $S_e \ge 0$. Strictly inside, the derivative is zero. ∎
+
+*Part 4.* Divide the curve by the conductance. For the shear stress, $\tau \propto q / w^{3}$, and the curve with $\alpha = 3$ makes this a constant. ∎
+
+*Part 5.* For a fixed $q$, the function $(q, w) \mapsto q^{2} / (2 w)$ is convex on $\mathbb{R} \times (0, \infty)$. It is the quadratic-over-linear function, and its Hessian $\begin{pmatrix} 1/w & -q/w^{2} \\ -q/w^{2} & q^{2} / w^{3} \end{pmatrix}$ is positive semidefinite. So $\phi(q, w) = \tfrac12 \sum_e q_e^{2} / w_e + \lambda \sum_e w_e^{\beta}$ is jointly convex for $\beta \ge 1$, and $F$ is its minimum over $q$ in the affine set $Q(s)$. The minimum over one argument of a jointly convex function on an affine set is convex. The minima of a convex function form a convex set. If $\beta > 1$ the cost is strictly convex, and so is $F$, so the minimum is one point. ∎
+
+*Part 6.* With a prescribed flow $Q$ through two parallel segments, $Q(s)$ is $\{q_1 + q_2 = Q\}$, and the split of least dissipation gives
+$$F(w_1, w_2) = \frac{Q^{2}}{2 (w_1^{\gamma} + w_2^{\gamma})} + \lambda (w_1^{\beta} + w_2^{\beta}).$$
+At $w_1 = w_2 = w$ with $Q = 2 \kappa w^{\alpha}$ the flow splits equally and each segment is on the curve, so each $S_e$ is zero and, by part 1, the gradient of $F$ vanishes. Along $(w + t, \, w - t)$ put $A(t) = (w + t)^{\gamma} + (w - t)^{\gamma}$, so that $A(0) = 2 w^{\gamma}$, $A'(0) = 0$ and $A''(0) = 2 \gamma (\gamma - 1) w^{\gamma - 2}$. The dissipation is $\tfrac{Q^{2}}{2} A^{-1}$, whose second derivative at $0$ is $-\tfrac{Q^{2}}{2} A''(0) / A(0)^{2} = -Q^{2} \gamma (\gamma - 1) / (4 w^{\gamma + 2})$. With $Q^{2} = 4 \kappa^{2} w^{2 \alpha}$ and $\kappa^{2} = 2 \lambda \beta / \gamma$ this is $-2 \lambda\beta (\gamma - 1) w^{\beta - 2}$. The cost has second derivative $2 \lambda\beta (\beta - 1) w^{\beta - 2}$. Their sum is $2 \lambda\beta (\beta - \gamma) w^{\beta - 2}$. When $\beta < \gamma$ it is negative: $F$ falls on both sides of a stationary point, which is therefore not a minimum. A differentiable convex function has no stationary point that is not a minimum. ∎
+
+When $\beta = \gamma$ the second derivative is zero and the point is flat to that order. When $\beta > \gamma$ it is positive.
+
+**Plain reading.**
+
+- The network does what one segment does. At rest every segment has the same relation between its flux and its width, so the junction law of Notes 03 holds across the whole network, with the exponent $(\gamma + \beta) / 2$. The physics of the environment decides the exponent. The layout of sources and sinks decides where the junctions are.
+- A segment needs to know only the flux through itself. The rest is done by the flow solution, which is itself reached by a local relaxation of pressures (Notes 03). So the rule can be run as a local rule in two layers: relax the pressures, then move the widths.
+- In the plain setting every segment at rest has the same pressure drop. In the tube-like setting every segment has the same wall shear stress, which is the classical argument for Murray's law.
+- The two settings treat alternatives differently. In the plain setting with a linear cost, two parallel paths can share the flow in any proportion and the cost is the same: there is a continuum of rest states. In the tube-like setting parallel paths compete, one wins and the other dies, and which one wins depends on where the growth started.
