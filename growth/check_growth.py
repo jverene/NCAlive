@@ -294,11 +294,30 @@ def main():
         ("and the run is at rest at once, with that segment left at the floor",
          g.run(100, 1e-8) == "every segment inside the box is on the curve" and g.steps == 0 and g.widths[2] == plain.floor),
     ]
-    # a live tendril carries exactly nothing, whatever its width: that is read from the graph, not from a pressure
+    # a live tendril carries exactly nothing, whatever its width: that is read from the graph, not from a pressure.
+    # In the interpolation it shorts its ends, so its nodes sit at the pressure of the node it hangs from.
     g = rule.Growth(fan, plain, [0.8, 0.8, 0.5, 0.4] + [plain.floor] * 5, step=0.5)
+    assertions.append(("a live segment that leads only to nodes without a source carries exactly nothing, and so does the one beyond it",
+                       g.flows[2] == 0.0 and g.flows[3] == 0.0 and all(x < 0.0 for x in g.signals[2:4])))
+    solver = flow.Solver(fan)
+    solver.relax([plain.conductance(u) for u in g.widths], [u > plain.floor for u in g.widths], 1e-14)
+    assertions.append(("the nodes of that tendril sit at the pressure of the node it hangs from",
+                       solver.pressure[3] == solver.pressure[0] and solver.pressure[4] == solver.pressure[0]))
+
+    # an island of live segments off the path, joined to it only by segments at the floor: it carries nothing and
+    # is at one pressure, the mean of the two nodes it is joined to. The island is dying, at a width whose
+    # conductance is a million times the floor's: interpolated through its own segments, that is so ill conditioned
+    # that the sweep does not converge; shorted, it is one unknown.
+    island = lattice.Lattice.from_edges([(0, 1), (1, 2), (3, 4), (4, 5), (5, 3), (1, 3), (4, 2)], sources={0: 1.0, 2: -1.0})
+    solver = flow.Solver(island)
+    widths = [0.8, 0.8, 1e-8, 1e-8, 1e-8, plain.floor, plain.floor]
+    solver.relax([plain.conductance(u) for u in widths], [u > plain.floor for u in widths], 1e-14)
+    p = solver.pressure
     assertions += [
-        ("a live segment that leads only to nodes without a source carries exactly nothing, and so does the one beyond it",
-         g.flows[2] == 0.0 and g.flows[3] == 0.0 and all(x < 0.0 for x in g.signals[2:4])),
+        ("an island of dying segments off the path carries nothing, and is at one pressure: the mean of the nodes it is joined to",
+         all(solver.flows([plain.conductance(u) for u in widths])[k] == 0.0 for k in (2, 3, 4))
+         and p[3] == p[4] == p[5] and abs(p[3] - (p[1] + p[2]) / 2.0) < 1e-8),
+        ("and its pressure is interpolated in few sweeps", solver.sweeps_done < 1000),
     ]
 
     # the tag of a run, and its files
