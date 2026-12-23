@@ -1,10 +1,19 @@
-"""Nodal pressures and segment flows for prescribed source terms, by relaxation from a warm start.
+"""Nodal pressures and segment flows, by relaxation from a warm start.
 
 This is the relaxation of Notes 03: each node moves its pressure toward the conductance-weighted mean of its
-neighbours. With the source term added, it gives the flows of least dissipation under prescribed flows
+neighbours. With the source terms added, it gives the flows of least dissipation under prescribed flows
 (Notes 04, Setup). With some nodes held at a fixed pressure, it gives the flows under fixed pressures
 (Notes 04, Proposition 14).
+
+A segment whose width has fallen to the floor is left out of the solve, as in the check of Notes 04. It is
+the limit of a small conductance: what such a segment would carry is read afterwards from the pressures at
+its ends.
 """
+import math
+
+
+class Infeasible(Exception):
+    """A source that no live segment joins to the sinks, or to a node held at a fixed pressure."""
 
 
 class Solver:
@@ -12,7 +21,8 @@ class Solver:
 
     omega is the over-relaxation factor, between 1 and 2. The pressures are kept from one call to the next,
     so that a solve after a small change in the conductances takes few sweeps. A node held at a fixed pressure
-    never moves. If no node is, the first node is kept at zero, which fixes the level.
+    never moves. Where no held node fixes the level of a live part, a node of that part with a source is kept
+    at the pressure it has.
     """
 
     def __init__(self, lattice, omega=1.9):
@@ -20,30 +30,117 @@ class Solver:
             raise ValueError("omega must lie in [1, 2)")
         self.lattice = lattice
         self.omega = omega
-        self.moving = lattice.free if lattice.fixed else lattice.free[1:]
-        self.pressure = {v: lattice.fixed.get(v, 0.0) for v in lattice.nodes}
+        where = {v: i for i, v in enumerate(lattice.nodes)}
+        self.ends = [(where[a], where[b]) for a, b in lattice.edges]
+        self.source = [lattice.sources.get(v, 0.0) for v in lattice.nodes]
+        self.held = {where[v]: p for v, p in lattice.fixed.items()}
+        self.pressure = [lattice.fixed.get(v, 0.0) for v in lattice.nodes]
+        self.inc = [[] for _ in lattice.nodes]
+        for k, (i, j) in enumerate(self.ends):
+            self.inc[i].append((k, j))
+            self.inc[j].append((k, i))
         self.sweeps_done = 0
+        self.still = [False] * len(lattice.edges)     # live segments of a part with neither a source nor a held node
 
-    def relax(self, conductance, tol=1e-12, max_sweeps=200000):
-        """Sweep until no pressure moves by more than tol times the pressure scale. Returns the sweeps used."""
-        inc, p, sources, omega = self.lattice.inc, self.pressure, self.lattice.sources, self.omega
-        for sweeps in range(1, max_sweeps + 1):
-            worst = 0.0
-            for v in self.moving:
-                total = weight = 0.0
-                for k, o in inc[v]:
-                    total += conductance[k] * p[o]
-                    weight += conductance[k]
-                change = omega * ((total + sources.get(v, 0.0)) / weight - p[v])
-                p[v] += change
-                if abs(change) > worst:
-                    worst = abs(change)
-            if worst <= tol * max(1.0, max(abs(x) for x in p.values())):
-                break
+    def relax(self, conductance, live=None, tol=1e-12, max_sweeps=200000, dead_tol=1e-9):
+        """Pressures for the given conductances. Returns the sweeps taken.
+
+        The live parts are swept until no live segment's flow changes by more than tol times the largest flow.
+        A live part with neither a source nor a held node carries no flow. Then the nodes outside the solved
+        parts are swept, with the others as their boundary, until no pressure moves by more than dead_tol times
+        the pressure scale. A source that no live segment joins to the sinks raises Infeasible; a solve that
+        does not converge raises RuntimeError.
+        """
+        p, inc, held, omega = self.pressure, self.inc, self.held, self.omega
+        live = [True] * len(self.ends) if live is None else list(live)
+
+        # the parts joined by live segments, and what fixes the level of each
+        part = [-1] * len(p)
+        parts = []
+        for s in range(len(p)):
+            if part[s] < 0:
+                part[s] = len(parts)
+                comp = [s]
+                parts.append(comp)
+                stack = [s]
+                while stack:
+                    for k, j in inc[stack.pop()]:
+                        if live[k] and part[j] < 0:
+                            part[j] = len(parts) - 1
+                            comp.append(j)
+                            stack.append(j)
+        kind = []
+        for comp in parts:
+            alive = any(live[k] for i in comp for k, _ in inc[i])
+            has_source = any(self.source[i] != 0.0 for i in comp)
+            anchored = any(i in held for i in comp)
+            if abs(sum(self.source[i] for i in comp)) > 1e-12 and not (alive and anchored):
+                raise Infeasible("a source that no live segment joins to the sinks")
+            kind.append("dead" if not alive else "solved" if anchored or has_source else "floating")
+        self.still = [live[k] and kind[part[i]] == "floating" for k, (i, _) in enumerate(self.ends)]
+
+        pins = set()
+        for comp, sort in zip(parts, kind):
+            if sort == "solved" and not any(i in held for i in comp):
+                pins.add(next((i for i in comp if self.source[i] > 0.0), comp[0]))
+        moving = [i for comp, sort in zip(parts, kind) if sort == "solved" for i in comp if i not in held and i not in pins]
+        watch = [(conductance[k], i, j) for k, (i, j) in enumerate(self.ends) if live[k] and kind[part[i]] == "solved"]
+
+        sweeps, shift = 0, [0.0] * len(p)
+        if watch:
+            rows = self._rows(moving, conductance, live)
+            scale, least, waiting = 0.0, math.inf, 0
+            for sweeps in range(1, max_sweeps + 1):
+                for i, row, inverse in rows:
+                    total = self.source[i]
+                    for c, j in row:
+                        total += c * p[j]
+                    shift[i] = change = omega * (total * inverse - p[i])
+                    p[i] += change
+                worst = max(c * abs(shift[i] - shift[j]) for c, i, j in watch)
+                if sweeps == 1:
+                    scale = max(c * abs(p[i] - p[j]) for c, i, j in watch)
+                    if scale == 0.0:
+                        break
+                if worst <= tol * scale:
+                    break
+                waiting = waiting + 1 if worst <= 1e-9 * scale and worst >= least else 0
+                least = min(least, worst)
+                if waiting >= 30:                    # round-off: the flows have stopped improving
+                    break
+            else:
+                raise RuntimeError("the pressures did not converge in %d sweeps" % max_sweeps)
+
+        beyond = [i for comp, sort in zip(parts, kind) if sort != "solved" for i in comp if i not in held]
+        if beyond:
+            rows = self._rows(beyond, conductance, [True] * len(live))
+            level = max(1.0, max(abs(x) for x in p))
+            for _ in range(max_sweeps):
+                worst = 0.0
+                for i, row, inverse in rows:
+                    total = 0.0
+                    for c, j in row:
+                        total += c * p[j]
+                    change = omega * (total * inverse - p[i])
+                    p[i] += change
+                    if abs(change) > worst:
+                        worst = abs(change)
+                sweeps += 1
+                if worst <= dead_tol * level:
+                    break
+            else:
+                raise RuntimeError("the pressures outside the live parts did not converge in %d sweeps" % max_sweeps)
         self.sweeps_done += sweeps
         return sweeps
 
+    def _rows(self, nodes, conductance, live):
+        """For each node: the node, its live links with their conductances, and one over their sum."""
+        rows = [[(conductance[k], j) for k, j in self.inc[i] if live[k]] for i in nodes]
+        return [(i, row, 1.0 / sum(c for c, _ in row)) for i, row in zip(nodes, rows)]
+
     def flows(self, conductance):
-        """The flow along each segment, from its first node to its second, with the pressures as they stand."""
+        """The flow along each segment, from its first node to its second, with the pressures as they stand.
+        A segment left out of the solve gets the flux that would cross it; one in a part with neither a source
+        nor a held node gets none."""
         p = self.pressure
-        return [c * (p[a] - p[b]) for c, (a, b) in zip(conductance, self.lattice.edges)]
+        return [0.0 if self.still[k] else c * (p[i] - p[j]) for k, (c, (i, j)) in enumerate(zip(conductance, self.ends))]
