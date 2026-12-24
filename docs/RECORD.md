@@ -422,7 +422,7 @@ After it would come the learned NCA in the same environment, which needs a train
 
 **What was proposed after the audit.** The plain-grid growth simulation, under those rules, starting with a proof: if flows stay at their dissipation minimum and conductances follow the gradient of dissipation plus cost, then at any interior equilibrium every segment carries the same flow-to-conductance relation, so Proposition 9's law should hold across a whole network with exponent $(\gamma + \beta) / 2$. That is the network version of Proposition 12. The statement, the hypotheses and the plan are in `docs/NEXT-PHASE.md`, with three scratch runs made while the plan was written. Those runs are not results and are described only there.
 
-## Notes 04 and the growth simulation (2026-12-23)
+## Notes 04 and the growth simulation (2026-12-23 and 2026-12-24)
 
 **The request.** The owner's word was "continue", three times. The first came at 03:19, just after the documentation the owner had asked for was finished and committed, and before anything of the planned phase existed. The assistant had ended its turn without a summary, and noted at the time that the word might mean only "finish your report". It took it as leave to carry out the plan of `docs/NEXT-PHASE.md`, and said so. The other two came while the work was under way, at 13:16 and at 17:10. Nothing in the plan was approved line by line, and the decisions the assistant took under that word are listed in the status section of the plan.
 
@@ -455,9 +455,11 @@ After it would come the learned NCA in the same environment, which needs a train
 
 **The relaxation against an exact solve.** Because the solver now does three things that the naive problem does not, it was set against the naive problem: at a rest state of the plain setting with 229 dead segments, the same lattice was solved exactly by elimination with every segment live at its conductance, the floor ones included. Over the live segments the drops agree to $10^{-12}$, over the dead ones to the tolerance the interpolation was given, and the dead segments that want to grow are the same two by both.
 
-**What was found.** In `theory/NOTES-04-network-growth.md`, under "The simulation". In one line: in every one of the runs, every segment inside the box came to rest on the curve of the setting's own exponent, and the junction law held at every junction.
+**2026-12-24.** The owner wrote "continue. and continually document". Before writing into the notes that every run came from one commit, the assistant counted the tags and found four commits among them (entry 47). The tag was corrected and the runs were made once more, 84 of them. Reading what the nudges had come to, the assistant found that 11 of the 84 did not come back: they rested in another tree at a lower cost. The states they had left are trees, so Proposition 16, written that day, says they are local minima with narrow basins and not saddles. The assistant's first account of the barrier was wrong (entry 46).
 
-**Not done.** The fixed-pressure setting, commit 25 of the plan. The cell form of the state. Any training.
+**What was found.** In `theory/NOTES-04-network-growth.md`, under "The simulation". In one line: in all 84 runs every segment inside the box came to rest on the curve of the setting's own exponent, and the junction law held at every one of the 1,564 junctions. In the plain setting the layout alone set the cost, and it was the same from every start. In the tube-like setting every rest state is a tree, and which tree, and what cost, depends on the start: six starts gave six trees with six costs on every layout but the two with fewest junctions.
+
+**Not done at the end of that day.** The fixed-pressure setting, commit 25 of the plan. The cell form of the state. Any training.
 
 ## The ledger of mistakes
 
@@ -523,10 +525,19 @@ The rest were made on 2026-12-23, while Notes 04 and the growth simulation were 
 - Propositions 1 to 4 of Notes 01, within their stated scope.
 - Propositions 5 to 8 of Notes 02, on trees.
 - Propositions 9 to 12 of Notes 03, on any network and on single segments.
+- Propositions 13 and 14 of Notes 04: the first under prescribed flows, the second under fixed pressures.
+- Proposition 15 of Notes 04: its bound in any setting whose cost has the exponent of its conductance, and the cost at rest in the plain setting.
+- Proposition 16 of Notes 04, in a setting whose cost is of lower degree than its conductance.
 
 **Standing, with a measured limit.**
 
 - Proposition 5 on real networks with loops: an approximate recovery, with a median violation of conservation of 12.2% on the 913 network and 16.5% on the 546.
+- Proposition 15 in the simulation: over 42 plain runs, the costs at rest are above $\kappa L$ by $7.5 \times 10^{-12}$ at most.
+
+**Standing, by simulation on tagged runs.**
+
+- That a whole network grown from demand by the designed rule lands on one curve, with the exponent the setting predicts. 84 runs in the two settings: every segment inside the box on the curve, and the junction law at every one of the 1,564 junctions. For that rule, on lattices of at most 24 by 24, with a width on each segment and the flows solved over the whole lattice at every step. Nothing here is said about a trained NCA or about the cell form.
+- That in the tube-like setting every rest state on those lattices is a tree: 42 runs, and no cycle among the live segments in any of them. That the cost there depends on the start. And that six of those 42 rest states are left by a nudge of 0.05 for a tree at a lower cost, which by Proposition 16 makes them local minima with narrow basins.
 
 **Rejected.**
 
@@ -538,33 +549,41 @@ The rest were made on 2026-12-23, while Notes 04 and the growth simulation were 
 
 **Open.**
 
-- Whether a network grown by the gradient of its work lies on one curve. The next proof and the next simulation.
+- What exponent a trained NCA shows, and whether its gap from the rewarded optimum depends on the local signal it is given.
+- The designed rule with the width on a cell, and with a fixed number of local relaxation steps in place of the solve.
+- The designed rule under fixed pressures, on more than one tube.
+- Whether every local minimum in the tube-like setting is a tree. The runs found trees only, and Proposition 16 is the other half of that statement.
 - What the viscosity law does to the exponent of small vessels. A lead, with the reviewer's figures behind it.
 - The directions and inlet labels of the mesentery networks.
 
 ## The provenance of this record
 
-- **The conversation.** Read back from the session log on 2026-12-22: 242 messages, of which 21 are the owner's and the rest the assistant's. Seven of the owner's messages contain a pasted text from another model.
-- **The git history.** The commit list of every file was read, to establish what was committed, in how many steps, and in which order.
-- **The scripts.** All four were re-run on 2026-12-22 under Python 3.12 and every assertion held: `check_propositions.py` 12, `check_identification.py` 19, `check_junctions.py` 26, `inspect_secomb.py` 12. The first look was re-run and printed the same table.
+- **The conversation.** Read back from the session log on 2026-12-22: 242 messages, of which 21 are the owner's and the rest the assistant's. Seven of the owner's messages contain a pasted text from another model. Read again on 2026-12-23, when it ran to more than eight hundred messages. The owner's messages of that day were three, each the word "continue". On 2026-12-24 the owner wrote "continue. and continually document".
+- **The git history.** The commit list of every file was read, to establish what was committed, in how many steps, and in which order. The history held 208 commits before the one that added this sentence.
+- **The scripts.** All six were re-run on 2026-12-24 under Python 3.12 and every assertion held: `check_propositions.py` 12, `check_identification.py` 19, `check_junctions.py` 26, `check_network_growth.py` 141, `check_growth.py` 137, `inspect_secomb.py` 12.
+- **The runs.** 84 tagged runs under `results/growth/`, made on 2026-12-24 by the growth package at its commit `2d61020`, with nothing uncommitted. They are not in git. Every number taken from them was read from their summaries by `python3 -m growth.table`.
 - **Figures quoted from reviews** are the reviewer's, as pasted, and are labelled as the reviewer's where they appear. The ones the record relies on were recomputed with the committed functions and are printed by `theory/check_junctions.py`.
-- **Figures not relied on**, because no committed script reproduces them: the rounding predictions of 0.13 and about 0; the reviewer's simulation at about 0.11 and about 0.002; the reviewer's fixed-weight exponents 2.15 and 1.76; the assistant's 2.71; the reviewer's conservation violations of 0.146 and 0.186 under its own definition; the first-pass count of 651 propagation steps, which the rewritten script reports as 336 and 315 on its two grids; and the viscosity table, which is the reviewer's run of the lab's code.
+- **Figures not relied on**, because no committed script reproduces them: the rounding predictions of 0.13 and about 0; the reviewer's simulation at about 0.11 and about 0.002; the reviewer's fixed-weight exponents 2.15 and 1.76; the assistant's 2.71; the reviewer's conservation violations of 0.146 and 0.186 under its own definition; the first-pass count of 651 propagation steps, which the rewritten script reports as 336 and 315 on its two grids; and the viscosity table, which is the reviewer's run of the lab's code. The numbers in the ledger of mistakes tell how a fault was found and are not results: the ten minutes of the first trial, the jump of $7.8 \times 10^{-8}$, the 817 seconds.
 - **What the record does not contain.** How the owner wrote the PRD, which was done in another tool. The reasoning behind the four reviews, which is the reviewer's; only their conclusions are given.
 
 ## Decisions waiting for the owner
 
 1. Whether to merge `notes/theory-and-datasets` into `main`.
 2. Which licence to add. None is in place, and the repository is public.
-3. Whether to proceed with the growth simulation as planned in `docs/NEXT-PHASE.md`.
-4. Which anchor the PRD should take, brain or body. The work so far has followed the owner's first message, not the PRD's task suite.
+3. Which setting to carry into the NCA's environment, now that both are simulated. In the plain setting the rest states form a continuum, any flow of least total flow, at one cost that the layout sets. In the tube-like setting they are trees with narrow basins, and which tree is reached depends on the start.
+4. Whether to go on to the fixed-pressure setting, which is proved and checked and not simulated.
+5. Which anchor the PRD should take, brain or body. The work so far has followed the owner's first message, not the PRD's task suite.
 
 ## Open technical questions
 
-1. Does the gradient rule put a whole network on one curve, when every flow moves with every radius? Proposition 12 held each segment's flow fixed.
+1. Does the gradient rule put a whole network on one curve, when every flow moves with every radius? Answered for the designed rule: proved in Notes 04, Proposition 13, and seen in 84 tagged runs. Open for a trained NCA and for the width on a cell.
 2. How far apart are two clouds of junctions, and what counts as far? No distance is defined. The fourth review proposed a Wasserstein or kernel distance by band of trunk size, with law-abiding clouds under rounding as the null.
 3. Which leaves of the mesentery networks are inlets? Not in the files. The fourth review identified the 913 network as network A of the 1990 paper by Pries, Secomb, Gaehtgens and Gross, which is where the boundary pressures come from. The lab's flow estimation can supply directions at the price of two target values.
 4. What exponent would a trained NCA show, and does the gap from the rewarded optimum depend on the local signal it is given?
 5. Does a rule with context-dependent signal, as in the Secomb code, put one network on more than one curve?
 6. What does the ImageCAS-X archive give in the plane, for 800 coronary trees, once its centrelines are read?
-7. Does a flow solver in the environment break Proposition 1? Notes 01 already say that a global solver does, and that a fixed number of local relaxation steps per NCA step keeps the bound at a larger radius. The environment in `docs/NEXT-PHASE.md` solves the pressure globally at each step, which is right for a designed rule and has to be revisited for the learned NCA.
-8. Does Proposition 13 hold as stated in `docs/NEXT-PHASE.md`? Its proof is an outline. Three scratch runs agree with it under prescribed flows and show that the cost coefficient and the pressure solver need care.
+7. Does a flow solver in the environment break Proposition 1? Notes 01 already say that a global solver does, and that a fixed number of local relaxation steps per NCA step keeps the bound at a larger radius. The simulation in `growth/` solves the pressure over the whole lattice at each step, which is right for a designed rule and has to be revisited for the learned NCA.
+8. Does Proposition 13 hold as stated in `docs/NEXT-PHASE.md`? Answered: the proof is in Notes 04, with the statement in the widths and uniqueness limited to the plain setting. As the scratch runs suggested, the cost coefficient and the pressure solver needed care; so did the floor and the step.
+9. Which of the flows of least total flow does the plain setting come to, and does anything select among them beyond the start? Notes 04, open target 3.
+10. How wide is the basin of a tree at rest in the tube-like setting, and does a wider basin go with a lower cost? Notes 04, open target 8.
+11. Does the designed rule give the same curve under fixed pressures, on a lattice? Proposition 14 says it does at every stationary point. Not simulated.
