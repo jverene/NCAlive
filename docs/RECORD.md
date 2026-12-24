@@ -1,4 +1,4 @@
-# Record of the work, 2026-12-20 to 2026-12-23
+# Record of the work, 2026-12-20 to 2026-12-24
 
 This is the record of how the repository came to be in its present state: every request, what was done in answer, what was found, what went wrong, and how each wrong thing was caught. It is written so that the theory notes do not have to carry the history, and so that nobody has to trust a conclusion without seeing what it went through.
 
@@ -10,7 +10,7 @@ This is the record of how the repository came to be in its present state: every 
 - **Quotations from the owner are as typed**, spelling included. Where a passage contains a pasted review, that is said.
 - **A scratch number** is one produced during the conversation by code that is not in the repository. Scratch numbers are labelled as such. None is relied on for a conclusion. The rule in `DATASETS.md`, "Keeping data apart", forbids typing one into a result.
 - Every proposition mentioned is stated and proved in `theory/NOTES-01` to `NOTES-04`, and indexed in `theory/README.md`. The provenance of every data number is in `docs/DATA.md`.
-- **Sources for 2026-12-23.** The conversation, read back in the evening of that day from the transcript the session keeps; the git history; and the scripts, re-run. The assistant's memory of the morning does not reach back that far, because its context was compacted while it worked. Nothing in the entry for that day is written from memory alone. Where a fact about that day could not be found again in the transcript, the entry says so.
+- **Sources for 2026-12-23 and 2026-12-24.** The conversation, read back on the evening of 2026-12-23 from the transcript the session keeps; the git history; and the scripts, re-run. The assistant's memory of the morning does not reach back that far, because its context was compacted while it worked. Nothing in the entry for that day is written from memory alone. Where a fact about that day could not be found again in the transcript, the entry says so.
 - **A tagged run** is a folder under `results/growth/` holding an `origin.json` that says its network is simulated and names the rule, the setting, the lattice, the seed and the commit of the code. Every number from a simulation is read from the summary of tagged runs by a committed script, `python3 -m growth.table`. The runs are not in git; the scripts that make and read them are.
 
 ## Timeline at a glance
@@ -32,6 +32,7 @@ This is the record of how the repository came to be in its present state: every 
 | 2026-12-23, 03:25 to 13:21 | The check of Notes 04 is built, with exact solves. The owner says "continue" again at 13:16. Notes 04 is written section by section | `theory/NOTES-04`, `theory/check_network_growth.py` |
 | 2026-12-23, 13:22 to 17:26 | The growth simulation is built module by module. Set to work on the check of Notes 04, it exposes five faults in it. The owner says "continue" at 17:10. The first tagged runs | `growth/` |
 | 2026-12-23, 17:26 into the evening | Runs on the lattice with diagonals expose a fault in the measurement and a cycle in the rule. The solver learns three things. A fifteenth proposition. The nudge test. Every run is made again from one commit | `growth/`, `theory/NOTES-04` |
+| 2026-12-24, midday | The owner says "continue. and continually document". The runs are found to carry four different commits in their tags, and are made once more. The nudge test shows that some rest states sit in narrow basins: a sixteenth proposition. The notes, the plan's status and this record are brought up to date | `growth/`, `theory/NOTES-04`, `docs/NEXT-PHASE.md` |
 
 ## The project and the PRD (2026-12-20)
 
