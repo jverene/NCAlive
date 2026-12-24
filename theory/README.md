@@ -1,6 +1,6 @@
 # Theory notes: index
 
-Four notes hold fifteen propositions. Each proposition has a statement, a proof, a plain reading, and a brute-force check or a reason for having none. This page indexes them so that a reader can find a result, its hypotheses and its limits without reading the notes in order.
+Four notes hold sixteen propositions. Each proposition has a statement, a proof, a plain reading, and a brute-force check or a reason for having none. This page indexes them so that a reader can find a result, its hypotheses and its limits without reading the notes in order.
 
 ## How to read the index
 
@@ -28,6 +28,7 @@ Four notes hold fifteen propositions. Each proposition has a statement, a proof,
 | 13 | [04](NOTES-04-network-growth.md) | The rule of Proposition 12 on every segment, prescribed flows, widths on a box | The rule is a gradient flow of dissipation plus cost. Every segment inside the box is on one curve at a minimum, with exponent $(\gamma + \beta)/2$, so the junction law holds across the network. The plain setting is convex. When $\beta < \gamma$, two parallel segments make a saddle | `check_network_growth.py`: the derivative by finite differences, convexity over 40 pairs, the parallel saddle, and 18 settled runs on three lattices with exact solves | Says nothing about a trained NCA or about a cell variable. The rest state is unique only in the plain setting with a cost of degree above one |
 | 14 | 04 | Fixed pressures at some nodes, the rule written in the conductances | The dissipation is concave in the conductances, and the rule climbs dissipation minus cost. A stationary point is on the same curve, and a global maximum when the cost is convex | `check_network_growth.py`: concavity over 30 pairs, the derivative, small steps raising the function, and one tube in series with a resistor at its closed-form rest point | A different landscape from prescribed flows. Not concave when the cost is concave in the conductance, as in the tube-like setting |
 | 15 | 04 | The cost with the exponent of the conductance, one feed, no length on a segment | The cost is at least $\kappa$ times the total flow, and the total flow is at least the reach, each drain's share times its least segment count from the feed. In the plain setting every rest state has that cost, and the start decides only which flow of least total flow is reached | `check_network_growth.py`: three lattices from two starts, the cost at rest against $\kappa L$ to $10^{-13}$, the flow at rest of least total flow, and forty random flows never below the reach. `check_growth.py`: five layouts by hand, and the cost at rest equal to $\kappa L$ on three lattices | The rest state has that cost only in the plain setting. For other exponents the bound holds and nothing more |
+| 16 | 04 | The cost of lower degree than the conductance, a tree inside the box that joins the feed to every drain, on the curve | A tree at rest is a strict local minimum of the cost. A segment at the floor revived below $\kappa / \Delta$, with $\Delta$ the largest pressure difference there, costs more than it saves | `check_growth.py`: a path of four thin segments with a dead chord, which costs more than it saves up to $\kappa / \Delta$ and less beyond; and a lattice rest state that comes back from a nudge of 0.02 and leaves from one of 0.05 | Nothing for a cost of degree at or above the conductance. Says nothing about which minimum is reached, nor how wide its basin is in the widths of the tree |
 
 ## Running the checks
 
@@ -36,7 +37,7 @@ python3 theory/check_propositions.py       # 12 assertions, about 3 seconds
 python3 theory/check_identification.py    # 19 assertions, about 1 second
 python3 theory/check_junctions.py          # 26 assertions, about 2 seconds; reads the two Secomb mesentery files
 python3 theory/check_network_growth.py     # 141 assertions, about 2 seconds; imports check_junctions.py
-python3 growth/check_growth.py               # 131 assertions, about 10 seconds; the simulation, and one figure beside the mesentery clouds
+python3 growth/check_growth.py            # 137 assertions, about 15 seconds; the simulation, and one figure beside the mesentery clouds
 ```
 
 Pure Python 3.12, standard library only. `check_junctions.py` and the last two lines of `growth/check_growth.py` need the downloaded Secomb network files, which `python3 scripts/download.py secomb-networks` fetches; without them those two lines are left out.
