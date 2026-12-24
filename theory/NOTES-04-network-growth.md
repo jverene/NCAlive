@@ -236,10 +236,12 @@ Faults in the check of the box, found on 2026-12-23. Each had been masked. The f
 
 ## Open targets
 
-1. **Whether every rest state in the tube-like setting is a tree.** The runs found trees, and the parallel example shows one of two parallel segments dying. A proof for a general network is open.
+1. **Whether every rest state in the tube-like setting is a tree.** The runs found trees, the 18 of the check and the 42 of the simulation, and the parallel example shows one of two parallel segments dying. Proposition 16 says that a tree at rest is a local minimum. Whether every local minimum is a tree is open.
 2. **The cell form of the state.** The NCA's width will belong to a cell. Its reference cloud is to be measured by running the same rule in that environment.
-3. **What selects among the continuum in the plain setting with a linear cost.** The start does. Whether anything does beyond the start is open.
-4. **The growth trajectories.** These notes are about rest states. What the network passes through on the way, and whether that resembles a developing organ, is for the simulation.
+3. **What selects among the continuum in the plain setting with a linear cost.** The start does. By Proposition 15 the rest states are the flows of least total flow. On the square lattice every run comes to rest with the flow spread over every segment, and with diagonals every run comes to a mesh with loops. Whether the step favours one of these flows over another, and which, is open.
+4. **The growth trajectories.** These notes are about rest states. Every run writes its trace, and what the network passes through on the way, and whether that resembles a developing organ, has not been looked at.
 5. **Fixed pressures with a cost concave in the conductance**, as in the tube-like setting. Part 3 of Proposition 14 does not apply, and the shape of the set of maxima is not known.
 6. **A signal that reads more than the segment**, such as the pressure at its nodes or a conducted response. Then the local exponent differs from place to place, by Notes 03.
 7. **Real networks against these clouds**, by band of trunk size, once a distance between two clouds is defined.
+8. **The basins of the tube-like minima.** A nudge of 0.05 on every segment left six of the 42 rest states for a tree with a lower cost, and the one that was tried came back from 0.02. What a nudge has to do to leave a basin, and whether a wider basin goes with a lower cost, is open.
+9. **A cloud that covers the curve.** The tube-like trees split nearly evenly and have few junctions. Drains that are more, and demands that differ more, on a larger lattice, should give junctions with small side branches.
