@@ -132,6 +132,43 @@ Sum over the segments. As in Proposition 13, part 1, the sum on the left is $\su
 - Two rest states of very different shape can have one cost. On a square lattice a flow spread thinly over every segment, and on the same lattice with diagonals a branched mesh with most segments dead, both lie in that set.
 - The bound of parts 1 to 3 holds whenever $\beta = \gamma$. For $\gamma \ne 1$ the function is not known to be convex, and part 4 is not claimed.
 
+## Proposition 16: a tree at rest is a strict local minimum when the cost is of lower degree than the conductance
+
+The plan of the simulation asked whether a start with the symmetry of a layout could rest on a saddle, as two equal parallel segments do. The runs in the tube-like setting all came to rest in trees. This proposition says that a tree at rest cannot be a saddle.
+
+**Setup.** $\beta < \gamma$, as in the tube-like setting. A state $w^{*}$ on the box $[\varepsilon, M]^E$ where the segments strictly inside the box form a tree $T$ that joins the feed to every drain, each of them on the curve, $|q^{*}_e| = \kappa w_e^{*\alpha}$. Every other segment is at the floor. The nodes off $T$ are given the pressures interpolated to them through the segments at the floor, as the simulation does. Let $\Delta$ be the largest pressure difference, at rest, between the ends of a segment at the floor.
+
+**Statement.**
+
+1. **The flow on the tree does not depend on its widths.** On $T$, conservation fixes $q^{*}_e$: it is the demand beyond the segment.
+2. **A floor segment revived to a small width costs more than it saves.** Put $\delta = (2 \lambda / \Delta^{2})^{1 / (\gamma - \beta)}$. Every state that keeps the widths of the tree and gives every segment at the floor a width below $\delta$ costs more than $w^{*}$.
+3. **So $w^{*}$ is a strict local minimum of $F$ on the box.** Some neighbourhood of $w^{*}$ on the box holds no other state of cost $F(w^{*})$ or less.
+
+**Proof.**
+
+*Part 1.* On a tree, the flow of a segment is forced by conservation along the path from the feed. ∎
+
+*Part 2.* Let $p^{*}$ be the pressures on $T$ at rest, with the interpolated pressures off it, so that $q^{*}_e = w_e^{*\gamma} (p^{*}_{a_e} - p^{*}_{b_e})$ on $T$. Take any state $w$ that keeps the widths of the tree, and any flow $q$ in $Q(s)$. For a tree segment, with $c = w_e^{*\gamma}$, the function $x \mapsto x^{2} / (2c)$ is above its tangent at $q^{*}_e$:
+$$\frac{q_e^{2}}{2 w_e^{*\gamma}} \;\ge\; \frac{q_e^{*2}}{2 w_e^{*\gamma}} + (p^{*}_{a_e} - p^{*}_{b_e})\,(q_e - q^{*}_e).$$
+For a segment at the floor, with $c = w_e^{\gamma}$, the square is completed:
+$$\frac{q_e^{2}}{2 w_e^{\gamma}} \;\ge\; (p^{*}_{a_e} - p^{*}_{b_e})\, q_e - \tfrac{1}{2} (p^{*}_{a_e} - p^{*}_{b_e})^{2} w_e^{\gamma} \;\ge\; (p^{*}_{a_e} - p^{*}_{b_e})\, q_e - \tfrac{\Delta^{2}}{2}\, w_e^{\gamma}.$$
+Add these over the segments, and add the material. The terms linear in $q$ cancel: $q^{*}$ is zero on the floor and $q - q^{*}$ conserves at every node, so
+$$\sum_e (p^{*}_{a_e} - p^{*}_{b_e}) (q_e - q^{*}_e) = \sum_v p^{*}_v (B (q - q^{*}))_v = 0,$$
+as in Proposition 13, part 1, for any values of $p^{*}$ off the tree. What is left is
+$$F(w) \;\ge\; F(w^{*}) + \sum_{e \text{ at the floor}} \Big( \lambda w_e^{\beta} - \frac{\Delta^{2}}{2} w_e^{\gamma} \Big).$$
+Each term in the sum is $w_e^{\beta} \, (\lambda - \tfrac{\Delta^{2}}{2} w_e^{\gamma - \beta})$, which is positive when $w_e^{\gamma - \beta} < 2 \lambda / \Delta^{2}$. ∎
+
+*Part 3.* Take widths $w$ near $w^{*}$. The same two inequalities hold with the potentials $p$ of the tree at its current widths, which depend continuously on them, and with the interpolated pressures off the tree, which are continuous too: near the limit they solve a system of unit weights, since every segment at the floor has one conductance there. They give
+$$F(w) \;\ge\; F_T(w_T) + \sum_{e \text{ at the floor}} \Big( \lambda w_e^{\beta} - \frac{\Delta_e(w)^{2}}{2} w_e^{\gamma} \Big),$$
+where $F_T(w_T) = \sum_{e \in T} \big( q^{*}_e{}^{2} / (2 w_e^{\gamma}) + \lambda w_e^{\beta} \big)$ is the cost of the tree at its own widths, with its flows fixed by part 1. Each term of $F_T$ is strictly convex in its width, with second derivative $\gamma (\gamma + 1) q^{2} / (2 w^{\gamma + 2}) + \lambda \beta (\beta - 1) w^{\beta - 2}$, and has its minimum at $w^{*}_e$, where the segment is on the curve. So $F_T(w_T) \ge F_T(w^{*}_T)$, with equality only at $w^{*}_T$. And $\Delta_e(w)$ is near $\Delta$, so the sum over the floor is positive once every floor width lies below a number close to $\delta$, which a small enough neighbourhood of $w^{*}$ ensures, since a floor segment rests at $\varepsilon$. So $F(w) > F(w^{*})$ unless $w = w^{*}$. ∎
+
+**Plain reading.**
+
+- In the tube-like setting a rest state that is a tree is a local minimum, and not a saddle. The saddle of Proposition 13, part 6, needs two parallel paths. A start that rests on one has two equal segments, not a tree.
+- The landscape has many local minima, as many as there are trees that can rest, and which one is reached depends on the start. Each has a barrier around it in the widths of the segments at the floor. In the tube-like setting $\delta = \sqrt{2 \lambda} / \Delta = \kappa / \Delta$: below a twentieth of the width of a trunk for most floor segments.
+- The barrier is not wide in the widths of the tree. A nudge of the whole state can carry it over, to another tree at a lower cost. The simulation shows how often.
+- For $\beta \ge \gamma$ nothing of this is claimed. A floor segment with a drop above $\kappa$ wants to grow from any width, and the plain setting has its continuum of least flows (Proposition 15).
+
 ## What this gives the experiment
 
 1. **A reference before any training.** Run the designed rule in the environment. Its cloud of junctions lies on the curve of exponent $(\gamma + \beta) / 2$, wherever there are junctions. A trained NCA is then measured against that cloud.
