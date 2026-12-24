@@ -387,12 +387,41 @@ def main():
         ("and its pressure is interpolated in few sweeps", solver.sweeps_done < 1000),
     ]
 
+    # Proposition 16 of Notes 04: in a setting whose cost is of lower degree than its conductance, a tree at rest is
+    # a strict local minimum. (a) The barrier before a dead chord. A path of four thin segments is on the curve, and
+    # a chord between its ends is dead. Revived below kappa over the drop along the path, the chord costs more in
+    # material than it saves in dissipation; revived well above that, it costs less.
+    thin = 0.3
+    inflow = tube.kappa * thin ** tube.alpha
+    long_path = lattice.Lattice.from_edges([(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)], sources={0: inflow, 4: -inflow})
+    rest = rule.Growth(long_path, tube, [thin] * 4 + [tube.floor])
+    barrier = math.sqrt(2.0 * tube.lam) / (4.0 * tube.kappa / thin)
+    against = lambda w: rule.Growth(long_path, tube, [thin] * 4 + [w]).cost - rest.cost
+    assertions += [
+        ("a path of four thin segments on the curve, in the tube-like setting: a dead chord between its ends, revived to any width up to kappa over the drop, costs more than it saves",
+         rest.off() < 1e-12 and all(against(barrier * k / 10.0) > 0.0 for k in range(1, 11))),
+        ("and revived to three tenths it costs less than it saves: the barrier is there to be crossed",
+         against(0.3) < 0.0 and barrier < 0.15),
+    ]
+    # (b) a rest state on a lattice, nudged by a smaller size than the runs use
+    graded = lattice.layout("graded-drains")
+    g = rule.Growth(graded, tube, rule.initial(graded, 4))
+    g.run(5000, 1e-8)
+    back, away = driver.nudge(g, 2, 0.02), driver.nudge(g, 2, 0.05)
+    assertions += [
+        ("the rest state of the tube-like setting on the graded lattice, seed 4, nudged by 0.02, comes back to its tree and its cost, both times",
+         all(n["same_segments"] and abs(n["cost"] - g.cost) < 1e-9 for n in back)),
+        ("and nudged by 0.05, the size of the runs, it leaves: both times it comes to rest in another tree at a cost lower by more than one",
+         all(not n["same_segments"] and n["cost"] < g.cost - 1.0 and n["stopped_because"] == "every segment inside the box is on the curve" for n in away)),
+    ]
+
     # the tag of a run, and its files
     import contextlib
     import io
     import json
     import re
     import shutil
+    import subprocess
     import tempfile
     from growth import origin
     home = tempfile.mkdtemp()
@@ -422,6 +451,8 @@ def main():
             ("in that run, in the plain setting, every segment stays inside the box", set(r["state"] for r in edges) == {"inside"}),
             ("the summary counts the dead ends at the floor", summary["dead_ends"] == 0),
             ("the code the tag names is the code the check runs in", origin.code() == tag["code"]),
+            ("and it is the last commit that changed the package, read from the root of the repository as well as from the package",
+             tag["code"]["commit"] == subprocess.run(["git", "log", "-1", "--format=%H", "--", "growth"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()),
             ("the summary says why the run stopped and what the run cost at the start",
              summary["stopped_because"] == "every segment inside the box is on the curve" and summary["cost_at_start"] == rows[0][1]),
             ("a run is not placed where a run already is", refused(lambda: origin.place(home, "plain", "three-drains", "seed-1"))),
@@ -486,6 +517,8 @@ def main():
              and sum(l.startswith(("plain, ", "tube-like, ")) and "runs:" in l for l in lines) == 2
              and any(l.startswith("passed over, no tag: ") for l in lines)),
             ("a pattern picks the runs whose path holds it", [r["setting"] for r in table.collect(home, ("tube-like",))[0]] == ["tube-like"]),
+            ("the cycles among the live segments are read from the table of segments: 121 on the whole 12 by 12 lattice, nought in the tube-like tree",
+             [r["cycles"] for r in found] == [len(wide.edges) - len(wide.nodes) + 1, 0]),
             ("and the block of the tube-like setting says what the nudges came to", sum(l.startswith("  rest states nudged") for l in lines) == 1),
         ]
         if all(os.path.exists(os.path.join(cloud.ROOT, "data", "secomb-networks", name)) for name, _ in cloud.MESENTERY):

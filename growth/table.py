@@ -32,9 +32,34 @@ def collect(root, patterns=()):
                     passed.append(os.path.relpath(path, root))
                     continue
                 trace = [(int(r["step"]), float(r["cost"])) for r in origin.table(path, "trace.csv")]
-                found.append(dict(setting=setting, layout=layout, run=name, tag=tag, summary=summary,
+                found.append(dict(setting=setting, layout=layout, run=name, tag=tag, summary=summary, cycles=cycles(origin.table(path, "edges.csv")),
                                   rose=run.rose(trace, tag["rule"]["step halved while it would raise the cost by more than"])))
     return found, passed
+
+
+def cycles(edges):
+    """The cycles among the live segments of a run, read from its table of segments: a live segment joins its two
+    ends, and a live segment whose ends are joined already closes a cycle. Nought for a tree."""
+    parent = {}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    loops = 0
+    for r in edges:
+        if r["state"] == "floor":
+            continue
+        a, b = (r["ax"], r["ay"]), (r["bx"], r["by"])
+        for x in (a, b):
+            parent.setdefault(x, x)
+        if find(a) == find(b):
+            loops += 1
+        else:
+            parent[find(a)] = find(b)
+    return loops
 
 
 def least_greatest(values, digits=6):
@@ -62,6 +87,8 @@ def main(argv=None):
             setting, layout, len(mine), ", ".join("%.6f" % c for c in costs) if len(costs) <= 6 else "%d distinct, %s" % (len(costs), least_greatest(costs)),
             ", ".join(map(str, junctions)) if len(junctions) <= 8 else "%d to %d" % (junctions[0], junctions[-1]),
             least_greatest([r["summary"]["inside"] for r in mine], 0)))
+        print("%-9s %-19s cycles among the live segments: %s. Dead ends, segments at the floor that want to grow but would carry nothing: %s." % (
+            setting, layout, least_greatest([r["cycles"] for r in mine], 0), least_greatest([r["summary"]["dead_ends"] for r in mine], 0)))
     print()
     for setting in sorted(set(r["setting"] for r in found)):
         mine = [r for r in found if r["setting"] == setting]
