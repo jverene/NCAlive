@@ -287,6 +287,16 @@ So the answer to the question the plan posed is yes, for this rule on these latt
 - **There are few junctions.** A tree with $n$ drains has at most $n - 1$ branching nodes, and on a lattice two can fall on one node, which is counted as fourfold and is not a junction in the sense of Notes 03. The junction law holds at every one of the 340, but they are few.
 - **The trees split nearly evenly.** In the 340 junctions $x$ runs from 0.405 to 0.794 and $y$ up to 0.977. No junction has a small side branch, and the points lie on Murray's curve over the middle of it.
 
+**Beside the mesentery clouds.** The plan set a rule: a run with fewer than ten junctions is not used for the cloud. In the tube-like setting only the twelve runs on the 24 by 24 lattice qualify, with 13 to 21 junctions each, 211 in all. They are drawn beside the two real clouds by `python3 -m growth.cloud RUN`, which reads the real files at run time and copies nothing. No distance between the clouds is defined, and none is claimed. What the figure shows is that the junctions of one designed rule lie on Murray's curve, where those of the mesentery do not (Notes 03). It is a reference for a trained rule to be measured against, and not a model of a real network.
+
+**What this does not show.**
+
+- **Nothing about a trained NCA.** The rule is designed. The width belongs to a segment and not to a cell, and the flows come from a solve of the whole lattice at every step and not from a fixed number of local steps. Both change when the rule becomes an environment for an NCA, and the reference has to be measured again there.
+- **Nothing under fixed pressures.** Proposition 14 is proved and checked on one tube, and not simulated.
+- **Small lattices, few drains, equal demands.** At most 24 by 24 with 24 drains. The tube-like trees have too few junctions, and split too evenly, to cover the curve. A cloud with small side branches needs more drains and demands that differ more.
+- **Lattice artefacts.** On the square lattice without diagonals the plain setting keeps every segment alive and its junctions are boundary nodes. The lattice with diagonals is a different test, in which every segment is one unit long.
+- **Lengths, and the way there.** The conductance of a real segment is divided by its length. The traces of the runs are written, but what the network passes through on the way to rest is not studied here.
+
 ## Open targets
 
 1. **Whether every rest state in the tube-like setting is a tree.** The runs found trees, the 18 of the check and the 42 of the simulation, and the parallel example shows one of two parallel segments dying. Proposition 16 says that a tree at rest is a local minimum. Whether every local minimum is a tree is open.
