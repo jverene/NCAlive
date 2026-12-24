@@ -252,6 +252,41 @@ The package is `growth/`. It grows a network on a lattice by the rule of Proposi
 
 So the answer to the question the plan posed is yes, for this rule on these lattices: a whole network, grown from demand by one local rule, lands on one curve, with the exponent the physics of the setting predicts. It is exponent 1 in the plain setting and 3, which is Murray's, in the tube-like one.
 
+**The plain setting.** Each layout came to one cost from all six starts.
+
+| Lattice | Drains | Reach $L$ | Inside the box, at the floor | Threefold junctions, fourfold | Cycles among the live segments | Cost at rest |
+|---|---|---|---|---|---|---|
+| 12 by 12 | three | 13.75 | 264, 0 | 38, 100 | 121 | 17.187500 |
+| 12 by 12 | two, at the corners | 16.5 | 264, 0 | 39, 100 | 121 | 20.625000 |
+| 12 by 12 | twelve | 14 | 264, 0 | 29, 100 | 121 | 17.500000 |
+| 12 by 12 | twelve, graded shares | 13.769231 | 264, 0 | 29, 100 | 121 | 17.211538 |
+| 12 by 12, with diagonals | twelve | 11 | 277, 229 | 2, 19 | 121 to 170 | 13.750000 |
+| 24 by 24 | twenty-four | 29 | 1104, 0 | 65, 484 | 529 | 36.250000 |
+| 24 by 24, with diagonals | twenty-four | 23 | 1201, 961 | 2, 43 | 529 to 770 | 28.750000 |
+
+- Every cost at rest is $\kappa L$, the reach of the lattice times $\kappa$, to within $7.5 \times 10^{-12}$. That is Proposition 15. The reach is found by counting segments on a shortest path from the feed to each drain, and is the same for every start.
+- On the square lattice every segment stays alive. Every interior node has four live segments, so the threefold junctions are nodes on the boundary of the lattice. The flow is spread thin: over the plain runs the median live width of a run is 0.012 to 0.042, against a trunk at 0.8. It is one of the flows of least total flow.
+- With diagonals, 229 of 506 segments and 961 of 2162 die, and the rest state is a mesh with loops and few threefold junctions. Six starts give the same counts of live and dead segments and the same cost, and a different number of cycles. These rest states are other flows of least total flow: the continuum of Proposition 15.
+- The diagonal lattice has the lower cost because a diagonal segment counts as one: the shortest path from the feed to every drain is 11 segments long, against 11 to 17 on the lattice without them.
+- The 1,224 junctions of the plain setting lie on the line $x + y = 1$, with $x$ from 0.001 to 0.499.
+
+**The tube-like setting.** Every rest state is a tree.
+
+| Lattice | Drains | Inside the box, at the floor | Threefold junctions, fourfold | Cycles | Cost at rest, over six starts |
+|---|---|---|---|---|---|
+| 12 by 12 | three | 39 to 45, 219 to 225 | 0 to 2, 0 to 1 | 0 | 71.784534 to 77.212707 |
+| 12 by 12 | two, at the corners | 31 to 33, 231 to 233 | 0 to 1, 0 | 0 | 74.226765, 75.178624 and 76.130483 |
+| 12 by 12 | twelve | 60 to 90, 174 to 204 | 5 to 8, 0 to 1 | 0 | 80.043040 to 91.634594 |
+| 12 by 12 | twelve, graded shares | 46 to 78, 186 to 218 | 3 to 6, 0 to 1 | 0 | 69.794957 to 86.784361 |
+| 12 by 12, with diagonals | twelve | 43 to 49, 457 to 463 | 6 to 11, 0 to 2 | 0 | 58.776469 to 62.430116 |
+| 24 by 24 | twenty-four | 214 to 301, 803 to 890 | 13 to 19, 0 to 1 | 0 | 194.380494 to 219.582938 |
+| 24 by 24, with diagonals | twenty-four | 124 to 155, 2007 to 2038 | 15 to 21, 0 to 3 | 0 | 135.678378 to 146.966164 |
+
+- **The cost depends on the start.** On four of the five layouts on the square lattice, six starts reached six trees with six different costs, the highest 7% to 24% above the lowest. With two drains at the corners, three costs were each reached twice. Which tree is reached is decided by the start, as Proposition 13 says it may be, since the setting is not convex.
+- **Each tree is a local minimum with a narrow basin.** Every rest state was nudged twice, by 0.05 up or down at random on every segment, and the rule was taken on from there. All 84 settled again on the curve. 73 came back to the same tree. 11, on six rest states of the 42, came to rest in another tree at a lower cost: by 1.538 on the lattice with graded shares, and by 3.030 to 7.297, which is 5% of the cost, on the 24 by 24 lattice, with and without diagonals. By Proposition 16 these rest states are local minima and not saddles. Their basins are narrow in the widths of the tree: on the lattice with graded shares, the rest state that a nudge of 0.05 leaves comes back from a nudge of 0.02, and from 0.01, 0.003 and 0.001.
+- **There are few junctions.** A tree with $n$ drains has at most $n - 1$ branching nodes, and on a lattice two can fall on one node, which is counted as fourfold and is not a junction in the sense of Notes 03. The junction law holds at every one of the 340, but they are few.
+- **The trees split nearly evenly.** In the 340 junctions $x$ runs from 0.405 to 0.794 and $y$ up to 0.977. No junction has a small side branch, and the points lie on Murray's curve over the middle of it.
+
 ## Open targets
 
 1. **Whether every rest state in the tube-like setting is a tree.** The runs found trees, the 18 of the check and the 42 of the simulation, and the parallel example shows one of two parallel segments dying. Proposition 16 says that a tree at rest is a local minimum. Whether every local minimum is a tree is open.
