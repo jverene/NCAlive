@@ -165,7 +165,7 @@ where $F_T(w_T) = \sum_{e \in T} \big( q^{*}_e{}^{2} / (2 w_e^{\gamma}) + \lambd
 **Plain reading.**
 
 - In the tube-like setting a rest state that is a tree is a local minimum, and not a saddle. The saddle of Proposition 13, part 6, needs two parallel paths. A start that rests on one has two equal segments, not a tree.
-- The landscape has many local minima, as many as there are trees that can rest, and which one is reached depends on the start. Each has a barrier around it in the widths of the segments at the floor. In the tube-like setting $\delta = \sqrt{2 \lambda} / \Delta = \kappa / \Delta$: below a twentieth of the width of a trunk for most floor segments.
+- The landscape has many local minima, one for each tree that can rest, and which one is reached depends on the start. Each has a barrier around it in the widths of the segments at the floor. In the tube-like setting $\delta = \sqrt{2 \lambda} / \Delta = \kappa / \Delta$.
 - The barrier is not wide in the widths of the tree. A nudge of the whole state can carry it over, to another tree at a lower cost. The simulation shows how often.
 - For $\beta \ge \gamma$ nothing of this is claimed. A floor segment with a drop above $\kappa$ wants to grow from any width, and the plain setting has its continuum of least flows (Proposition 15).
 
@@ -215,6 +215,8 @@ The lattices are nearest-neighbour squares with a feed of unit inflow on the lef
  With a quadratic cost the two starts reached the same widths.
 - In the tube-like setting two starts reached trees with different costs on two lattices, and the same tree on the third.
 - The tube-like rest states are trees of 7 to 13 segments, on lattices of 17 to 58. The plain rest states keep the whole lattice alive, except for ten segments on the largest.
+
+Propositions 15 and 16 are checked in `growth/check_growth.py`, the check of the simulation, and Proposition 15 in the check above as well. For Proposition 16 the check builds a path of four segments of width 0.3, carrying the flow that puts them on the curve, with a dead chord between its ends. The drop along the path is 26.04, so $\delta = \kappa / \Delta = 0.106066$. With the chord revived to any width up to $\delta$, in ten steps, the cost is above its rest value of 2.059937: by 0.0004 at 0.01, and by 0.0025 at $\delta$. At 0.12 it is below, by 0.009, and at 0.3 by 0.206. At $\delta$ the chord already wants to grow, with a signal of 0.63: a state left there does not come back, although it costs more than the tree.
 
 Faults in the first runs of the script. All were in the tests, and none in the statements.
 
