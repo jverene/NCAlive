@@ -19,14 +19,17 @@ FILES = ("edges.csv", "junctions.csv", "trace.csv", "summary.json", "origin.json
 
 
 def code():
-    """The commit the growth package is at, and whether it has changes that are not committed."""
+    """The last commit that changed the growth package, and whether it has changes that are not committed.
+    The head of the repository is not taken: it moves whenever a note is committed, which can happen while
+    runs are being made, and it is the package that made them."""
     here = os.path.dirname(os.path.abspath(__file__))
 
     def git(*args):
         return subprocess.run(["git", *args], cwd=here, capture_output=True, text=True, check=True).stdout
 
     try:
-        return dict(commit=git("rev-parse", "HEAD").strip(), uncommitted=bool(git("status", "--porcelain", "--", ".").strip()))
+        return dict(commit=git("log", "-1", "--format=%H", "--", ".").strip() or None,
+                    uncommitted=bool(git("status", "--porcelain", "--", ".").strip()))
     except (OSError, subprocess.CalledProcessError):
         return dict(commit=None, uncommitted=None)
 
