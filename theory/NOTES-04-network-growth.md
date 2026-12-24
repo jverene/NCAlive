@@ -234,6 +234,24 @@ Faults in the check of the box, found on 2026-12-23. Each had been masked. The f
 - The run was stopped on the size of the signal. In the tube-like setting that falls with the width, so a segment on its way to the floor counted as live, off the curve, and made junctions that were not there.
 - A step was refused if the cost rose by more than $10^{-15}$ relative, which is below the noise of the arithmetic.
 
+## The simulation
+
+The package is `growth/`. It grows a network on a lattice by the rule of Proposition 13 under prescribed flows, and writes each run with a tag that says its network is simulated and names the rule, the setting, the lattice, the seed and the code. This section reports the 84 runs made on 2026-12-24. All were made by the package at one commit, `2d61020`, with nothing uncommitted, and every number below is read from the summaries of the runs by `python3 -m growth.table`.
+
+**What was run.** The plain and the tube-like setting on five layouts: a 12 by 12 lattice with three drains, with two drains at the corners, with twelve drains of equal share, and with twelve drains whose shares rise from 1/78 to 12/78; and a 24 by 24 lattice with twenty-four drains. The two largest layouts were run again with diagonals. Each from six starts, with every width drawn uniformly between 0.3 and 0.7. That is 84 runs, 42 in each setting.
+
+**How the rule is taken forward.** Each step solves the pressures by over-relaxed relaxation from a warm start, with the segments at the floor out of the solve. Each segment then moves by half the way to the width at which its own signal vanishes at its present flow, or by less if that would raise the cost. The step is a time-scaled form of the rule, with the same rest states. A run stops when every segment inside the box is on the curve to $10^{-8}$, relative. The floor is $10^{-14}$ on the width. Every segment is of unit length, a diagonal one too.
+
+**What held, over all 84 runs.**
+
+- Every run stopped with every segment inside the box on the curve. The largest relative deviation of $|q_e| / w_e^{\alpha}$ from $\kappa$ was $9.8 \times 10^{-9}$ in the plain setting and $6.8 \times 10^{-14}$ in the tube-like one. Over every segment of every run, $\kappa_e$ lay between 1.249999988 and 1.250000001 in the plain setting, and was 1.953125000 throughout in the tube-like one.
+- At every one of the 1,564 junctions, meaning every node without a source where exactly three segments were strictly inside the box, the widest segment was the trunk by the signs of the flows and not only by its width. There was no tie. The largest residual $|x^{\alpha} + y^{\alpha} - 1|$ was $3.1 \times 10^{-9}$ in the plain setting and $2.1 \times 10^{-14}$ in the tube-like one.
+- The total cost never rose from one state to the next by more than $10^{-12}$ relative, and no step had to be halved.
+- No segment reached the cap. At rest no segment at the floor wanted to grow by the flow it would carry.
+- A plain run took 33 to 749 steps and a tube-like one 75 to 115.
+
+So the answer to the question the plan posed is yes, for this rule on these lattices: a whole network, grown from demand by one local rule, lands on one curve, with the exponent the physics of the setting predicts. It is exponent 1 in the plain setting and 3, which is Murray's, in the tube-like one.
+
 ## Open targets
 
 1. **Whether every rest state in the tube-like setting is a tree.** The runs found trees, the 18 of the check and the 42 of the simulation, and the parallel example shows one of two parallel segments dying. Proposition 16 says that a tree at rest is a local minimum. Whether every local minimum is a tree is open.
