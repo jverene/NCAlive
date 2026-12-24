@@ -5,10 +5,47 @@ This is the plan for the first growth simulation, written before any of it is bu
 ## Purpose and status
 
 - Written by the assistant on 2026-12-22, at the owner's request: "ok document everythign in extreme detail first before we proceed".
-- Nothing in this plan has been built. Nothing here is a result.
-- Proposition 13 is stated as planned. Its proof is to be written into a fourth note, `theory/NOTES-04`, and checked by a committed script.
+- On 2026-12-22, when it was written, nothing in this plan had been built and nothing here was a result. The sections below are the plan as it was written and are left as they were. What was built against it is under "Status on 2026-12-23".
+- Proposition 13 is stated as planned. Its proof is in `theory/NOTES-04`, with a committed check. The statement in the note is written in the widths, where the one below mixes widths and conductances, and it limits uniqueness to the plain setting. The correction was made on 2026-12-23 and is entry 22 of the ledger of mistakes in `docs/RECORD.md`.
 - Three scratch runs were made to make sure the plan can work. They are described under "Evidence that the plan can work". They are not results and no number from them is to be quoted as one.
-- The owner has not yet said to start.
+- The owner said "continue" on 2026-12-23. The assistant took that as leave to carry out the plan in its order. When, and what was then left to the assistant, is under "Status on 2026-12-23".
+
+## Status on 2026-12-23
+
+**The go-ahead.** The owner's word was "continue", three times on 2026-12-23. The first came at 03:19, just after the documentation the owner had asked for was finished and committed, and before anything of this phase was built. The assistant had ended its turn without a summary, and noted at the time that the word might mean only "finish your report". It took it as leave to start, and said so: first with the correction to this plan's statement of Proposition 13, then with Notes 04. The other two came while the phase was under way, at 13:16 and at 17:10, and the work went on each time. Nothing in the plan was approved line by line, and the decisions the assistant took under that word are listed at the end of this section.
+
+**Done, in the order of the plan.**
+
+1. Notes 04, with Propositions 13 and 14 proved and a committed check, `theory/check_network_growth.py`. Two more propositions were added on 2026-12-23 and 2026-12-24, after the simulation showed things the plan had not foreseen: see "Not in the plan".
+2. The simulation, in `growth/`: commits 14 to 20 of the plan, as `lattice`, `flow`, `rule`, `measure`, `origin`, `cloud` and `run`, with `table` to read every run. Its check is `growth/check_growth.py`.
+3. Commits 21 to 24: both settings on five layouts from six starts each, and the two largest layouts again with diagonals. That is 84 runs. Every run has its tag, and all were made by the package at one commit, with a clean tree.
+4. Commit 26, the figure beside the mesentery clouds: the script is `growth/cloud.py`. A figure is made when wanted and is not in git.
+5. Commits 27 and 28: the record, the readmes and this section.
+
+**Not done.** Commit 25, the fixed-pressure setting. It is the next phase.
+
+**Where the build departed from the plan.**
+
+| The plan said | As built | Why |
+|---|---|---|
+| The pressure solve by relaxation, with conjugate gradients if that was too slow | Over-relaxed relaxation from a warm start, with the segments at the floor out of the solve | Fast enough: a 24 by 24 lattice in seconds. Conjugate gradients were not needed |
+| Euler's step, halved when $F$ would rise | A damped step toward the width each segment wants at its present flow, halved when $F$ would rise | Euler's step crept for tens of thousands of steps along a direction in which $F$ is flat. The damped step is the same rule with a time step of its own for each segment. It has the same rest points, and it is exact in one step on a tree |
+| Stop when the largest $\lvert S_e \rvert$ inside the box is small | Stop when every segment inside the box is on the curve to $10^{-8}$, relative | In the tube-like setting the signal falls with the width, so it is small on a thin segment that is far from the curve |
+| A floor $\varepsilon$ on the width, small | $10^{-14}$, and a segment at it takes no part in the flow problem | At $10^{-7}$ a dying segment stopped shunting its neighbours, and the cost jumped by more than the guard allows |
+| Two or three drain cells | Five layouts: three drains, two corners, twelve drains, twelve drains with graded shares, and a 24 by 24 lattice with twenty-four drains. Diagonals on the two largest | The plan's remedy for too few junctions |
+| The mean of $\kappa_e$ among what is reported | The least, the greatest and the spread | At rest $\kappa_e$ is the same on every segment, so a mean would say no more |
+| A run with fewer than ten junctions is not used for the cloud | Applied. In the tube-like setting only the twelve runs on the 24 by 24 lattice qualify, with and without diagonals | |
+| The report checks that $F$ does not fall when a path is nudged | Every tube-like run is nudged twice, by 0.05 up or down at random on every segment, and the rule is taken on from there. The saddle of two parallel segments is the control in the check | As planned, for the tube-like setting. The plain setting is convex |
+| Nothing on the length of a segment | Every segment is of unit length, a diagonal one too | The setup of Notes 04 gives a segment no length |
+
+**Not in the plan.** Two propositions.
+
+- Proposition 15. In the plain setting every run on a lattice came to the same cost from six starts. The reason is elementary. When the cost has the exponent of the conductance, the cost of a segment is at least $\kappa$ times its flow, and the total flow is at least each drain's share times its least count of segments from the feed. So the layout alone sets the cost at rest, and the start decides only which combination of shortest paths is reached.
+- Proposition 16. The nudge test found that some rest states in the tube-like setting sit in narrow basins: nudged by 0.05, the rule came back to another tree at a lower cost in 11 of 84 nudges. Every rest state in that setting is a tree. When the cost is of lower degree than the conductance, a tree at rest is a strict local minimum. So these are minima with narrow basins, and not saddles.
+
+**What was found.** In `theory/NOTES-04-network-growth.md`, under "The simulation". In one line: in all 84 runs every segment inside the box came to rest on the curve of the setting's own exponent, and the junction law held at every junction. In the plain setting the layout alone set the cost. In the tube-like setting every rest state is a tree, and which tree, and what cost, depends on the start.
+
+**Decisions the assistant took under the go-ahead.** Notes before simulation. Nearest neighbours first, with diagonals as the remedy. Segments before cells. The five layouts, six seeds, and the lattice with diagonals on the two largest. The size of the nudge. One that the plan did not pose: a floor segment that wants to grow is asked what it would carry before it is allowed to. And what the tag of a run names as its code: the last commit that changed the package, not the head of the repository.
 
 ## The question this phase answers
 
@@ -195,8 +232,10 @@ Then the simulation, one piece at a time.
 
 ## Decisions for the owner
 
-1. Whether to start this phase.
-2. Whether notes before simulation is the right order, or both at once.
-3. The lattice: nearest neighbours first, with diagonals as the remedy. This is the assistant's choice unless the owner prefers another.
-4. Segments before cells: the first simulation gives each edge its own variable, and the cell form comes with the NCA. This is the assistant's choice, for the reason under "What Proposition 13 does not say".
+1. Whether to start this phase. Taken on the owner's "continue".
+2. Whether notes before simulation is the right order, or both at once. Taken: notes first.
+3. The lattice: nearest neighbours first, with diagonals as the remedy. Taken as the assistant's choice.
+4. Segments before cells: the first simulation gives each edge its own variable, and the cell form comes with the NCA. Taken as the assistant's choice, for the reason under "What Proposition 13 does not say".
 5. The two decisions still open from before: merging the working branch into `main`, and adding a licence.
+6. Which setting to carry into the NCA's environment, now that both have been simulated.
+7. Whether to go on to the fixed-pressure setting as the next phase.
